@@ -887,6 +887,31 @@
           "id": "KANCHI_TTD",
           "title": "Tirumala Tirupati Devasthanams: Adivaraha Perumal, Kalvanur",
           "url": "https://ebooks.tirumala.org/downloads/108_vaishnavite_divya_desams_vol_1.pdf"
+        },
+        {
+          "id": "KANCHI_RAMAYANA",
+          "title": "Sri Kanchi Kamakoti Peetam, Ayodhya and Kanchipuram, hall photographs pp. 4 and 101",
+          "url": "https://www.kamakoti.org/kamakoti/books/Ayodhya-Kanchi-divine%20connection_c.pdf#page=101"
+        },
+        {
+          "id": "KANCHI_VMIS",
+          "title": "American Institute of Indian Studies, Kamakshi temple photographic archive",
+          "url": "https://vmis.in/ArchiveCategories/collection_gallery_parent?count=24&id=750&siteid=0"
+        },
+        {
+          "id": "KANCHI_ARCHAEOLOGY",
+          "title": "Archaeological study of the Kanchi Kamakshi complex and its inscriptions, pp. 32–33",
+          "url": "https://ignca.gov.in/Asi_data/53832.pdf#page=52"
+        },
+        {
+          "id": "KANCHI_EPIGRAPHY",
+          "title": "Annual Report on Epigraphy 1954–55 nos. 349 and 350, as transcribed in the archaeological study, pp. 36–37",
+          "url": "https://ignca.gov.in/Asi_data/53832.pdf#page=56"
+        },
+        {
+          "id": "KANCHI_ACHARYA_IMAGE",
+          "title": "Archaeological description of the Adi Shankaracharya image and pedestal, pp. 39–40",
+          "url": "https://ignca.gov.in/Asi_data/53832.pdf#page=59"
         }
       ],
       "excluded": [],
@@ -1078,12 +1103,13 @@
           "evidence": "The temple authority lists an Adi Shankaracharya sannadhi in the prakaram.",
           "source_ids": [
             "KANCHI_TRUST",
-            "KANCHI_RESTORATION"
+            "KANCHI_RESTORATION",
+            "KANCHI_ACHARYA_IMAGE"
           ],
           "model_anchor": "Adi_Shankara_Anchor",
           "placement": null,
           "notes": "Temple tradition associates Shankaracharya with the installation of Sri Chakra.",
-          "artwork_description": "Original iconographic study in its documented precinct. Individual bay and carved details are approximate.",
+          "artwork_description": "Sculptural study of the documented crossed legs, raised right hand, drapery and six pedestal figures. The current adornment and exact bay dimensions remain approximate.",
           "landing_anchor": "Adi_Shankara_Landing"
         },
         {
@@ -1180,13 +1206,54 @@
           "source_ids": [
             "KANCHI_PLAN",
             "KANCHI_AERIAL",
-            "KANCHI_TRUST"
+            "KANCHI_RAMAYANA",
+            "KANCHI_VMIS",
+            "KANCHI_ARCHAEOLOGY"
           ],
           "model_anchor": "Vasantha_Mandapam_Reference",
           "placement": null,
-          "notes": "The pillared hall belongs to the temple’s festival and processional landscape.",
-          "artwork_description": "Plan-traced pavilion study. Carved decoration is an approximation.",
+          "notes": "Also called Amai Mandapam. The raised inner platform has a stone tortoise support. The Peetam records large yagas in this Vijayanagara hall.",
+          "artwork_description": "The raised terrace, smaller pillared pavilion, stairs, inner dais and roof cornice follow the restoration drawing and published photographs. Heights are estimated.",
           "landing_anchor": "Vasantha_Mandapam_Landing"
+        },
+        {
+          "id": "vasantha_ramayana",
+          "label": "Ramayana Reliefs",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "The Kanchi Kamakoti Peetam publishes four photographs of the hall’s Ramayana reliefs.",
+          "source_ids": ["KANCHI_RAMAYANA", "KANCHI_VMIS", "KANCHI_ARCHAEOLOGY"],
+          "model_anchor": "Vasantha_Ramayana_Reference",
+          "landing_anchor": "Vasantha_Ramayana_Landing",
+          "label_distance": 5.0,
+          "placement": null,
+          "notes": "Look across the front pillars for three compact panels, and beside the inner stair for the long narrative frieze.",
+          "artwork_description": "Four original shallow relief studies based on the published photographs. The photos do not identify each panel’s original pillar or stone course, so the game groups them for viewing."
+        },
+        {
+          "id": "ninran_irundan_kidanthan",
+          "label": "Ninran–Irundan–Kidanthan Vishnu Shrine",
+          "deity": "Vishnu",
+          "form": "vishnu",
+          "kind": "subsidiary",
+          "evidence": "The Devasthanam’s restoration account lists this shrine separately from Kalvar Perumal.",
+          "source_ids": ["KANCHI_RESTORATION"],
+          "placement": null,
+          "location_unverified": true,
+          "notes": "The sanctuary’s position and installed forms need a plan or an identifiable view."
+        },
+        {
+          "id": "kamakoti_peetham_records",
+          "label": "Kamakoti Peetham Inscriptions",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "The archaeological account locates records on a west wall and at the Utsava Mandapam base.",
+          "source_ids": ["KANCHI_ARCHAEOLOGY", "KANCHI_EPIGRAPHY"],
+          "placement": null,
+          "location_unverified": true,
+          "notes": "Annual Report on Epigraphy 1954–55 nos. 349 and 350. These Sanskrit records use Telugu script and name Narasimhadhvari in connection with the Kamakoti Peetham. No. 350 is partly built in. The published transcription is linked here. The individual stone faces and letterforms remain to be identified."
         },
         {
           "id": "shukrawara_mandapam",

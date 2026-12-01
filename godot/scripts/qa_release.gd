@@ -56,6 +56,8 @@ func run() -> void:
 		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"},
 		{"id": "alampur_jogulamba", "destinations": 9, "label": "Jogulamba"},
 		{"id": "mahur_renuka", "destinations": 4, "label": "Mahur"},
+		{"id": "kanchipuram_kamakshi", "destinations": 22, "label": "Kanchi",
+			"unverified": ["ninran_irundan_kidanthan", "kamakoti_peetham_records"]},
 		{"id": "draksharama_manikyamba", "destinations": 28, "label": "Draksharamam",
 			"unverified": ["sankaranarayana", "kulottunga_lamp_inscriptions"]},
 		{"id": "pithapuram_puruhutika", "destinations": 8, "label": "Pada Gaya",
@@ -76,7 +78,7 @@ func run() -> void:
 		for destination in destinations:
 			if destination.id in site.get("unverified", []):
 				check(not destination.available and destination.placement_status == "location_unverified",
-					"Biraja location still needs source evidence: " + str(destination.id))
+					"%s location still needs source evidence: %s" % [site.label, destination.id])
 				continue
 			check(destination.available, "%s destination needs a landing: %s" % [site.label, destination.id])
 			check(destination.placement_status == "existing_model_anchor",
@@ -88,6 +90,14 @@ func run() -> void:
 			check(temple.shrine_registry.teleport_to("main"), "Renuka darshan must be a map destination")
 			var landing := Basis(Vector3.UP, deg_to_rad(27.0)) * Vector3(temple.player.global_position)
 			check(landing.z > -1.71, "Renuka darshan must land outside the sanctum threshold")
+		if site.id == "kanchipuram_kamakshi":
+			var model := temple.get_node("TempleModelHolder") as Node3D
+			for artwork in ["Vasantha_Ramayana_Standing_Carving", "Vasantha_Ramayana_Group_Carving",
+					"Vasantha_Ramayana_Seated_Carving", "Vasantha_Ramayana_Frieze_Carving",
+					"Vasantha_Amai_Tortoise", "Adi_Shankara_Sanctum_Study"]:
+				check(model.find_child(artwork, true, false) is MeshInstance3D, "Missing Kanchi sculpture " + artwork)
+			check(temple.shrine_registry.teleport_to("vasantha_ramayana"), "Kanchi reliefs need a map landing")
+			check(absf(temple.player.global_position.y - .64) < .15, "Kanchi reliefs need a raised terrace landing")
 		current_scene = null
 		temple.free()
 		await process_frame

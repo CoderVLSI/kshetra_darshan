@@ -7,7 +7,9 @@ from common_geometry import clear_scene, create_deepam, create_shikhara
 from common_materials import create_granite_stone
 from deity_detail import Sculpture, crown_band, garland, palette
 from kanchi_precinct import boundary, build_tank, cube, framed_portal, hall, orient_scene, pillar, point
+from kanchi_vasantha import build_vasantha
 from present_day_sites import anchor, cylinder, finish, linga, material, sphere
+from surface_detail import prepare_scene
 
 
 def setup_murti(s, p, height, seated, face_form='human'):
@@ -110,6 +112,46 @@ def companion(name, position, angle, height, seated=False, form='human'):
     obj.rotation_euler.z=angle
 
 
+def adi_shankara(position, angle, base):
+    # The published field description records padmasana, an exposed right
+    # shoulder, left palm in the lap, a raised right hand and six attendants.
+    s = Sculpture()
+    granite = s.material('Kanchi_Acharya_Polished_Granite', (.105,.096,.082), 0, .57)
+    chisel = s.material('Kanchi_Acharya_Shallow_Relief', (.136,.120,.103), 0, .75)
+    s.ellipsoid((0,.01,.53),(.212,.117,.243),granite,48,30)
+    s.ellipsoid((0,-.028,.83),(.122,.100,.149),granite,48,32)
+    s.ellipsoid((0,-.134,.819),(.024,.027,.035),granite,22,14)
+    s.tube([(-.051,-.122,.795),(0,-.141,.786),(.049,-.122,.795)],.007,chisel)
+    for side in [-1,1]:
+        s.ellipsoid((side*.117,-.024,.80),(.027,.026,.083),granite,28,18)
+        s.ellipsoid((side*.155,-.026,.332),(.201,.161,.090),granite,40,22)
+        s.ellipsoid((side*.112,-.164,.370),(.094,.058,.045),granite,28,18)
+        s.tube([(side*.020,-.120,.857),(side*.057,-.131,.864),
+                (side*.093,-.112,.852)],.011,granite)
+    s.tube([(.17,-.007,.66),(.22,-.115,.47),(.153,-.199,.417),(-.005,-.189,.399)],.046,granite,14)
+    s.ellipsoid((0,-.202,.407),(.090,.053,.025),granite,28,16)
+    s.tube([(-.17,-.004,.65),(-.229,-.096,.474),(-.254,-.204,.630)],.046,granite,14)
+    s.ellipsoid((-.251,-.213,.661),(.048,.037,.073),granite,28,18)
+    for i in range(4):
+        x = -.28 + i*.017
+        tip = .737 - abs(i-1)*.009
+        s.tube([(x,-.224,.665),(x,-.225,tip)],.009,granite)
+    for i in range(9):
+        h = i*.015
+        s.tube([(.17,-.064,.714-h),(.10,-.127,.622-h),
+                (.027,-.135,.544-h),(-.109,-.10,.44-h)],.006,chisel)
+    for i in range(6):
+        x = (i-2.5)*.125
+        s.ellipsoid((x,-.285,.204),(.029,.016,.035),chisel)
+        s.ellipsoid((x,-.285,.151),(.034,.017,.038),chisel)
+        for side in [-1,1]:
+            s.tube([(x+side*.024,-.292,.16),(x+side*.040,-.287,.11),
+                    (x+side*.016,-.29,.081)],.006,chisel)
+    cube('Kanchi_Acharya_Stone_Pedestal', (position[0],position[1],position[2]+.14),
+         (.86,.57,.28),base,.024)
+    s.finish('Adi_Shankara_Sanctum_Study',position).rotation_euler.z = angle
+
+
 def shrine(name, x, y, angle, stone, floor=.15, approach=2.15):
     local=Matrix.Translation((x,y,0))@Matrix.Rotation(angle,4,'Z')
     before=set(bpy.context.scene.objects)
@@ -142,8 +184,8 @@ def front_mandapa():
     wick=material('Kanchi_OilLampFlame',(.98,.54,.16),emission=2.4)
     build_tank(charcoal,pavement,water)
     boundary(charcoal,cream,gold)
+    build_vasantha(charcoal,pavement,coping)
     for name,bounds,z,columns in [
-        ('Vasantha_Mandapam',(1075,960,1327,1177),.24,(7,6)),
         ('Shukrawara_Mandapam',(950,963,1064,1272),.14,(4,7)),
         ('Vahana_Mandapam',(1247,416,1492,565),.0,(7,4)),
         ('Navaratri_Mandapam',(401,299,550,593),.0,(4,7)),
@@ -230,13 +272,14 @@ def front_mandapa():
                        (.072,.081,.023),red,16)
             sphere('Arupa_Lakshmi_Sacred_Relief_Study',tuple(transform@Vector((0,.14,z+.84))),
                    (.19,.25,.50),red,24)
+        elif name=='Adi_Shankara':
+            adi_shankara(tuple(transform@Vector((0,.10,z+.38))),angle,charcoal)
         else:
             companion(name+'_Iconographic_Study',tuple(transform@Vector((0,.10,z+.38))),
-                      angle,1.19 if name in ['Ayyappan','Adi_Shankara'] else 1.51,
-                      name in ['Ayyappan','Adi_Shankara'],'boar' if name=='Kalvar_Perumal' else 'human')
+                      angle,1.19 if name=='Ayyappan' else 1.51,
+                      name=='Ayyappan','boar' if name=='Kalvar_Perumal' else 'human')
     # A whole architectural destination for the pillared comparison views.
-    for name,px,py,z,offset in [('Vasantha_Mandapam',1210,1074,1.1,4.1),
-                                ('Shukrawara_Mandapam',1018,1158,1.1,4.1),
+    for name,px,py,z,offset in [('Shukrawara_Mandapam',1018,1158,1.1,4.1),
                                 ('Navaratri_Mandapam',460,450,1.1,4.1)]:
         x,y=point(px,py)
         anchor(name+'_Reference',(x,y,z))
@@ -249,4 +292,5 @@ def front_mandapa():
 if __name__=='__main__':
     front_mandapa()
     if not globals().get('DEFER_GLB_EXPORT', False):
+        prepare_scene()
         finish('kanchipuram_kamakshi')
