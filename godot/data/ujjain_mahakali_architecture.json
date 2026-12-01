@@ -6,28 +6,30 @@
     "city": "Ujjain",
     "state": "Madhya Pradesh",
     "country": "India",
-    "lat": 23.1824,
-    "lng": 75.7681
+    "lat": 23.1845,
+    "lng": 75.7646
   },
-  "style": "Malwa-Maratha Nagara temple style",
+  "style": "Maratha courtyard with red Nagara spire, raised plinth and flat parapeted hall",
   "key_structures": [
-    "Main Garbhagriha housing idols of Mahalaxmi, Harasiddhi (Mahakali), and Mahasaraswati",
-    "Two towering 50-foot Deepastambhas with 1000+ oil lamp brackets",
-    "Rudrasagar Lake embankment",
-    "Ancient Yantra Sanctum",
-    "Sabhamandapa with ornate woodwork"
+    "Four gates, with the principal entrance on the east",
+    "Twin oil-darkened Deepastambhas, with 726 documented lamp supports",
+    "Raised Harsiddhi shrine, windowed Sabha and open porch",
+    "Painted Sri Yantra overhead",
+    "Karkoteshwar sanctuary, faceted Shiva linga and Nandi",
+    "Sunken Shakti shrine with three viewing openings",
+    "Covered baoli and carved pillar south of the main shrine"
   ],
   "special_features": [
-    "Spectacular illumination of the colossal Deepastambhas during evening aarti and Navaratri",
-    "Dark vermillion-smeared sacred murti seated amidst Mahasaraswati and Mahalakshmi",
-    "Revered seat where legendary King Vikramaditya performed severe austerities and offered his head"
+    "Deepastambha lighting during Navaratri",
+    "Vermilion mukha and documented shared triad",
+    "Distinct recessed shrine associated with the Sati elbow tradition"
   ],
   "materials": [
-    "Red sandstone blocks",
-    "Basalt Deepastambha masonry",
-    "Timber ceiling beams",
-    "Brass ornamental fittings"
+    "Carved masonry with red paint and buff plaster",
+    "Oil-darkened lamp stone",
+    "Metal railings and baoli grille",
+    "Painted devotional ceiling"
   ],
-  "period": "Ancient, reconstructed 18th Century CE",
-  "renovation_history": "Ancient shrine celebrated by Kalidasa; ruined in medieval invasions; fully restored with monumental lamp towers during Maratha Peshwa and Scindia era."
+  "period": "Maratha-period reconstruction incorporating older sacred features",
+  "renovation_history": "District and state accounts attribute the existing temple and distinctive lamp towers to the Maratha period."
 }

@@ -337,7 +337,15 @@ func _update_limb_pose(gait: float) -> void:
 
 func _apply_look(rel_x: float, rel_y: float) -> void:
 	rotate_y(-rel_x * mouse_sensitivity)
-	pitch_angle = clamp(pitch_angle - rel_y * mouse_sensitivity, deg_to_rad(-80.0), deg_to_rad(65.0))
+	_set_view_pitch(pitch_angle - rel_y * mouse_sensitivity)
+
+func focus_destination_height(target: Vector3) -> void:
+	if camera_arm:
+		var offset := target - camera_arm.global_position
+		_set_view_pitch(atan2(offset.y, Vector2(offset.x, offset.z).length()))
+
+func _set_view_pitch(value: float) -> void:
+	pitch_angle = clampf(value, deg_to_rad(-80.0), deg_to_rad(65.0))
 	if camera_arm:
 		camera_arm.rotation.x = pitch_angle
 

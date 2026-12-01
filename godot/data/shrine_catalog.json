@@ -5520,7 +5520,7 @@
       "inventory_status": "The core plan is aerial-aligned. Known shrine buildings and carving studies are mapped where the evidence supports them. Jupeshwara and Mrityunjayeshwara remain searchable with source details while their positions are unverified."
     },
     "ujjain_mahakali": {
-      "scope_note": "Main temple compound only. Shrine identities are sourced; layout and iconographic detail are schematic unless separately verified.",
+      "scope_note": "Harsiddhi's current walled compound. The footprint follows satellite imagery. The sanctum, ceiling mural, twin lamp towers, sunken shrine and historic well are documented. Smaller features and installed art are studies.",
       "sources": [
         {
           "id": "UJJAIN",
@@ -5536,98 +5536,305 @@
           "id": "UJJAIN_MP_TOURISM",
           "title": "Madhya Pradesh Tourism, Discovering Madhya Pradesh",
           "url": "https://www.mptourism.com/pdf/Discovering-MP-Final-Book.pdf"
+        },
+        {
+          "id": "UJJAIN_TEMPLE",
+          "title": "Shri Harsiddhi Mata Mandir, architecture, directions and photo gallery",
+          "url": "https://harsiddhimata.com/en/about/"
+        },
+        {
+          "id": "UJJAIN_GALLERY",
+          "title": "Harsiddhi Mata Mandir gallery, including photographs by Bernard Gagnon, Priyank.bh and Gyanendra Singh Chauhan",
+          "url": "https://harsiddhimata.com/en/gallery/"
+        },
+        {
+          "id": "UJJAIN_YANTRA_PHOTO",
+          "title": "July 2024 visitor photograph of the painted Sri Yantra and surrounding medallions",
+          "url": "https://www.tripoto.com/trip/ujjain-the-center-navel-of-earth-the-land-of-mahakaal-671874d34322d"
+        },
+        {
+          "id": "UJJAIN_BAOLI_PHOTO",
+          "title": "Free Press Journal photograph of the covered stepwell entrance, May 2022",
+          "url": "https://www.freepressjournal.in/indore/ujjain-harsiddhi-temples-step-well-cleaned-in-just-a-couple-of-hours"
+        },
+        {
+          "id": "UJJAIN_CENSUS",
+          "title": "District Census Handbook, Ujjain 2011, Harsiddhi entry",
+          "url": "https://censusindia.gov.in/nada/index.php/catalog/766/download/2714/DH_2011_2318_PART_A_DCHB_UJJAIN.pdf"
         }
       ],
-      "excluded": [],
+      "excluded": [
+        "Mahakaleshwar Jyotirlinga and its shrines across the neighborhood",
+        "Bade Ganesh and the separately documented Chintaman Ganesh temple",
+        "Rudra Sagar waterfront beyond the enclosure"
+      ],
       "shrines": [
         {
           "id": "main",
           "label": "Harsiddhi / Annapurna",
-          "deity": "Harsiddhi / Annapurna",
           "form": "devi",
           "kind": "main",
-          "evidence": "Main sacred destination documented by the cited source.",
+          "deity": "Harsiddhi / Annapurna",
+          "evidence": "The Ujjain district identifies the vermilion Annapurna image between Mahalakshmi and Mahasaraswati. The photograph shows a low decorated mukha, a tall silver frame and garlands.",
           "source_ids": [
             "UJJAIN",
-            "UJJAIN_DISTRICT_LAYOUT"
+            "UJJAIN_GALLERY"
           ],
-          "model_anchor": "Deity_Mahakali",
-          "placement": null,
-          "notes": "The east entrance leads between the two lamp towers to the shared sanctum. The district describes Annapurna with Mahalakshmi and Mahasaraswati."
+          "notes": "The Ujjain district identifies the vermilion Annapurna image between Mahalakshmi and Mahasaraswati. The photograph shows a low decorated mukha, a tall silver frame and garlands.",
+          "model_anchor": "Harsiddhi_main",
+          "landing_anchor": "Landing_main",
+          "artwork_description": "Original relief study of the visible face and photographed adornment. The underlying installed form and minor elements are approximate.",
+          "label_height": 1.1
         },
         {
           "id": "mahalakshmi",
           "label": "Mahalakshmi",
-          "deity": "Mahalakshmi",
           "form": "devi",
           "kind": "subsidiary",
-          "evidence": "Named within the main precinct by the cited source.",
+          "deity": "Mahalakshmi",
+          "evidence": "The district names Mahalakshmi in the principal triad. Her individual bay and installed appearance are unverified.",
           "source_ids": [
             "UJJAIN"
           ],
-          "model_anchor": "Mahalakshmi_Sanctum_Anchor",
-          "placement": null,
-          "notes": "Flanking deity in the shared Annapurna sanctum. The side and installed image are approximate in the model."
+          "notes": "The district names Mahalakshmi in the principal triad. Her individual bay and installed appearance are unverified.",
+          "model_anchor": "Harsiddhi_mahalakshmi",
+          "landing_anchor": "Landing_mahalakshmi",
+          "artwork_description": "Representative flanking form in the common sanctum.",
+          "label_distance": 4.0
         },
         {
           "id": "mahasaraswati",
           "label": "Mahasaraswati",
-          "deity": "Mahasaraswati",
           "form": "devi",
           "kind": "subsidiary",
-          "evidence": "Named within the main precinct by the cited source.",
+          "deity": "Mahasaraswati",
+          "evidence": "The district names Mahasaraswati in the principal triad. Her individual bay and installed appearance are unverified.",
           "source_ids": [
             "UJJAIN"
           ],
-          "model_anchor": "Mahasaraswati_Sanctum_Anchor",
-          "placement": null,
-          "notes": "Flanking deity in the shared Annapurna sanctum. The side and installed image are approximate in the model."
+          "notes": "The district names Mahasaraswati in the principal triad. Her individual bay and installed appearance are unverified.",
+          "model_anchor": "Harsiddhi_mahasaraswati",
+          "landing_anchor": "Landing_mahasaraswati",
+          "artwork_description": "Representative flanking form in the common sanctum.",
+          "label_distance": 4.0
         },
         {
           "id": "sri_yantra",
-          "label": "Sri Yantra",
-          "deity": "Sri Yantra",
+          "label": "Sri Yantra · Painted Ceiling",
           "form": "sacred_symbol",
-          "kind": "subsidiary",
-          "evidence": "Named within the main precinct by the cited source.",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "The Madhya Pradesh Tourism account describes the nine-triangle Sri Yantra overhead. The painted ceiling photograph shows lotus bands and surrounding figures. The district census separately records a stone yantra at Harsiddhi.",
           "source_ids": [
-            "UJJAIN"
+            "UJJAIN",
+            "UJJAIN_MP_TOURISM",
+            "UJJAIN_YANTRA_PHOTO",
+            "UJJAIN_CENSUS"
           ],
-          "model_anchor": null,
-          "placement": null,
-          "notes": "Sacred geometric form enshrined in this temple."
+          "notes": "The Madhya Pradesh Tourism account describes the nine-triangle Sri Yantra overhead. The painted ceiling photograph shows lotus bands and surrounding figures. The district census separately records a stone yantra at Harsiddhi.",
+          "model_anchor": "Harsiddhi_sri_yantra",
+          "landing_anchor": "Landing_sri_yantra",
+          "artwork_description": "Original ceiling study with four and five interlaced triangles, central bindu and colored bands. The original inscriptions and subsidiary portraits remain untranscribed.",
+          "focus_height": true,
+          "label_height": -0.6,
+          "label_distance": 4.03
         },
         {
           "id": "karkoteshwar",
           "label": "Karkoteshwar Mahadev",
-          "deity": "Karkoteshwar Mahadev",
           "form": "linga",
           "kind": "subsidiary",
-          "evidence": "The state tourism guide places the shrine beside Harsiddhi temple.",
+          "deity": "Shiva",
+          "evidence": "A raised single-cell shrine right of Harsiddhi. It contains a small faceted Shiva linga with a seated Nandi facing it.",
+          "source_ids": [
+            "UJJAIN_MP_TOURISM",
+            "UJJAIN_TEMPLE"
+          ],
+          "notes": "A raised single-cell shrine right of Harsiddhi. It contains a small faceted Shiva linga with a seated Nandi facing it.",
+          "model_anchor": "Harsiddhi_karkoteshwar",
+          "landing_anchor": "Landing_karkoteshwar",
+          "artwork_description": "Shiva linga and sanctuary form study based on the tourism description."
+        },
+        {
+          "id": "nandi",
+          "label": "Nandi · Karkoteshwar",
+          "form": "nandi",
+          "kind": "subsidiary",
+          "deity": "Nandi",
+          "evidence": "The seated bull faces the Shiva linga in Karkoteshwar's shrine.",
           "source_ids": [
             "UJJAIN_MP_TOURISM"
           ],
-          "model_anchor": "Karkoteshwar_Shiva",
-          "placement": null,
-          "notes": "The existing shrine form is a study. Its detailed footprint and sculpture still require a site reference."
+          "notes": "The seated bull faces the Shiva linga in Karkoteshwar's shrine.",
+          "model_anchor": "Harsiddhi_nandi",
+          "landing_anchor": "Landing_nandi",
+          "artwork_description": "Original study of the documented seated bull.",
+          "label_distance": 3.5
+        },
+        {
+          "id": "sunken_peeth",
+          "label": "Sunken Shakti Peeth",
+          "form": "devi",
+          "kind": "subsidiary",
+          "deity": "Shakti",
+          "evidence": "The state tourism account places a red recessed shrine in front of and between Harsiddhi and Karkoteshwar. Three openings provide a view of the draped sacred form and a nearby flame. It is revered in the Sati elbow tradition.",
+          "source_ids": [
+            "UJJAIN_MP_TOURISM",
+            "UJJAIN"
+          ],
+          "notes": "The state tourism account places a red recessed shrine in front of and between Harsiddhi and Karkoteshwar. Three openings provide a view of the draped sacred form and a nearby flame. It is revered in the Sati elbow tradition.",
+          "model_anchor": "Harsiddhi_sunken_peeth",
+          "landing_anchor": "Landing_sunken_peeth",
+          "artwork_description": "Original study of the three viewing openings and draped sacred form. The concealed image and recess dimensions remain approximate.",
+          "focus_height": true,
+          "label_height": 2.24
         },
         {
           "id": "south_well",
-          "label": "Harsiddhi stepwell",
-          "deity": "",
+          "label": "South Courtyard · Historic Baoli",
           "form": "sacred_symbol",
           "kind": "heritage",
-          "evidence": "The district records a well south of the main shrine and an inscribed pillar above it.",
+          "deity": "",
+          "evidence": "The district records an old well south of the main shrine. A 2022 site photograph shows an iron arched entrance and the stair descending inside the covered baoli.",
           "source_ids": [
-            "UJJAIN_DISTRICT_LAYOUT"
+            "UJJAIN_DISTRICT_LAYOUT",
+            "UJJAIN_BAOLI_PHOTO"
           ],
-          "model_anchor": "Harsiddhi_South_Well",
-          "placement": null,
-          "notes": "The district gives the pillar date as Vikram Samvat 1947. The well and pillar are approximate in the model. The inscription lettering remains pending."
+          "notes": "The district records an old well south of the main shrine. A 2022 site photograph shows an iron arched entrance and the stair descending inside the covered baoli.",
+          "model_anchor": "Harsiddhi_south_well",
+          "landing_anchor": "Landing_south_well",
+          "artwork_description": "Covered stepped well based on the documented features. Exact geometry below the photographed entrance is approximate.",
+          "focus_height": true
+        },
+        {
+          "id": "well_pillar",
+          "label": "Baoli Pillar · Recorded Inscription",
+          "form": "unknown",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "The district records a date on the baoli pillar. Its account and other descriptions differ on the year or calendar era. The lettering and date require a verified reading.",
+          "source_ids": [
+            "UJJAIN_DISTRICT_LAYOUT",
+            "UJJAIN_TEMPLE",
+            "UJJAIN_CENSUS"
+          ],
+          "notes": "The district records a date on the baoli pillar. Its account and other descriptions differ on the year or calendar era. The lettering and date require a verified reading.",
+          "model_anchor": "Harsiddhi_well_pillar",
+          "landing_anchor": "Landing_well_pillar",
+          "artwork_description": "Pillar and inscription location study. Exact characters are unverified.",
+          "label_distance": 4.2
+        },
+        {
+          "id": "mandapa",
+          "label": "Harsiddhi Sabha Mandapa",
+          "form": "unknown",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "The main shrine has a raised platform, an east porch and a windowed pillared hall with red-painted parapets.",
+          "source_ids": [
+            "UJJAIN_TEMPLE",
+            "UJJAIN_GALLERY"
+          ],
+          "notes": "The main shrine has a raised platform, an east porch and a windowed pillared hall with red-painted parapets.",
+          "model_anchor": "Harsiddhi_mandapa",
+          "landing_anchor": "Landing_mandapa",
+          "label_distance": 5.0
+        },
+        {
+          "id": "east_gate",
+          "label": "East Gate · Main Entrance",
+          "form": "unknown",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "The eastern main gate opens to the twin lamp towers and mandir approach.",
+          "source_ids": [
+            "UJJAIN_DISTRICT_LAYOUT",
+            "UJJAIN_GALLERY"
+          ],
+          "notes": "The eastern main gate opens to the twin lamp towers and mandir approach.",
+          "model_anchor": "Harsiddhi_east_gate",
+          "landing_anchor": "Landing_east_gate"
+        },
+        {
+          "id": "north_gate",
+          "label": "North Gate",
+          "form": "unknown",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "A separate gate in the north wall of the precinct.",
+          "source_ids": [
+            "UJJAIN_DISTRICT_LAYOUT",
+            "UJJAIN_GALLERY"
+          ],
+          "notes": "A separate gate in the north wall of the precinct.",
+          "model_anchor": "Harsiddhi_north_gate",
+          "landing_anchor": "Landing_north_gate"
+        },
+        {
+          "id": "west_gate",
+          "label": "West Gate",
+          "form": "unknown",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "A separate gate in the western enclosure wall.",
+          "source_ids": [
+            "UJJAIN_DISTRICT_LAYOUT",
+            "UJJAIN_GALLERY"
+          ],
+          "notes": "A separate gate in the western enclosure wall.",
+          "model_anchor": "Harsiddhi_west_gate",
+          "landing_anchor": "Landing_west_gate"
+        },
+        {
+          "id": "south_gate",
+          "label": "South Gate",
+          "form": "unknown",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "The south-side opening near the covered passage.",
+          "source_ids": [
+            "UJJAIN_DISTRICT_LAYOUT",
+            "UJJAIN_GALLERY"
+          ],
+          "notes": "The south-side opening near the covered passage.",
+          "model_anchor": "Harsiddhi_south_gate",
+          "landing_anchor": "Landing_south_gate"
+        },
+        {
+          "id": "north_deepastambha",
+          "label": "North Deepastambha",
+          "form": "unknown",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "The north lamp tower of the Maratha courtyard pair. The district records 726 lamp stands on the two towers.",
+          "source_ids": [
+            "UJJAIN_DISTRICT_LAYOUT",
+            "UJJAIN_GALLERY"
+          ],
+          "notes": "The north lamp tower of the Maratha courtyard pair. The district records 726 lamp stands on the two towers.",
+          "model_anchor": "Harsiddhi_north_deepastambha",
+          "landing_anchor": "Landing_north_deepastambha",
+          "artwork_description": "Original reconstruction of the masonry core and lamp-cup pattern. The surveyed tier sequence is unavailable."
+        },
+        {
+          "id": "south_deepastambha",
+          "label": "South Deepastambha",
+          "form": "unknown",
+          "kind": "heritage",
+          "deity": "",
+          "evidence": "The south lamp tower of the Maratha courtyard pair. The district records 726 lamp stands on the two towers.",
+          "source_ids": [
+            "UJJAIN_DISTRICT_LAYOUT",
+            "UJJAIN_GALLERY"
+          ],
+          "notes": "The south lamp tower of the Maratha courtyard pair. The district records 726 lamp stands on the two towers.",
+          "model_anchor": "Harsiddhi_south_deepastambha",
+          "landing_anchor": "Landing_south_deepastambha",
+          "artwork_description": "Original reconstruction of the masonry core and lamp-cup pattern. The surveyed tier sequence is unavailable."
         }
       ],
       "inventory_complete": false,
-      "inventory_status": "Source-backed working inventory; exhaustive temple-authority plan review remains incomplete."
+      "inventory_status": "The covered and open routes follow the aerial. Interior art and smaller courtyard shrine identities require additional field verification."
     },
     "prayag_madhaveswari": {
       "scope_note": "Alopibagh's street gateway, covered forecourt and cradle sanctuary. Aerial imagery guides the compound footprint. The district confirms both subsidiary Shiva forms, and their bays are approximate.",

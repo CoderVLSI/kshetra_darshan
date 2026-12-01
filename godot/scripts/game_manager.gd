@@ -188,7 +188,7 @@ var temples: Dictionary = {
 		"devi": "Mata Mahakali",
 		"anga": "Elbow",
 		"bhairava": "Mahakaleshwar",
-		"style": "Malwa Paramara & Giant Deepastambhas",
+		"style": "Maratha courtyard and twin Deepastambhas",
 		"color": Color(0.85, 0.20, 0.20)
 	},
 	"prayag_madhaveswari": {

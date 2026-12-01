@@ -109,6 +109,8 @@ func teleport_to(id: String) -> bool:
 			_player.look_at(target, Vector3.UP)
 		_player.rotation.x = 0.0
 		_player.rotation.z = 0.0
+		if destination.get("focus_height", false):
+			_player.call("focus_destination_height", destination["target"])
 		_last_teleport_id = id
 		_label_tick = 0.0
 		destination_selected.emit(destination)
@@ -242,6 +244,7 @@ func _populate() -> void:
 			"placement_status": status,
 			"artwork_status": artwork,
 			"available": available,
+			"focus_height": bool(entry.get("focus_height", false)),
 		}
 		_destinations.append(destination)
 		if status != "location_unverified":

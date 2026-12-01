@@ -304,13 +304,13 @@
   "ujjain_mahakali": {
     "name": "Mahakali / Harsiddhi",
     "stotram_order": 9,
-    "architecture": "Maratha-period temple ensemble with two prominent lamp pillars before the shrine. The principal group comprises Annapurna between Mahalakshmi and Mahasaraswati; a Sri Yantra and old well are documented.",
-    "deity_form": "Three principal goddess images",
-    "posture": "Central Annapurna between Mahalakshmi and Mahasaraswati",
-    "arms": "Not established",
-    "attributes": "Dark vermilion treatment and Sri Yantra are documented",
-    "deity_notes": "Do not replace the three-image group with one generic four-armed Mahakali or borrow the nearby Gadkalika image.",
-    "uncertainties": "Exact shape, scale and attributes of all three images need a verified frontal image.",
+    "architecture": "East-facing Maratha-period precinct with four gates, an offset courtyard entrance, a low red parapet over the Sabha, and twin oil-darkened lamp towers. Karkoteshwar, the sunken Shakti shrine and the southern baoli are separate locations.",
+    "deity_form": "Vermilion mukha with a silver crown and adornment in the principal sanctum",
+    "posture": "Central worshipped face beneath a tall decorated surround",
+    "arms": "The photographed presentation conceals the underlying figure.",
+    "attributes": "Vermilion face, silver crown, floral adornment, and shrine-specific facial detailing",
+    "deity_notes": "Ujjain district identifies Annapurna with Mahalakshmi and Mahasaraswati in the shared sanctum. The sunken Shakti Peeth with the Sati elbow association is a separate documented feature.",
+    "uncertainties": "The main dressed form is a study from the public shrine photographs. The two flanking identities are documented. Their exact positions and surfaces, and the baoli inscription reading, remain unverified.",
     "reconstruction": false,
     "sources": [
       {
@@ -318,15 +318,35 @@
         "url": "https://ujjain.nic.in/en/tourist-place/harsiddhi/"
       },
       {
-        "title": "National Sanskrit University: Eighteen Shaktipeethas (stotram on PDF pages 2-3)",
-        "url": "https://nsktu.ac.in/wp-content/uploads/2022/01/M35-Eighteen-Shaktipeethas-Prof-Korada-subrahmanyam.pdf"
+        "title": "Ujjain District, Places of Interest, Harsiddhi Temple",
+        "url": "https://ujjain.nic.in/en/places-of-interest/"
       },
       {
-        "title": "Karkotkeshwar Mahadev, Harsiddhi courtyard",
-        "url": "https://myadhyatm.com/karkotkeshwar-mahadev-10-84-ujjain-madhya-pradesh/"
+        "title": "Madhya Pradesh Tourism, Discovering Madhya Pradesh",
+        "url": "https://www.mptourism.com/pdf/Discovering-MP-Final-Book.pdf"
+      },
+      {
+        "title": "Shri Harsiddhi Mata Mandir, architecture, directions and photo gallery",
+        "url": "https://harsiddhimata.com/en/about/"
+      },
+      {
+        "title": "Harsiddhi Mata Mandir gallery, including photographs by Bernard Gagnon, Priyank.bh and Gyanendra Singh Chauhan",
+        "url": "https://harsiddhimata.com/en/gallery/"
+      },
+      {
+        "title": "July 2024 visitor photograph of the painted Sri Yantra and surrounding medallions",
+        "url": "https://www.tripoto.com/trip/ujjain-the-center-navel-of-earth-the-land-of-mahakaal-671874d34322d"
+      },
+      {
+        "title": "Free Press Journal photograph of the covered stepwell entrance, May 2022",
+        "url": "https://www.freepressjournal.in/indore/ujjain-harsiddhi-temples-step-well-cleaned-in-just-a-couple-of-hours"
+      },
+      {
+        "title": "District Census Handbook, Ujjain 2011, Harsiddhi entry",
+        "url": "https://censusindia.gov.in/nada/index.php/catalog/766/download/2714/DH_2011_2318_PART_A_DCHB_UJJAIN.pdf"
       }
     ],
-    "preservation_status": "This is an interpretive scene, not a complete record of surviving carvings or inscriptions. Exact epigraphy and object-by-object sculpture matching remain incomplete."
+    "preservation_status": "The model includes the nine-triangle painted ceiling study, the three-opening recessed Peeth, a faceted Shiva linga and Nandi, both lamp towers, and the covered baoli. The mural text, surrounding portraits, pillar lettering and individual installed surfaces remain incomplete."
   },
   "pithapuram_puruhutika": {
     "name": "Puruhutika / Padagaya",

@@ -52,7 +52,8 @@ func run() -> void:
 		{"id": "madurai_meenakshi", "destinations": 59, "label": "Madurai"},
 		{"id": "kolhapur_mahalakshmi", "destinations": 64, "label": "Kolhapur"},
 		{"id": "jajpur_biraja", "destinations": 32, "label": "Biraja",
-			"unverified": ["jupesvara", "mrityunjayesvara"]}
+			"unverified": ["jupesvara", "mrityunjayesvara"]},
+		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"}
 	]:
 		gm.current_temple_id = site.id
 		var temple = load("res://scenes/temple_world.tscn").instantiate()
@@ -74,6 +75,9 @@ func run() -> void:
 			check(destination.available, "%s destination needs a landing: %s" % [site.label, destination.id])
 			check(destination.placement_status == "existing_model_anchor",
 				"%s destination needs an authored shrine anchor: %s" % [site.label, destination.id])
+		if site.id == "ujjain_mahakali":
+			check(temple.shrine_registry.teleport_to("sri_yantra"), "Harsiddhi Sri Yantra must be a map destination")
+			check(temple.player.pitch_angle > .30, "The camera must look up at Harsiddhi's Sri Yantra")
 		current_scene = null
 		temple.free()
 		await process_frame
