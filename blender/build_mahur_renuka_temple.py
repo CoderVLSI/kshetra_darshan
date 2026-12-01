@@ -17,7 +17,7 @@ if SCRIPT_DIR not in sys.path:
 from common_materials import (
     create_sandstone, create_black_stone, create_gold_metal, create_brass_metal,
     create_flame_emission, create_skin, create_white_dhoti,
-    create_kumkum_red, create_flower_garland, create_white_marble,
+    create_white_marble,
     create_green_foliage, create_tree_bark
 )
 from common_geometry import (
@@ -25,6 +25,8 @@ from common_geometry import (
     create_shikhara, create_deepam, create_hanging_bell,
     create_human_figure, create_mandapa, create_tree
 )
+
+from deity_detail import renuka_face
 
 
 def export_temple_glb(filepath, apply_modifiers=True):
@@ -39,61 +41,6 @@ def export_temple_glb(filepath, apply_modifiers=True):
         export_lights=False,
     )
     print(f"Exported: {filepath}")
-
-
-def create_renuka_deity(name, location, mat_sindoor, mat_gold, mat_garland):
-    """Stylised Renuka face/head sacred form; no invented torso or arms.
-
-    Reference: research/2026-11-16/deities.json, Mahur Renuka profile.
-    This blockout is not a scan of the consecrated image.
-    """
-    x, y, z = location
-    parts = []
-    def sphere(label, pos, radius, scale, material):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=radius, location=pos)
-        obj = bpy.context.active_object
-        obj.name = label
-        obj.scale = scale
-        bpy.ops.object.transform_apply(scale=True)
-        if material: obj.data.materials.append(material)
-        parts.append(obj)
-        return obj
-
-    # The broad vermilion face rests above the decorated altar cloth.
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.58, depth=0.16,
-        location=(x, y, z + 0.08))
-    base = bpy.context.active_object
-    base.name = name + "_Altar"
-    if mat_gold: base.data.materials.append(mat_gold)
-    parts.append(base)
-    sphere(name + "_SacredFace", (x, y, z + 0.72), 0.50, (1.0, 0.58, 1.08), mat_sindoor)
-    dark = create_black_stone("Renuka_Eye_Detail", color=(0.018, 0.012, 0.01, 1))
-    for sign in [-1, 1]:
-        sphere(name + "_Eye", (x + sign * 0.17, y - 0.266, z + 0.82), 0.075,
-            (1.0, 0.25, 0.53), mat_gold)
-        sphere(name + "_Pupil", (x + sign * 0.17, y - 0.285, z + 0.82), 0.035,
-            (0.8, 0.35, 1), dark)
-        sphere(name + "_Earring", (x + sign * 0.47, y - 0.06, z + 0.58), 0.08,
-            (0.75, 0.45, 1.3), mat_gold)
-    sphere(name + "_Nose", (x, y - 0.285, z + 0.68), 0.08, (0.45, 0.8, 1.0), mat_sindoor)
-    sphere(name + "_Bindi", (x, y - 0.27, z + 1.0), 0.04, (1, 0.3, 1), mat_gold)
-    bpy.ops.mesh.primitive_cone_add(vertices=32, radius1=0.42, radius2=0.13, depth=0.34,
-        location=(x, y, z + 1.35))
-    crown = bpy.context.active_object
-    crown.name = name + "_Crown"
-    if mat_gold: crown.data.materials.append(mat_gold)
-    parts.append(crown)
-    # Garland frames the face and remains adornment, not a pair of arms.
-    for i in range(17):
-        angle = math.pi + i * math.pi / 16
-        sphere(name + "_Garland", (x + math.cos(angle) * 0.58, y - 0.03,
-            z + 0.64 + math.sin(angle) * 0.48), 0.065, (1, 1, 1), mat_garland)
-    bpy.ops.object.select_all(action='DESELECT')
-    for obj in parts: obj.select_set(True)
-    bpy.context.view_layer.objects.active = base
-    bpy.ops.object.join()
-    base.name = name
-    return base
 
 
 def marker(name, position):
@@ -243,14 +190,13 @@ def build_mahur_renuka():
     mat_dhoti = create_white_dhoti("Priest_Dhoti")
     mat_paving = create_sandstone("Mahur_Kota_Paving", color=(.45,.41,.34,1))
     mat_roof = create_sandstone("Mahur_Approach_Terracotta", color=(.46,.18,.12,1))
+    mat_upper_roof = create_sandstone("Mahur_Upper_Approach_Teal_Sheet", color=(.085,.33,.32,1))
     mat_sheet = create_sandstone("Mahur_Ritual_Hall_Sheet", color=(.47,.44,.36,1))
     mat_silver = create_brass_metal("Mahur_Silver_Cladding", color=(.77,.78,.81,1))
     mat_marble = create_white_marble("Mahur_Hanuman_Marble")
     mat_soil = create_sandstone("Mahur_Wooded_Slope", color=(.24,.265,.17,1), roughness=.95)
     foliage = create_green_foliage("Mahur_Dry_Forest", color=(.11,.22,.065,1))
     bark = create_tree_bark("Mahur_Forest_Bark")
-    mat_sindoor = create_kumkum_red("Renuka_Sindoor", color=(0.92, 0.15, 0.06, 1.0))
-    mat_garland = create_flower_garland("Marigold_Garland")
 
     # The pavilion and sanctum stand on the summit, above the access stairs.
     build_ridge(mat_soil, mat_paving, foliage, bark)
@@ -292,14 +238,11 @@ def build_mahur_renuka():
             so.data.materials.clear()
             so.data.materials.append(mat_gold)
 
-    # 4. Deity: Deity_Renuka (face/head, sindoor vermilion swaroop)
-    deity = create_renuka_deity(
-        name="Deity_Renuka",
-        location=(0, 4.8, 0.52),
-        mat_sindoor=mat_sindoor,
-        mat_gold=mat_gold,
-        mat_garland=mat_garland
-    )
+    # Worship is from the Sabha Mandapa through the silver-clad doorway.
+    create_platform("Renuka_Altar_Platform", (0,4.52,.5),
+                    size=(1.82,.94,.25), mat=mat_hill_rock)
+    renuka_face("Deity_Renuka", (0,4.28,.68))
+    marker("Renuka_Darshan_Landing", (0,.34,.55))
 
     # 5. Mandapa: Hilltop stone pillared hall
     mandapa_parts = create_mandapa(
@@ -346,11 +289,15 @@ def build_mahur_renuka():
     )
 
     # Nanded's district report describes a silver-clad sanctum entrance.
-    for x in [-.88,.88]:
-        create_platform("Renuka_Silver_Door_Jamb", (x,1.73,.5),
-                        size=(.14,.09,2.65), mat=mat_silver)
-    create_platform("Renuka_Silver_Door_Lintel", (0,1.73,3.12),
-                    size=(1.85,.09,.18), mat=mat_silver)
+    for side in [-1,1]:
+        create_platform("Renuka_Silver_Door_Jamb", (side * .955,1.71,.5),
+                        size=(.31,.08,2.65), mat=mat_silver)
+        create_platform("Renuka_Silver_Jamb_Inner_Fold", (side * .835,1.668,.53),
+                        size=(.04,.025,2.56), mat=mat_silver)
+        create_platform("Renuka_Silver_Jamb_Outer_Fold", (side * 1.072,1.668,.53),
+                        size=(.04,.025,2.56), mat=mat_silver)
+    create_platform("Renuka_Silver_Door_Lintel", (0,1.71,3.09),
+                    size=(2.22,.08,.23), mat=mat_silver)
     for j in range(3):
         create_platform("Renuka_Darshan_Tread", (0,.82 + j * .36,0),
                         size=(1.6,.42,(j+1) * .166), mat=mat_dark_sandstone)
@@ -375,9 +322,9 @@ def build_mahur_renuka():
                          [(-2.9,-38,-4.65), (-2.9,-29.6,-4.35),
                           (-1.9,-21.9,-2.18), (-.9,-14.2,0)], mat_soil)
     build_covered_walk("Mahur_Upper_Approach_West", (2.4,24,0), (6.2,37.2,-3.3),
-                       22, mat_dark_sandstone, mat_roof)
+                       22, mat_dark_sandstone, mat_upper_roof)
     build_covered_walk("Mahur_Upper_Approach_Bend", (6.2,37.2,-3.3), (3.2,51,-7.8),
-                       27, mat_dark_sandstone, mat_roof)
+                       27, mat_dark_sandstone, mat_upper_roof)
     create_platform("Mahur_North_Arrival_Landing", (3.2,52,-8.35),
                     size=(5.1,4,.55), mat=mat_dark_sandstone)
 

@@ -132,15 +132,38 @@ def crown_band(s,p,width,z,y,tiers=4):
 def renuka_face(name,location):
     s=Sculpture();p=palette(s)
     def sculpt(v):
+        # The district photograph shows a flared silhouette at eye level.
+        v.x *= .86 + .14 * math.exp(-((v.z - .15) / .13) ** 2)
         if v.y<0:
             # Continuous nose, cheeks and brow are deformed into the head mesh.
-            nose=.065*math.exp(-(v.x/.07)**2-((v.z+.03)/.15)**2)
+            nose=.092*math.exp(-(v.x/.12)**2-((v.z+.09)/.15)**2)
             cheek=.022*(math.exp(-((v.x-.24)/.13)**2)+math.exp(-((v.x+.24)/.13)**2))*math.exp(-((v.z+.08)/.18)**2)
             v.y-=nose+cheek
         return v
     s.ellipsoid((0,0,.67),(.53,.27,.59),p['orange'],128,96,sculpt)
-    # Painted central turmeric field: a shallow surface rather than a new face.
-    s.ellipsoid((0,-.255,.85),(.145,.035,.34),p['yellow'],64,48)
+    for sign in [-1,1]:
+        s.ellipsoid((sign*.434,-.054,.86),(.1756,.100,.073),p['orange'],64,32)
+    # Project the turmeric paint onto the front of the mask. Its outline
+    # broadens across the forehead and nose and narrows between the eyes.
+    paint_profile = [
+        (.455,.025), (.48,.114), (.52,.146), (.59,.124),
+        (.68,.086), (.76,.061), (.84,.057), (.92,.083),
+        (1.00,.125), (1.08,.118), (1.15,.091), (1.21,.025),
+    ]
+    first = len(s.vertices)
+    columns = 25
+    for z,width in paint_profile:
+        for column in range(columns):
+            u = width * (2 * column / (columns - 1) - 1)
+            relative_z = z - .67
+            front = -.27 * math.sqrt(max(0, 1 - (u/.53)**2 - (relative_z/.59)**2))
+            x,y,_ = sculpt(Vector((u,front,relative_z)))
+            s.vertices.append((x,y-.008,z))
+    for row in range(len(paint_profile)-1):
+        for column in range(columns-1):
+            index = first + row * columns + column
+            s.faces.append((index,index+1,index+1+columns,index+columns))
+            s.face_materials.append(p['yellow'])
     for sign in [-1,1]:
         x=sign*.205
         s.ellipsoid((x,-.257,.82),(.147,.018,.070),p['black'],64,32)
@@ -156,8 +179,8 @@ def renuka_face(name,location):
         s.rosette((sign*.51,-.10,.66),.072,p['gold'],p['red'],10)
         # Fine hanging ear ornaments.
         for n in range(5):s.ellipsoid((sign*.51,-.13,.59-n*.024),(.012,.010,.014),p['gold'],12,8)
-    s.ellipsoid((0,-.299,.49),(.100,.012,.027),p['red'],64,24)
-    s.ellipsoid((0,-.312,.484),(.070,.009,.012),p['black'],48,16)
+    s.ellipsoid((0,-.275,.426),(.070,.020,.030),p['red'],64,24)
+    s.ellipsoid((0,-.294,.427),(.044,.007,.014),p['black'],48,16)
     s.ellipsoid((0,-.299,.94),(.014,.007,.014),p['red'],24,16)
     # Crescent and bindi on the turmeric-painted forehead.
     crescent=[(.045*math.cos(math.pi*i/30),-.292,1.034-.025*math.sin(math.pi*i/30)) for i in range(31)]
@@ -166,13 +189,17 @@ def renuka_face(name,location):
     ring=[(.19+.055*math.cos(math.tau*i/60),-.33,.54+.055*math.sin(math.tau*i/60)) for i in range(61)]
     s.tube(ring,.004,p['silver'],8)
     for n in range(4):s.ellipsoid((.205,-.34,.48-n*.018),(.010,.007,.010),p['silver'],12,8)
-    crown_band(s,p,.62,1.13,-.13,5)
+    crown_band(s,p,.62,1.058,-.13,5)
     for side in [-1,1]:
-        for n in range(5):s.rosette((side*(.16+n*.092),-.16,1.41-n*.022),.043,p['gold'],p['green'] if n%2==0 else None,10)
-    s.rosette((0,-.19,1.43),.065,p['gold'],p['red'],12)
+        for n in range(5):s.rosette((side*(.16+n*.092),-.16,1.338-n*.022),.043,p['gold'],p['green'] if n%2==0 else None,10)
+    s.rosette((0,-.19,1.358),.065,p['gold'],p['red'],12)
     garland(s,p,.61,.99,.85,-.05,115)
     garland(s,p,.66,.99,.90,-.01,125)
-    return s.finish(name,location,.94)
+    obj = s.finish(name,location)
+    # District record: a five-foot by four-foot mask. The widest orange
+    # relief is already four feet across; stretch its vertical profile.
+    obj.scale.z = 1.524 / 1.18
+    return obj
 
 
 def add_reference_ornaments(obj,temple_id):

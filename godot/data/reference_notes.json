@@ -283,15 +283,15 @@
     "preservation_status": "The scene preserves the west approach, wooden Garuda hall, Kasav Chowk, Pitali Umbartha, three sanctums, Matulinga level, cardinal gates, ceiling-panel positions and named court bays. Many secondary artworks are location markers or studies. Exact installed forms, individual Ashtadikpala reliefs and inscriptions are still incomplete. Heritage notes record four inscriptions described by the Gazetteer. Dikshit documented a 1182 CE Śilāhāra grant in the Hari-Hareśvara shrine wall. The in-scene engravings and the latter slab’s current position are unverified."
   },
   "mahur_renuka": {
-    "name": "Ekaveerika / Renuka",
+    "name": "Renuka Mata, Mahur",
     "stotram_order": 8,
     "architecture": "Hilltop temple with a sanctum and assembly hall, a silver-clad doorway and a large worshipped face/head form. Steps and the hill approach are part of its setting.",
     "deity_form": "Head/face sacred form",
     "posture": "Face/head form, not a full standing body",
     "arms": "Not applicable to the visible main sacred form",
     "attributes": "Prominent painted eyes, facial ornaments and crown",
-    "deity_notes": "Do not invent a full multi-armed body beneath the worshipped face. Preserve this temple's distinctive facial proportions.",
-    "uncertainties": "Paint, jewellery and alankara change; distinguish decoration from the underlying form.",
+    "deity_notes": "The district records a five-by-four-foot mask. The Peetha hymn names Ekaveerika at Mahur, and National Sanskrit University records a separate Ekaveerika shrine tradition.",
+    "uncertainties": "Paint, jewellery and alankara change. The depth of the face, full doorway ornament and subsidiary images require further documentation.",
     "reconstruction": false,
     "sources": [
       {
@@ -308,7 +308,11 @@
       },
       {
         "title": "Nanded District Socioeconomic Review 2024-25, Renuka entry",
-        "url": "https://des2.mahaonline.gov.in/files/publication/dsa/2024-25/DSA_Nanded_2024-25.pdf"
+        "url": "https://des2.mahaonline.gov.in/files/publication/dsa/2024-25/DSA_Nanded_2024-25.pdf#page=338"
+      },
+      {
+        "title": "National Sanskrit University, Eighteen Shaktipeethas, Mahur tradition",
+        "url": "https://nsktu.ac.in/wp-content/uploads/2022/01/M35-Eighteen-Shaktipeethas-Prof-Korada-subrahmanyam.pdf#page=41"
       }
     ],
     "preservation_status": "This is an interpretive scene, not a complete record of surviving carvings or inscriptions. Exact epigraphy and object-by-object sculpture matching remain incomplete."

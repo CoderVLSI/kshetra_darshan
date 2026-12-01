@@ -1,6 +1,8 @@
 # Kshetra Darshan handoff
 
-Updated 1 December 2026 after rebuilding the Jogulamba compound in Alampur.
+Updated 1 December 2026 after rebuilding the Jogulamba compound in Alampur and refining Mahur’s Renuka darshan.
+
+Mahur uses the district’s five-by-four-foot dimensions and photograph for the Renuka mask. The map lands visitors at the Sabha Mandapa outside the silver-clad doorway. The heritage panel credits the separate Ekaveerika tradition documented by National Sanskrit University. Mahur’s exact roof geometry, installed subsidiary images and original doorway lettering still require better references.
 
 Current status is a playable procedural preview with 21 scenes and 395 mapped destinations, with six additional searchable records whose positions remain unverified. Ujjain has 16 named stops including the painted Sri Yantra, the twin deepastambhas, Karkoteshwar, the sunken Shakti Peeth and the covered baoli. Jajpur has 30 mapped stops including the east lion gate, Girija’s sanctuary, Nabhi Gaya, the recessed Ishaneshwara shrine, Bagalamukhi’s doorway and the two Deva Sabha halls. Kolhapur has 64 named destinations spanning the western timber hall, the three sanctums, the upper Matulinga shrine, the four gates and the named court bays. Madurai has 59 named stops. Its twin east-facing sanctuaries, inner prakaras, Golden Lily Tank, northeastern Thousand Pillar Hall and separate approach halls follow the archival plans and aerial imagery. Jwalamukhi has 18 named stops across the flame chamber and terraces. Sharada Peeth has eight stops around its roofless sanctuary and enclosure. Kamakhya has 20 stops in its main compound, and Srisailam has 45. The files under `research/2026-11-16/` record the earlier audit, and `godot/data/reference_notes.json` contains the sources and limits for current scenes.
 

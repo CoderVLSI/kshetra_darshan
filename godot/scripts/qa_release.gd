@@ -55,6 +55,7 @@ func run() -> void:
 			"unverified": ["jupesvara", "mrityunjayesvara"]},
 		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"},
 		{"id": "alampur_jogulamba", "destinations": 9, "label": "Jogulamba"},
+		{"id": "mahur_renuka", "destinations": 4, "label": "Mahur"},
 		{"id": "draksharama_manikyamba", "destinations": 28, "label": "Draksharamam",
 			"unverified": ["sankaranarayana", "kulottunga_lamp_inscriptions"]},
 		{"id": "pithapuram_puruhutika", "destinations": 8, "label": "Pada Gaya",
@@ -83,6 +84,10 @@ func run() -> void:
 		if site.id == "ujjain_mahakali":
 			check(temple.shrine_registry.teleport_to("sri_yantra"), "Harsiddhi Sri Yantra must be a map destination")
 			check(temple.player.pitch_angle > .30, "The camera must look up at Harsiddhi's Sri Yantra")
+		if site.id == "mahur_renuka":
+			check(temple.shrine_registry.teleport_to("main"), "Renuka darshan must be a map destination")
+			var landing := Basis(Vector3.UP, deg_to_rad(27.0)) * Vector3(temple.player.global_position)
+			check(landing.z > -1.71, "Renuka darshan must land outside the sanctum threshold")
 		current_scene = null
 		temple.free()
 		await process_frame

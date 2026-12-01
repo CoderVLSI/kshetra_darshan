@@ -3836,6 +3836,11 @@
           "id": "MAHUR_TRUST",
           "title": "Renuka Devi Mata Charitable Trust, Mahur pilgrimage traditions",
           "url": "https://www.renukadevitrust.org/about-us/the-renuka-devi-temple-as-a-shakti-peeth/"
+        },
+        {
+          "id": "MAHUR_EKAVEERIKA",
+          "title": "National Sanskrit University, Eighteen Shaktipeethas, Mahur tradition",
+          "url": "https://nsktu.ac.in/wp-content/uploads/2022/01/M35-Eighteen-Shaktipeethas-Prof-Korada-subrahmanyam.pdf#page=41"
         }
       ],
       "excluded": [
@@ -3867,19 +3872,22 @@
       "shrines": [
         {
           "id": "main",
-          "label": "Ekaveerika / Renuka",
-          "deity": "Ekaveerika / Renuka",
+          "label": "Renuka Mata Darshan",
+          "deity": "Renuka Mata",
           "form": "sacred_symbol",
           "kind": "main",
           "evidence": "Main sacred destination documented by the cited source.",
           "source_ids": [
             "MAHUR",
             "MAHUR_DISTRICT_RECORD",
-            "MAHUR_TRUST"
+            "MAHUR_TRUST",
+            "MAHUR_EKAVEERIKA"
           ],
           "model_anchor": "Deity_Renuka",
+          "landing_anchor": "Renuka_Darshan_Landing",
           "placement": null,
-          "notes": "The district describes a stepped hilltop approach, a Sabha Mandapa and a silver-clad sanctum doorway. The vermilion face represents Renuka, also known here in the Shakti Peetha tradition as Ekaveerika."
+          "artwork_description": "Sculptural study of the district photograph and its five-by-four-foot mask measurements. The depth and adornment remain approximate.",
+          "notes": "The hilltop temple worships Renuka Mata. Darshan is from the Sabha Mandapa through the silver-clad sanctum doorway. The Peetha hymn names Ekaveerika at Mahur, and National Sanskrit University records a tradition of a separate Ekaveerika shrine."
         },
         {
           "id": "hanuman",
