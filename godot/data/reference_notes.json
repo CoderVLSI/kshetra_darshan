@@ -351,13 +351,13 @@
   "pithapuram_puruhutika": {
     "name": "Puruhutika / Padagaya",
     "stotram_order": 10,
-    "architecture": "Puruhutika occupies the Kukkuteswara shared temple campus. Gateways, Shiva sanctum, Nandi, associated shrines and Padagaya water body determine the layout; it is not a freestanding Devi-only compound.",
+    "architecture": "Puruhutika occupies the Kukkuteswara shared campus. The aerial and ground references guide the large sunken east tank, its stepped ghats, the raised Gayasura pavilion along the temple-side bank and the blue-grey gopuram. Kukkuteswara and Ekasila Nandi lie west of the water.",
     "deity_form": "Four-armed main murti",
-    "posture": "Current pose needs photograph confirmation",
+    "posture": "The game models a figure with broad, draped crossed knees, based on publicly photographed adornment. Bare carving remains unverified.",
     "arms": "Four, documented by university source",
     "attributes": "Seed bag (beeja), axe (parashu), lotus (kamala), dish (madhu patra); lower-right to lower-left order given in course",
-    "deity_notes": "Do not use random weapons or confuse Puruhutika with Rajarajeshwari or a Dattatreya image from the shared campus.",
-    "uncertainties": "Hand-order wording must be resolved visually before sculpting; do not mirror the image.",
+    "deity_notes": "The game models the four documented attributes alongside an ornamental crown and festival garlands.",
+    "uncertainties": "Adornment obscures portions of the installed figure. Hand placement follows the course description. The exact Dattatreya doorway, individual pavilion attendants, lettering and sanctum reliefs are still under review. The Prithvisvara pillar inscription belongs to the separate Kunti Madhava temple.",
     "reconstruction": false,
     "sources": [
       {
@@ -371,6 +371,22 @@
       {
         "title": "Kukkuteswara Temple, Pithapuram: photographic walkthrough",
         "url": "https://hindutemples-india.blogspot.com/2019/06/kukkuteswara-swamy-temple-pithapuram-temple.html"
+      },
+      {
+        "title": "National Sanskrit University, Eighteen Shaktipeethas, p. 45",
+        "url": "https://nsktu.ac.in/wp-content/uploads/2022/01/M35-Eighteen-Shaktipeethas-Prof-Korada-subrahmanyam.pdf#page=45"
+      },
+      {
+        "title": "Puruhutika Dasara Navaratri photographs",
+        "url": "https://hindupad.com/pithapuram-puruhutika-devi-temple-navaratri-utsavams/"
+      },
+      {
+        "title": "Gayasura statue and polychrome pavilion, visitor photograph",
+        "url": "https://2.bp.blogspot.com/-KbLxvhl6LtA/UUVUiHjS4ZI/AAAAAAAAA9c/YTPiJt-2Ba4/s1600/DSC02021.JPG"
+      },
+      {
+        "title": "E. Hultzsch, Pithapuram Pillar Inscription of Prithvisvara, Epigraphia Indica IV",
+        "url": "https://whatisindia.com/inscriptions/epigraphica_indica/vol4_1896-97/hultzsch.html"
       }
     ],
     "preservation_status": "This is an interpretive scene, not a complete record of surviving carvings or inscriptions. Exact epigraphy and object-by-object sculpture matching remain incomplete."

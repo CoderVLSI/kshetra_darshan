@@ -4897,7 +4897,7 @@
       "inventory_status": "Both principal sanctuaries, fourteen named lingas in the two shrine rows, two Veerabhadra forms, documented subsidiary deities, the four gateways and covered springs. Installed images, additional lesser shrines and the complete relief and inscription inventory need field verification."
     },
     "pithapuram_puruhutika": {
-      "scope_note": "Main temple compound only. Shrine identities are sourced; layout and iconographic detail are schematic unless separately verified.",
+      "scope_note": "The Pada Gaya enclosure. The east tank and its Gayasura pavilion follow the aerial footprint and visitor photographs. Regional traditions identify the other shrines and their relative positions. Individual shrine footprints and installed images still require closer references.",
       "sources": [
         {
           "id": "PITHAPURAM_APSAC",
@@ -4908,9 +4908,47 @@
           "id": "PITHAPURAM_LAYOUT",
           "title": "Sri Raja Rajeswari Peetham, Pithikayam Purhuthika",
           "url": "https://sites.google.com/view/srirajarajeswaripeetham/ashtadasa-shakthipeetalu/pithikayam-purhuthika"
+        },
+        {
+          "id": "PITHAPURAM_DISTRICT",
+          "title": "East Godavari district, Kukkuteshwara Swamy Temple",
+          "url": "https://eastgodavari.ap.gov.in/lord-kukkuteshwara-swamy-temple/"
+        },
+        {
+          "id": "PITHAPURAM_DATTA_HISTORY",
+          "title": "Sripada Srivallabha organisation, Aavirbhavam, p. 9",
+          "url": "https://www.sripadasrivallabha.org/pdf/Aavirbhavam%20English%20Book%20edited%20by%20raja.pdf#page=9"
+        },
+        {
+          "id": "PITHAPURAM_TANK_PHOTO",
+          "title": "Pada Gaya tank and ghat, visitor photograph",
+          "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/82/66/28/sri-kukkuteswara-swamy.jpg?h=1200&s=1&w=1200"
+        },
+        {
+          "id": "PITHAPURAM_GAYASURA_PHOTO",
+          "title": "Gayasura figure and pavilion columns, close visitor photograph",
+          "url": "https://2.bp.blogspot.com/-KbLxvhl6LtA/UUVUiHjS4ZI/AAAAAAAAA9c/YTPiJt-2Ba4/s1600/DSC02021.JPG"
+        },
+        {
+          "id": "PITHAPURAM_MURTI_NSKU",
+          "title": "National Sanskrit University, Eighteen Shaktipeethas, Puruhutika iconography",
+          "url": "https://nsktu.ac.in/wp-content/uploads/2022/01/M35-Eighteen-Shaktipeethas-Prof-Korada-subrahmanyam.pdf#page=45"
+        },
+        {
+          "id": "PITHAPURAM_ALANKARAM",
+          "title": "Puruhutika, festival adornment photographs",
+          "url": "https://hindupad.com/pithapuram-puruhutika-devi-temple-navaratri-utsavams/"
+        },
+        {
+          "id": "PITHAPURAM_GATE_PHOTO",
+          "title": "Rajachandra, front photograph of Pada Gaya gopuram",
+          "url": "https://4.bp.blogspot.com/-nEyYf_CXelQ/UL2SCcfaKgI/AAAAAAAAFlA/8mDrtzo4AYw/s1600/pada%2Bgaya%2Bexit.jpg"
         }
       ],
-      "excluded": [],
+      "excluded": [
+        "Sripada Srivallabha Mahasamsthanam in Pithapuram",
+        "Kunthi Madhava Swami Temple"
+      ],
       "shrines": [
         {
           "id": "main",
@@ -4921,11 +4959,16 @@
           "evidence": "Main sacred destination documented by the cited source.",
           "source_ids": [
             "PITHAPURAM_APSAC",
-            "PITHAPURAM_LAYOUT"
+            "PITHAPURAM_LAYOUT",
+            "PITHAPURAM_MURTI_NSKU",
+            "PITHAPURAM_ALANKARAM"
           ],
           "model_anchor": "Deity_Puruhutika",
+          "landing_anchor": "Landing_Puruhutika",
           "placement": null,
-          "notes": "Puruhutika faces south from the northeast of the shrine group. Exact courtyard coordinates and installed image details remain approximate."
+          "notes": "Puruhutika faces south from the northeast of the shrine group. The study carries a seed pouch, axe, lotus and dish, the four attributes documented by the National Sanskrit University.",
+          "artwork_description": "Four-armed dark-stone figure with festival adornment based on published photographs. Individual features of the installed carving remain approximate.",
+          "label_height": 1.24
         },
         {
           "id": "kukkuteswara",
@@ -4938,22 +4981,82 @@
             "PITHAPURAM_APSAC"
           ],
           "model_anchor": "Kukkuteswara_Lingam_Study",
+          "landing_anchor": "Landing_Kukkuteswara",
           "placement": null,
           "notes": "The Shiva sanctuary stands west of the Pada Gaya tank. The linga and architectural dimensions are studies."
         },
         {
           "id": "dattatreya",
-          "label": "Dattatreya",
+          "label": "Swayambhu Dattatreya",
           "deity": "Dattatreya",
           "form": "unknown",
           "kind": "subsidiary",
-          "evidence": "Named within the main precinct by the cited source.",
+          "evidence": "The district survey lists Dattatreya. The Sripada tradition places the Swayambhu shrine behind Kukkuteswara.",
           "source_ids": [
-            "PITHAPURAM_APSAC"
+            "PITHAPURAM_APSAC",
+            "PITHAPURAM_DATTA_HISTORY"
           ],
-          "model_anchor": null,
-          "placement": null,
-          "notes": "Campus Dattatreya record; do not relocate the separate Sripada Vallabha samsthanam here."
+          "location_unverified": true,
+          "notes": "The exact shrine building and installed sacred form still need confirmation."
+        },
+        {
+          "id": "rajarajeshwari",
+          "label": "Rajarajeshwari Devi",
+          "deity": "Rajarajeshwari Devi",
+          "form": "devi",
+          "kind": "subsidiary",
+          "evidence": "The Sri Raja Rajeswari Peetham account includes Rajarajeshwari in the Kukkuteswara temple.",
+          "source_ids": ["PITHAPURAM_LAYOUT"],
+          "location_unverified": true,
+          "notes": "The source gives the parent temple. The accessible bay and installed form need confirmation."
+        },
+        {
+          "id": "ekasila_nandi",
+          "label": "Ekasila Nandi",
+          "deity": "Nandi",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "The district account describes a single-stone Nandi on the approach to Kukkuteswara.",
+          "source_ids": ["PITHAPURAM_DISTRICT", "PITHAPURAM_APSAC"],
+          "model_anchor": "Kukkuteswara_Ekasila_Nandi",
+          "landing_anchor": "Landing_Kukkuteswara_Ekasila_Nandi",
+          "artwork_description": "Study of the bull facing the Shiva sanctum. Its carving and installed dimensions remain approximate."
+        },
+        {
+          "id": "pada_gaya_ghat",
+          "label": "Pada Gaya · Pushkarini",
+          "deity": "",
+          "form": "sacred_symbol",
+          "kind": "heritage",
+          "evidence": "This stepped temple tank is associated with Gayasura’s feet in the site tradition. Pilgrims come for shraddha and other ancestral rites.",
+          "source_ids": ["PITHAPURAM_DISTRICT", "PITHAPURAM_TANK_PHOTO", "PITHAPURAM_LAYOUT"],
+          "model_anchor": "PadaGaya_Ghat",
+          "landing_anchor": "Landing_PadaGaya_Ghat"
+        },
+        {
+          "id": "gayasura_pavilion",
+          "label": "Gayasura · Tank Pavilion",
+          "deity": "",
+          "form": "sacred_symbol",
+          "kind": "heritage",
+          "evidence": "A roofed pavilion in the tank contains a painted reclining Gayasura with smaller figures above and behind him.",
+          "source_ids": ["PITHAPURAM_GAYASURA_PHOTO", "PITHAPURAM_LAYOUT"],
+          "model_anchor": "Gayasura_Pavilion",
+          "landing_anchor": "Landing_Gayasura_Pavilion",
+          "artwork_description": "Photo-based study of the reclining statue and its polychrome pavilion, viewed from the west ghat. The attendant statues and inscriptions remain incomplete."
+        },
+        {
+          "id": "raja_gopuram",
+          "label": "Pada Gaya · Raja Gopuram",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "Photographs document the blue-grey gate tower, axial openings, gold relief figures and roof crest.",
+          "source_ids": ["PITHAPURAM_LAYOUT", "PITHAPURAM_GATE_PHOTO"],
+          "model_anchor": "PadaGaya_Raja_Gopuram",
+          "landing_anchor": "Landing_PadaGaya_Raja_Gopuram",
+          "focus_height": true,
+          "artwork_description": "The tower profile and openings follow the photograph. Relief figures are representative studies."
         }
       ],
       "inventory_complete": false,

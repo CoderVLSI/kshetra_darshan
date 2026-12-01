@@ -21,9 +21,9 @@ from common_materials import (
 )
 from common_geometry import (
     clear_scene, create_pillar, create_platform, create_garbhagriha,
-    create_shikhara, create_gopuram, create_deepam, create_hanging_bell, create_kunda,
-    create_human_figure, create_ground_plane, create_mandapa,
-    create_prakara_wall, create_nandi, export_glb
+    create_shikhara, create_deepam, create_hanging_bell,
+    create_human_figure, create_mandapa, create_tree,
+    create_nandi, export_glb
 )
 
 
@@ -121,131 +121,294 @@ def create_sub_shrine(name, location, size=(2.2, 2.2, 2.6), mat_stone=None, mat_
     return plinth
 
 
-def create_pada_gaya_tank(name, location, size=(8.0, 8.0, 1.6), mat_granite=None, mat_water=None, mat_gold=None):
-    """Creates the sacred Pada Gaya Sarovar (tank) with stepped ghats and central mandapa."""
-    kunda_objs = create_kunda(
-        name=name,
-        location=location,
-        size=size,
-        mat_stone=mat_granite,
-        mat_water=mat_water,
-        steps=4
-    )
-    # Small central Neerazhi Mandapa in the tank center
-    bpy.ops.mesh.primitive_cube_add(size=2, location=(location[0], location[1], location[2] + 0.3))
-    cm = bpy.context.active_object
-    cm.scale = (0.7, 0.7, 0.3)
-    cm.name = f"{name}_Central_Mandapa"
+def reference_point(name, location):
+    point = bpy.data.objects.new(name, None)
+    point.location = location
+    bpy.context.collection.objects.link(point)
+
+
+def create_pada_gaya_gateway(x, y, stone, trim, gilding):
+    """Use the photographed blue-grey five-bay tower and gold reliefs."""
+    gate = "Pada_Gaya_Raja_Gopuram"
+
+    def relief(px, py, z, scale, facing):
+        for label, dx, dz, rx, rz, pitch in (
+            ("Body", 0, .54, .23, .24, 0),
+            ("Drapery", 0, .28, .17, .19, 0),
+            ("Crown", 0, .92, .105, .11, 0),
+            ("Head", 0, .78, .106, .12, 0),
+            ("Leg", -.079, .114, .062, .12, -.05),
+            ("Leg", .079, .114, .062, .12, .05),
+            ("Arm", -.24, .61, .054, .175, -.52),
+            ("Arm", .24, .61, .054, .175, .52),
+        ):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8,
+                location=(px + dx * scale, py, z + dz * scale))
+            model = bpy.context.object
+            model.name = f"{gate}_OrnamentDetail_{label}"
+            model.scale = (rx * scale, .095 * scale, rz * scale)
+            model.rotation_euler.y = pitch * facing
+            model.data.materials.append(gilding)
+
+    for side in (-1, 1):
+        create_platform(f"{gate}_Jamb", (x + side * 2.36, y, 0), (2.08, 3.58, 3.2), stone)
+        for end in (-1, 1):
+            create_platform(f"{gate}_JambTrim", (x + side * 1.43, y + end * 1.84, 0),
+                            (.28, .31, 3.2), trim)
+            relief(x + side * 2.28, y + end * 1.84, 1.24, 1.24, end)
+    create_platform(f"{gate}_Lintel", (x, y, 3.2), (7.24, 3.78, .47), trim)
+    z = 3.67
+    for level in range(5):
+        ratio = 1.0 - .117 * level
+        half_width, half_depth, gap = 3.4 * ratio, 1.80 * ratio, .42 * ratio
+        tier_height = 1.35 - .11 * level
+        for side in (-1, 1):
+            create_platform(f"{gate}_Tier", (x + side * (half_width + gap) / 2, y, z),
+                            (half_width - gap, 2 * half_depth, tier_height - .2), stone)
+            for end in (-1, 1):
+                front_y = y + end * half_depth
+                for offset in (.9, 2.45):
+                    relief(x + side * offset * ratio, front_y + end * .06, z + .10, .94 * ratio, end)
+                create_platform(f"{gate}_BayFrame", (x + side * gap, front_y, z),
+                                (.13, .15, tier_height - .18), trim)
+        for edge, band in enumerate((.08, tier_height - .23, tier_height - .1)):
+            create_platform(f"{gate}_Cornice", (x, y, z + band),
+                            (2 * half_width + .16 + edge * .06, 2 * half_depth + .16, .1), trim)
+        z += tier_height
+    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=.80, depth=3.27, location=(x, y, z + .24))
+    crown = bpy.context.object
+    crown.name = f"{gate}_BarrelCrest"
+    crown.rotation_euler.y = math.pi / 2
+    crown.scale.x = .55
+    crown.data.materials.append(stone)
+    for idx in range(-2, 3):
+        bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=.115, radius2=.034,
+                                       depth=.38, location=(x + idx * .59, y, z + .83))
+        bpy.context.object.name = f"{gate}_Kalasha"
+        bpy.context.object.data.materials.append(gilding)
+    reference_point("PadaGaya_Raja_Gopuram", (x, y, 4.2))
+    reference_point("Landing_PadaGaya_Raja_Gopuram", (x, y + 4.0, 0))
+
+
+def create_pada_gaya_tank(paving, stone, water, colors):
+    """Lay out the sunken east tank and its raised Gayasura pavilion."""
+    west, east, south, north = .5, 30.5, -21.0, 15.0
+    pink, yellow, blue, green, red, cream, gold = colors
+    for side, x1, x2, y1, y2 in (
+        ("West", -38, west, -29, 30),
+        ("East", east, 36, -29, 30),
+        ("South", west, east, -29, south),
+        ("North", west, east, north, 30),
+    ):
+        create_platform(f"Ground_{side}", ((x1 + x2) / 2, (y1 + y2) / 2, -.3),
+                        (x2 - x1, y2 - y1, .3), paving)
+    center_x, center_y = (west + east) / 2, (south + north) / 2
+    width, length = east - west, north - south
+    create_platform("Pada_Gaya_Basin", (center_x, center_y, -1.88), (width, length, .22), stone)
+    bpy.ops.mesh.primitive_plane_add(size=2, location=(center_x, center_y, -.79))
+    surface = bpy.context.object
+    surface.name = "Pada_Gaya_Water"
+    surface.scale = (width / 2, length / 2, 1)
     bpy.ops.object.transform_apply(scale=True)
-    if mat_granite: cm.data.materials.append(mat_granite)
+    surface.data.materials.append(water)
+    for step in range(6):
+        inset = step * .38
+        top = -step * .21
+        for side, coords, dimensions in (
+            ("West", (west + inset + .19, center_y), (.38, length - 2 * inset)),
+            ("East", (east - inset - .19, center_y), (.38, length - 2 * inset)),
+            ("North", (center_x, north - inset - .19), (width - 2 * (inset + .38), .38)),
+            ("South", (center_x, south + inset + .19), (width - 2 * (inset + .38), .38)),
+        ):
+            create_platform(f"Pada_Gaya_{side}_Ghat_{step}", (*coords, -1.66),
+                            (*dimensions, top + 1.66), paving if step == 0 else stone)
 
-    bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.5, radius2=0.1, depth=0.6,
-                                    location=(location[0], location[1], location[2] + 0.9))
-    top = bpy.context.active_object
-    top.name = f"{name}_Mandapa_Top"
-    if mat_gold: top.data.materials.append(mat_gold)
+    # The aerial shows this pavilion near the temple-side bank. The sculpture
+    # reads along its long side from the ghat, above the blue moulded pedestal.
+    x, y = 4.25, 8.0
+    for name, z, sx, sy, h, material in (
+        ("Support", -1.66, 2.8, 5.6, 2.18, blue),
+        ("LowerCornice", -.4, 2.97, 5.77, .14, blue),
+        ("UpperCornice", .31, 3.14, 5.95, .22, blue),
+        ("SculpturePlinth", .53, 2.98, 5.8, .17, red),
+        ("Ceiling", 2.87, 3.11, 6.03, .14, cream),
+        ("Fascia", 3.01, 3.28, 6.2, .22, yellow),
+        ("Eave", 3.23, 3.43, 6.34, .10, green),
+        ("Roof", 3.33, 3.05, 5.97, .20, red),
+    ):
+        create_platform(f"Gayasura_{name}", (x, y, z), (sx, sy, h), material)
+    for column_x in (-1.27, 1.27):
+        for column_y in (-2.63, 2.63):
+            for name, z, w, h, material in (
+                ("Foot", .70, .47, .16, cream), ("Socle", .86, .35, .27, pink),
+                ("Shaft", 1.13, .24, 1.30, blue), ("Band", 2.43, .33, .13, green),
+                ("Capital", 2.56, .44, .31, pink),
+            ):
+                create_platform(f"Gayasura_Column_{name}", (x + column_x, y + column_y, z),
+                                (w, w, h), material)
+            for stripe in range(3):
+                create_platform("Gayasura_Column_GiltFillet",
+                                (x + column_x - .123, y + column_y + (stripe - 1) * .052, 1.21),
+                                (.016, .018, 1.13), yellow)
 
-    return kunda_objs + [cm, top]
+    def oval(name, offset, scale, material, pitch=0.0):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12,
+                                            location=(x + offset[0], y + offset[1], offset[2]))
+        obj = bpy.context.object
+        obj.name = f"Gayasura_OrnamentDetail_{name}"
+        obj.scale = scale
+        obj.rotation_euler.x = pitch
+        obj.data.materials.append(material)
+        for face in obj.data.polygons:
+            face.use_smooth = True
+
+    oval("Torso", (0, .82, 1.02), (.49, 1.17, .32), gold)
+    oval("YellowDrapery", (0, -1.16, .98), (.46, 1.43, .27), yellow)
+    oval("GreenSash", (0, -.06, 1.04), (.49, .34, .26), green, .23)
+    for fold in range(7):
+        oval("HemFold", (0, -.46 - fold * .27, .995), (.453 - fold * .008, .086, .27), gold, -.22)
+    oval("Hair", (0, 1.97, .96), (.45, .49, .22), stone)
+    oval("Face", (-.09, 1.98, 1.18), (.37, .40, .29), gold, -.14)
+    oval("Crown", (0, 2.27, 1.07), (.41, .19, .25), yellow, -.35)
+    oval("Nose", (-.21, 1.95, 1.41), (.085, .074, .068), gold)
+    oval("Moustache", (-.16, 1.80, 1.37), (.22, .055, .028), stone, -.15)
+    oval("ChestNecklace", (-.23, 1.26, 1.21), (.30, .063, .08), yellow, -.21)
+    oval("CrownJewel", (-.287, 2.28, 1.21), (.065, .089, .045), green)
+    for side in (-1, 1):
+        oval("Eye", (-.10 + side * .16, 2.04, 1.397), (.067, .033, .02), cream)
+        oval("Pupil", (-.10 + side * .16, 2.035, 1.412), (.026, .023, .013), stone)
+        oval("Earring", (side * .36, 1.95, 1.09), (.085, .086, .105), yellow)
+        oval("Arm", (side * .49, .68, .96), (.125, .78, .14), gold)
+        oval("Armlet", (side * .49, 1.15, .97), (.135, .082, .153), yellow)
+        oval("ArmletJewel", (side * .594, 1.15, 1.02), (.052, .055, .041), green)
+        oval("Bangle", (side * .49, .12, .96), (.137, .08, .15), yellow)
+        oval("Hand", (side * .46, -.08, .94), (.12, .26, .108), gold)
+        oval("Foot", (side * .19, -2.5, .93), (.145, .21, .17), gold)
+    for offset_y, material in ((1.62, blue), (.28, gold), (-1.86, cream)):
+        oval("AttendantDrapery", (.77, offset_y, 1.30), (.13, .17, .36), yellow)
+        oval("AttendantTorso", (.77, offset_y, 1.77), (.14, .185, .28), material)
+        oval("AttendantSash", (.655, offset_y, 1.70), (.058, .15, .17), green)
+        oval("AttendantFace", (.73, offset_y, 2.11), (.11, .104, .138), material)
+        oval("AttendantCrown", (.76, offset_y, 2.24), (.113, .106, .15), yellow)
+        for side in (-1, 1):
+            oval("AttendantForearm", (.72, offset_y + side * .22, 1.86), (.08, .066, .19), material)
+            oval("AttendantBangle", (.71, offset_y + side * .23, 1.94), (.083, .077, .033), yellow)
+    for yaw in (-1, 1):
+        oval("BrahmaSideHead", (.78, .28 + yaw * .14, 2.11), (.10, .095, .128), gold)
+    create_platform("Gayasura_InscribedPlaqueStone", (x - 1.418, y + .45, -.20),
+                    (.05, .76, .50), stone)
+    reference_point("PadaGaya_Ghat", (1.8, -.1, -.3))
+    reference_point("Landing_PadaGaya_Ghat", (-1.0, -.1, 0))
+    reference_point("Gayasura_Pavilion", (x, y, 1.24))
+    reference_point("Landing_Gayasura_Pavilion", (-.7, y, 0))
 
 
-def create_puruhutika_deity(name, location, mat_body, mat_gold, mat_silk):
-    """Create 4-armed Puruhutika Devi murti (holding amrita kalasha, lotus, abhaya and varada mudras)."""
+def create_puruhutika_deity(name, location, stone, gold, red):
+    """Build the documented four attributes and a photographed alankaram study."""
+    silver = create_colorful_gopuram("Puruhutika_Silverwork", (.69, .68, .62, 1))
+    silk = create_colorful_gopuram("Puruhutika_VioletSilk", (.22, .07, .32, 1))
+    jasmine = create_colorful_gopuram("Puruhutika_Jasmine", (.82, .78, .57, 1))
+    pink = create_colorful_gopuram("Puruhutika_LotusPink", (.71, .25, .42, 1))
+    x, y, z = location
     parts = []
 
-    # Pedestal (Lotus seat)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.42, depth=0.15,
-                                        location=(location[0], location[1], location[2] + 0.075))
-    ped = bpy.context.active_object
-    if mat_gold: ped.data.materials.append(mat_gold)
-    parts.append(ped)
+    def oval(label, px, py, pz, sx, sy, sz, material, tilt=0.0):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12,
+                                            location=(x + px, y + py, z + pz))
+        part = bpy.context.object
+        part.name = label
+        part.scale = (sx, sy, sz)
+        part.rotation_euler.y = tilt
+        part.data.materials.append(material)
+        for polygon in part.data.polygons:
+            polygon.use_smooth = True
+        parts.append(part)
+        return part
 
-    # Lower body / silk garment
-    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.22, depth=0.5,
-                                        location=(location[0], location[1], location[2] + 0.4))
-    lower = bpy.context.active_object
-    if mat_silk: lower.data.materials.append(mat_silk)
-    parts.append(lower)
+    def limb(label, start, end, width, material):
+        direction = Vector(end) - Vector(start)
+        center = (Vector(start) + Vector(end)) / 2
+        part = oval(label, *center, width, width * .86, direction.length / 2 + width * .25, material)
+        part.rotation_euler = direction.to_track_quat('Z', 'Y').to_euler()
 
-    # Torso
-    bpy.ops.mesh.primitive_cube_add(size=2, location=(location[0], location[1], location[2] + 0.85))
-    torso = bpy.context.active_object
-    torso.scale = (0.22, 0.14, 0.25)
-    bpy.ops.object.transform_apply(scale=True)
-    if mat_body: torso.data.materials.append(mat_body)
-    parts.append(torso)
+    def bead_arc(label, center, rx, rz, material, radius, count, start, end):
+        cx, cy, cz = center
+        for i in range(count):
+            angle = start + (end - start) * i / (count - 1)
+            oval(label, cx + rx * math.cos(angle), cy, cz + rz * math.sin(angle),
+                 radius, radius * .73, radius, material)
 
-    # Head
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, location=(location[0], location[1], location[2] + 1.15))
-    head = bpy.context.active_object
-    if mat_body: head.data.materials.append(mat_body)
-    parts.append(head)
+    base = create_platform("Puruhutika_Plinth", (x, y, z), (.99, .68, .13), stone)
+    parts.append(base)
+    oval("CrossedKnees", 0, -.016, .36, .48, .29, .21, silk)
+    oval("Waist", 0, 0, .59, .24, .17, .22, silk)
+    oval("Shoulders", 0, .008, .85, .27, .169, .22, stone)
+    oval("SilkBodice", 0, -.082, .76, .237, .118, .24, red)
+    for index in range(-6, 7):
+        angle = index * .15
+        oval("PleatedBorder", .40 * math.sin(angle), -.23 * math.cos(angle), .36,
+             .033, .061, .146, gold if index % 3 == 0 else silk, angle * -.63)
 
-    # High Andhra Kiritam (Crown)
-    bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=0.12, radius2=0.03, depth=0.3,
-                                    location=(location[0], location[1], location[2] + 1.38))
-    crown = bpy.context.active_object
-    if mat_gold: crown.data.materials.append(mat_gold)
-    parts.append(crown)
+    oval("Hair", 0, .020, 1.145, .155, .123, .183, stone)
+    oval("Face", 0, -.055, 1.13, .118, .108, .139, stone)
+    oval("Cheeks", 0, -.094, 1.094, .109, .072, .064, stone)
+    oval("Chin", 0, -.091, 1.052, .073, .067, .060, stone)
+    oval("NoseBridge", 0, -.162, 1.124, .026, .046, .047, stone)
+    oval("NoseTip", 0, -.186, 1.105, .023, .026, .018, stone)
+    oval("Mouth", 0, -.151, 1.073, .044, .016, .006, red)
+    oval("Bindi", 0, -.151, 1.172, .011, .009, .015, red)
+    for side in (-1, 1):
+        oval("PaintedEye", side * .052, -.149, 1.139, .033, .010, .012, gold)
+        oval("Pupil", side * .053, -.157, 1.138, .013, .004, .010, stone)
+        oval("Brow", side * .052, -.144, 1.157, .035, .013, .006, stone, side * .14)
+        oval("Earring", side * .144, -.052, 1.08, .043, .034, .061, silver)
+    for index, radius in enumerate((.145, .149, .12, .107, .085, .062, .040)):
+        oval("KiritamTier", 0, -.015, 1.248 + index * .039,
+             radius, radius * .69, .035, silver)
+    for index in range(5):
+        oval("KiritamJewelledCrest", 0, -.111 + index * .009, 1.261 + index * .043,
+             .020, .015, .017, red if index % 2 == 0 else gold)
 
-    # 4 Arms:
-    # Upper Right: Lotus
-    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.03, depth=0.35,
-                                        location=(location[0] + 0.28, location[1], location[2] + 0.95))
-    ar1 = bpy.context.active_object
-    ar1.rotation_euler = (0, 0.6, 0)
-    bpy.ops.object.transform_apply(rotation=True)
-    if mat_body: ar1.data.materials.append(mat_body)
-    parts.append(ar1)
+    # The image faces south. Its right side is at negative X in the front view.
+    for side in (-1, 1):
+        shoulder = (side * .195, .014, .88)
+        for upper in (False, True):
+            elbow = (side * (.38 if upper else .30), .006 if upper else -.116, .80 if upper else .66)
+            hand = (side * (.43 if upper else .31), -.055 if upper else -.245, 1.03 if upper else .59)
+            limb("UpperArm", shoulder, elbow, .065, stone)
+            limb("Forearm", elbow, hand, .054, stone)
+            oval("Hand", *hand, .055, .044, .075, stone, side * .13)
+            oval("Bangle", hand[0], hand[1] + .02, hand[2] - .052, .069, .060, .018, silver)
 
-    # Upper Left: Amrita Kalasha (Nectar Vessel)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.03, depth=0.35,
-                                        location=(location[0] - 0.28, location[1], location[2] + 0.95))
-    al1 = bpy.context.active_object
-    al1.rotation_euler = (0, -0.6, 0)
-    bpy.ops.object.transform_apply(rotation=True)
-    if mat_body: al1.data.materials.append(mat_body)
-    parts.append(al1)
+    oval("BeejaPouch", -.32, -.278, .62, .064, .051, .079, gold)
+    oval("BeejaPouchTie", -.32, -.278, .682, .025, .025, .024, gold)
+    limb("ParashuHandle", (-.43, -.067, .98), (-.443, -.066, 1.23), .014, gold)
+    oval("ParashuBlade", -.49, -.066, 1.18, .076, .018, .048, silver, -.26)
+    limb("KamalaStem", (.43, -.067, 1.0), (.45, -.067, 1.195), .011, gold)
+    bead_arc("KamalaPetals", (.45, -.089, 1.193), .066, .042, pink, .025, 9, 0, math.pi)
+    oval("KamalaCenter", .45, -.109, 1.203, .024, .015, .026, gold)
+    oval("MadhuPatraBase", .32, -.268, .636, .071, .049, .020, gold)
+    oval("MadhuPatraDish", .32, -.268, .652, .078, .056, .015, silver)
 
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(location[0] - 0.38, location[1] - 0.05, location[2] + 1.05))
-    amrita = bpy.context.active_object
-    if mat_gold: amrita.data.materials.append(mat_gold)
-    parts.append(amrita)
+    bead_arc("ChestNecklace", (0, -.189, .94), .16, .34, silver, .017, 34, math.pi, 2 * math.pi)
+    for band in range(3):
+        bead_arc("SilverPrabhavali", (0, .205 + band * .013, .83), .525 + band * .018,
+                 .697 + band * .018, silver, .026, 52, 0, math.pi)
+    for side in (-1, 1):
+        limb("PrabhavaliColumn", (side * .55, .204, .21), (side * .55, .204, .83), .036, silver)
+    bead_arc("FlowerGarland", (0, -.055, .96), .485, .61, jasmine, .033, 62, math.pi, 2 * math.pi)
+    for i in range(10):
+        angle = math.pi + i * math.pi / 9
+        oval("PinkGarlandAccent", .48 * math.cos(angle), -.082, .96 + .61 * math.sin(angle),
+             .034, .026, .031, pink)
 
-    # Lower Right: Abhaya Mudra
-    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.03, depth=0.32,
-                                        location=(location[0] + 0.22, location[1] - 0.08, location[2] + 0.72))
-    ar2 = bpy.context.active_object
-    ar2.rotation_euler = (0.4, 0.2, 0)
-    bpy.ops.object.transform_apply(rotation=True)
-    if mat_body: ar2.data.materials.append(mat_body)
-    parts.append(ar2)
-
-    # Lower Left: Varada Mudra
-    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.03, depth=0.32,
-                                        location=(location[0] - 0.22, location[1] - 0.08, location[2] + 0.72))
-    al2 = bpy.context.active_object
-    al2.rotation_euler = (0.4, -0.2, 0)
-    bpy.ops.object.transform_apply(rotation=True)
-    if mat_body: al2.data.materials.append(mat_body)
-    parts.append(al2)
-
-    # Golden Prabhavali arch
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.48, minor_radius=0.04,
-                                     location=(location[0], location[1] + 0.06, location[2] + 1.0))
-    prabha = bpy.context.active_object
-    prabha.rotation_euler = (math.pi / 2, 0, 0)
-    bpy.ops.object.transform_apply(rotation=True)
-    if mat_gold: prabha.data.materials.append(mat_gold)
-    parts.append(prabha)
-
-    # Join
     bpy.ops.object.select_all(action='DESELECT')
-    for p in parts:
-        p.select_set(True)
-    bpy.context.view_layer.objects.active = ped
+    for part in parts:
+        part.select_set(True)
+    bpy.context.view_layer.objects.active = base
     bpy.ops.object.join()
-    ped.name = name
-    return ped
+    base.name = name
+    return base
 
 
 def build_pithapuram_puruhutika():
@@ -258,25 +421,8 @@ def build_pithapuram_puruhutika():
     mat_flame = create_flame_emission("Deepam_Flame")
     mat_skin = create_skin("Priest_Skin")
     mat_dhoti = create_white_dhoti("Priest_Dhoti")
-    mat_water = create_water("Pada_Gaya_Water")
+    mat_water = create_water("Pada_Gaya_Water", color=(.035, .078, .056, .85))
     mat_silk = create_kumkum_red("Puruhutika_Silk")
-
-    # Colorful Gopuram Tier Materials
-    gopuram_mats = [
-        create_colorful_gopuram("Gopuram_Red", color=(0.82, 0.22, 0.14, 1.0)),
-        create_colorful_gopuram("Gopuram_Yellow", color=(0.88, 0.72, 0.15, 1.0)),
-        create_colorful_gopuram("Gopuram_Blue", color=(0.18, 0.45, 0.78, 1.0)),
-        create_colorful_gopuram("Gopuram_Green", color=(0.15, 0.60, 0.25, 1.0)),
-        create_colorful_gopuram("Gopuram_Orange", color=(0.90, 0.45, 0.10, 1.0)),
-        create_colorful_gopuram("Gopuram_White", color=(0.92, 0.90, 0.88, 1.0)),
-        create_colorful_gopuram("Gopuram_Gold", color=(0.85, 0.70, 0.20, 1.0))
-    ]
-
-    # 1. Ground Plane (Ground Z=0)
-    mat_paving = create_granite_stone(
-        "Pithapuram_Courtyard_Paving", color=(.46, .44, .40, 1.0)
-    )
-    ground = create_ground_plane("Ground_Main", size=68.0, mat=mat_paving)
 
     # 2. Raised Dravidian Jagati Plinth
     bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 4.0, 0.3))
@@ -319,9 +465,9 @@ def build_pithapuram_puruhutika():
     deity = create_puruhutika_deity(
         name="Deity_Puruhutika",
         location=(0, 4.8, 0.62),
-        mat_body=mat_granite,
-        mat_gold=mat_gold,
-        mat_silk=mat_silk
+        stone=create_granite_stone("Puruhutika_DarkStone", color=(.042, .036, .034, 1.0)),
+        gold=mat_gold,
+        red=mat_silk
     )
 
     # 5. Mandapa: Pillared Hall with carved granite columns
@@ -371,8 +517,10 @@ def build_pithapuram_puruhutika():
     # Puruhutika occupies the northeast of the shrine group and opens south.
     bpy.context.view_layer.update()
     for obj in bpy.context.scene.objects:
-        if obj != ground and obj.parent is None:
+        if obj.parent is None:
             obj.location += Vector((-6, 7, 0))
+    reference_point("Landing_Puruhutika", (-6, 8.15, .60))
+    reference_point("Sanctum_Lamp_Position", (-6, 10.14, 2.43))
 
     # Kukkuteswara occupies its own sanctuary west of the tank. The approach
     # runs eastward from the shrine to the Nandi mandapa.
@@ -405,33 +553,44 @@ def build_pithapuram_puruhutika():
     nandi.rotation_euler.z = math.pi / 2
     nandi.location = (-11.8, -6, .1)
 
-    # 10. Sacred Pada Gaya Sarovar (Tank with central mandapa)
-    tank_objs = create_pada_gaya_tank(
-        name="Pada_Gaya_Tank",
-        location=(10.0, -3.5, 0.0),
-        size=(19.5, 23.0, 1.6),
-        mat_granite=mat_granite,
-        mat_water=mat_water,
-        mat_gold=mat_gold
-    )
+    reference_point("Kukkuteswara_Ekasila_Nandi", (-11.8, -6, 1.02))
+    reference_point("Landing_Kukkuteswara_Ekasila_Nandi", (-9.55, -6, 0))
+    reference_point("Landing_Kukkuteswara", (-17.1, -6, .11))
 
-    # 11. Coastal Andhra Colorful Raja Gopuram Gateway Tower at North Entrance
-    gopuram_objs = create_gopuram(
-        name="Pithapuram_Raja_Gopuram",
-        location=(-6, 19.5, 0.0),
-        base_width=7.0, base_depth=4.0,
-        height=11.0, tiers=7,
-        mat=mat_granite, colorful_mats=gopuram_mats
-    )
+    # The visitor photograph shows pink paving and a blue, red and buff pavilion.
+    pink = create_colorful_gopuram("Pada_Gaya_Pink", color=(.52, .28, .30, 1))
+    yellow = create_colorful_gopuram("Pada_Gaya_Yellow", color=(.81, .63, .16, 1))
+    blue = create_colorful_gopuram("Pada_Gaya_Blue", color=(.16, .36, .53, 1))
+    green = create_colorful_gopuram("Pada_Gaya_Green", color=(.18, .37, .28, 1))
+    cream = create_colorful_gopuram("Pada_Gaya_Cream", color=(.73, .57, .43, 1))
+    gold_paint = create_colorful_gopuram("Pada_Gaya_Gold_Paint", color=(.82, .53, .23, 1))
+    ghat_paving = create_granite_stone("Pada_Gaya_Pink_Paving", color=(.24, .12, .11, 1))
+    create_pada_gaya_tank(ghat_paving, mat_granite, mat_water, (
+        pink, yellow, blue, green, mat_silk, cream, gold_paint,
+    ))
+
+    gate_stone = create_granite_stone("Pada_Gaya_Tower_Blue_Grey", color=(.074, .132, .147, 1))
+    gate_trim = create_granite_stone("Pada_Gaya_Tower_Trim", color=(.17, .232, .22, 1))
+    create_pada_gaya_gateway(-6, 19.5, gate_stone, gate_trim, gold_paint)
+
+    bark = create_colorful_gopuram("Pada_Gaya_Tree_Bark", (.112, .068, .038, 1))
+    leaf = create_colorful_gopuram("Pada_Gaya_Tree_Leaves", (.07, .141, .052, 1))
+    for index, (tx, ty, height) in enumerate(((-14, 16.3, 8.3), (-17.3, 15.4, 6.6), (25, 17, 6.2))):
+        create_tree(f"Pada_Gaya_Courtyard_Tree_{index}", (tx, ty, 0),
+                    height=height, mat_trunk=bark, mat_leaves=leaf)
 
     # 12. Prakara Wall with Gateway Opening
-    prakara_objs = create_prakara_wall(
-        name="Pithapuram_Prakara",
-        center=(-6, 0, 0),
-        width=56.0, depth=39.0,
-        wall_height=3.4, wall_thickness=0.55,
-        mat=mat_granite, gate_width=4.2, gate_sides=["N"]
-    )
+    for side, x1, x2, y1, y2 in (
+        ("NorthWest", -34, -8.1, 19.225, 19.775),
+        ("NorthEast", -3.9, 32, 19.225, 19.775),
+        ("WestSouth", -34.275, -33.725, -24.5, -2.0),
+        ("WestNorth", -34.275, -33.725, 2.0, 19.5),
+        ("East", 31.725, 32.275, -24.5, 19.5),
+        ("South", -34, 32, -24.775, -24.225),
+    ):
+        create_platform(f"Pithapuram_Prakara_{side}",
+                        ((x1 + x2) / 2, (y1 + y2) / 2, 0),
+                        (x2 - x1, y2 - y1, 3.4), mat_granite)
 
     # 13. Spawn_Point on the interior festival approach
     spawn = bpy.data.objects.new("Spawn_Point", None)

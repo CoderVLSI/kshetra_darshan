@@ -53,7 +53,9 @@ func run() -> void:
 		{"id": "kolhapur_mahalakshmi", "destinations": 64, "label": "Kolhapur"},
 		{"id": "jajpur_biraja", "destinations": 32, "label": "Biraja",
 			"unverified": ["jupesvara", "mrityunjayesvara"]},
-		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"}
+		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"},
+		{"id": "pithapuram_puruhutika", "destinations": 8, "label": "Pada Gaya",
+			"unverified": ["dattatreya", "rajarajeshwari"]}
 	]:
 		gm.current_temple_id = site.id
 		var temple = load("res://scenes/temple_world.tscn").instantiate()
