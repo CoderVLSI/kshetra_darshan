@@ -144,7 +144,7 @@ var temples: Dictionary = {
 		"devi": "Mata Jogulamba",
 		"anga": "Upper Teeth",
 		"bhairava": "Bala Brahmeshwara",
-		"style": "Badami Chalukya Rekhanagara",
+		"style": "Red-stone shrine and painted east gopuram",
 		"color": Color(0.80, 0.55, 0.25)
 	},
 	"srisailam_bhramaramba": {

@@ -46,6 +46,10 @@ func _init() -> void:
 		change_scene_to_file("res://scenes/main_menu.tscn")
 
 func run_qa_smoke() -> int:
+	var catalog: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/shrine_catalog.json"))
+	if not catalog is Dictionary or not catalog.get("temples") is Dictionary:
+		push_error("Could not read the shrine catalog for model checks.")
+		return 1
 	print("==================================================")
 	print("  ASHTA DASHA MAHA SHAKTI PEETHA - QA SMOKE TEST  ")
 	print("==================================================")
@@ -80,50 +84,23 @@ func run_qa_smoke() -> int:
 			print("[FAIL] %s: generate_scene returned null" % id)
 			fail_count += 1
 			continue
-		# Ruins and natural-flame sites must not acquire invented priests,
-		# bells or anthropomorphic idols to satisfy an old generic smoke test.
-		var special_anchor = {"pradyumna_shrinkhala": "Pandua_Minar", "kashmir_sharada": "Sanctuary_Ruins", "jwalamukhi_vaishnavi": "SacredFlame_Mahakali", "draksharama_manikyamba": "Bhimeswara_Linga"}
-		if special_anchor.has(id):
-			var present = _find_node_fuzzy(root_node, special_anchor[id]) != null and _find_node_fuzzy(root_node, "Spawn") != null
-			if present:
-				pass_count += 1
-				print("[PASS] %s: present-condition landmark and spawn found (not an authenticity certification)" % id)
-			else:
-				fail_count += 1
-				print("[FAIL] %s: missing present-condition landmark or spawn" % id)
-			root_node.free()
-			continue
-		
-		# Check required nodes: Garbhagriha, Deity_*, Priest, Ghanta
-		var node_garbhagriha = _find_node_fuzzy(root_node, "Garbhagriha")
-		var node_deity = _find_node_fuzzy(root_node, "Deity")
-		var node_priest = _find_node_fuzzy(root_node, "Priest")
-		var node_ghanta = _find_node_fuzzy(root_node, "Ghanta")
-		if node_ghanta == null:
-			node_ghanta = _find_node_fuzzy(root_node, "Bell")
-		
-		# Optional / helpful nodes
-		var node_mandapa = _find_node_fuzzy(root_node, "Mandapa")
-		var node_spawn = _find_node_fuzzy(root_node, "Spawn")
-		
+		var entries: Array = catalog["temples"].get(id, {}).get("shrines", [])
 		var missing: Array[String] = []
-		if node_garbhagriha == null:
-			missing.append("Garbhagriha")
-		if node_deity == null:
-			missing.append("Deity_*")
-		if node_priest == null:
-			missing.append("Priest")
-		if node_ghanta == null:
-			missing.append("Ghanta")
-		
+		if _find_node_fuzzy(root_node, "Spawn") == null:
+			missing.append("Spawn")
+		if entries.is_empty():
+			missing.append("shrine catalog entry")
+		for entry in entries:
+			for key in ["model_anchor", "landing_anchor", "placement_mesh"]:
+				var node_name := str(entry.get(key, ""))
+				if not node_name.is_empty() and root_node.find_child(node_name, true, false) == null:
+					missing.append(node_name)
+
 		if missing.is_empty():
-			var deity_name = node_deity.name if node_deity else "Deity"
-			var priest_name = node_priest.name if node_priest else "Priest"
-			var ghanta_name = node_ghanta.name if node_ghanta else "Ghanta"
-			print("[PASS] %s: verified (Garbhagriha, %s, %s, %s)" % [id, deity_name, priest_name, ghanta_name])
+			print("[PASS] %s: spawn and catalogued model nodes found" % id)
 			pass_count += 1
 		else:
-			print("[FAIL] %s: missing required nodes [%s]" % [id, ", ".join(missing)])
+			print("[FAIL] %s: missing catalogued nodes [%s]" % [id, ", ".join(missing)])
 			fail_count += 1
 		
 		root_node.free()

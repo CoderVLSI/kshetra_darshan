@@ -3928,7 +3928,7 @@
       "inventory_status": "Source-backed working inventory; exhaustive temple-authority plan review remains incomplete."
     },
     "alampur_jogulamba": {
-      "scope_note": "Jogulamba temple precinct and its resident images only. The separately described Bala Brahma prakara, Navabrahma temples and Sangameshwara are excluded.",
+      "scope_note": "Present Jogulamba compound, from the east gopuram through the flagstaff court to the west sanctuary. The separate Bala Brahma prakara, other Navabrahma temples and relocated Sangameshwara lie outside this map.",
       "sources": [
         {
           "id": "ALAMPUR_GOV",
@@ -3939,6 +3939,31 @@
           "id": "JOGULAMBA_TRUST",
           "title": "Sri Jogulamba Bala Brahmeswara Devasthanam: Jogulamba images",
           "url": "https://srijogulamba.com/public/index.php/about-us"
+        },
+        {
+          "id": "ALAMPUR_AERIAL",
+          "title": "Aerial imagery of the modern Jogulamba compound and adjacent Navabrahma precinct",
+          "url": "https://www.google.com/maps/@15.8770,78.13489,19z/data=!3m1!1e3"
+        },
+        {
+          "id": "ALAMPUR_COURT_PHOTO",
+          "title": "Ground photograph of the temple terrace and dhwaja stambha",
+          "url": "https://commons.wikimedia.org/wiki/File:Jogulamba_temple_alampur.JPG"
+        },
+        {
+          "id": "ALAMPUR_GATE_PHOTO",
+          "title": "Ground photograph of the painted Jogulamba entrance tower",
+          "url": "https://commons.wikimedia.org/wiki/File:Jogulamba_temple_gopuram_alampur.JPG"
+        },
+        {
+          "id": "ALAMPUR_MURTI_PHOTO",
+          "title": "Temple Connect darshan photograph of Jogulamba’s adorned sacred image",
+          "url": "https://x.com/TempleConnect_/status/1497439968108687360"
+        },
+        {
+          "id": "ALAMPUR_CENSUS_1961",
+          "title": "Census of India 1961, Mahbubnagar Fairs and Festivals, historic survey of the Alampur images",
+          "url": "https://censusindia.gov.in/nada/index.php/catalog/30153/download/33334/22181_1961_MAH.pdf#page=156"
         }
       ],
       "excluded": [
@@ -3986,13 +4011,17 @@
           "deity": "Jogulamba",
           "form": "devi",
           "kind": "main",
-          "evidence": "Main sacred destination documented by the cited source.",
+          "evidence": "Jogulamba Gadwal district records the fierce seated form, recumbent seat, extended tongue, scorpion, frog and lizard. The temple authority also records a skull and bat among the hair motifs.",
           "source_ids": [
-            "ALAMPUR_GOV"
+            "ALAMPUR_GOV",
+            "JOGULAMBA_TRUST",
+            "ALAMPUR_MURTI_PHOTO"
           ],
-          "model_anchor": "Deity_Jogulamba",
-          "placement": null,
-          "notes": "Existing main model retained. Image detail and compound coordinates remain subject to the deity dossier; no claim of exact reconstruction."
+          "model_anchor": "Deity_Jogulamba_View",
+          "landing_anchor": "Landing_Jogulamba",
+          "label_height": 0.95,
+          "notes": "Yogula Amma or Mother of Yogis. The model follows the photographed adornment with blue drapery, dark face, wide patterned headdress and a silver arch.",
+          "artwork_description": "Darshan study. Hand attributes and details concealed by the drapery remain unverified."
         },
         {
           "id": "chandi",
@@ -4005,9 +4034,10 @@
             "JOGULAMBA_TRUST"
           ],
           "model_anchor": "Chandi_Hall_Anchor",
+          "landing_anchor": "Chandi_Landing",
           "installed_image_unverified": true,
           "placement": null,
-          "notes": "Modern image in Jogulamba temple; originals remain at the separate Bala Brahma temple."
+          "notes": "Chandi is a modern image in Jogulamba’s hall. The original remains in the separate Bala Brahma temple. The exact bay and installed carving await confirmation."
         },
         {
           "id": "mundi",
@@ -4020,9 +4050,10 @@
             "JOGULAMBA_TRUST"
           ],
           "model_anchor": "Mundi_Hall_Anchor",
+          "landing_anchor": "Mundi_Landing",
           "installed_image_unverified": true,
           "placement": null,
-          "notes": "Modern image in Jogulamba temple; originals remain at the separate Bala Brahma temple."
+          "notes": "Mundi is a modern image in Jogulamba’s hall. The original remains in the separate Bala Brahma temple. The exact bay and installed carving await confirmation."
         },
         {
           "id": "saptamatrika",
@@ -4030,14 +4061,15 @@
           "deity": "Saptamatrika group",
           "form": "unknown",
           "kind": "subsidiary",
-          "evidence": "Documented inside the main temple precinct in the cited source.",
+          "evidence": "The temple authority names the group. The 1961 survey records Brahmi, Maheshwari, Kaumari, Vaishnavi, Varahi, Aindri and Chamundi.",
           "source_ids": [
-            "JOGULAMBA_TRUST"
+            "JOGULAMBA_TRUST",
+            "ALAMPUR_CENSUS_1961"
           ],
           "model_anchor": "Saptamatrikas_Hall_Anchor",
-          "installed_image_unverified": true,
-          "placement": null,
-          "notes": "The temple authority names the group inside Jogulamba; individual iconographic details are not authenticated."
+          "landing_anchor": "Saptamatrikas_Landing",
+          "notes": "The seven mother goddesses are shown as a group. The census describes the images before the 2005 relocation of Jogulamba’s worship.",
+          "artwork_description": "Seven-figure stone study guided by the historic inventory. The installed arrangement, individual attributes and stone finish remain approximate."
         },
         {
           "id": "vighneswara",
@@ -4050,6 +4082,7 @@
             "JOGULAMBA_TRUST"
           ],
           "model_anchor": "Vighneswara_Hall_Anchor",
+          "landing_anchor": "Vighneswara_Landing",
           "render_iconographic_study": true,
           "placement": null,
           "notes": "Listed by the authority inside Jogulamba, distinct from the Bala Brahma prakara inventory."
@@ -4060,14 +4093,51 @@
           "deity": "Veenapani Veerabhadra",
           "form": "unknown",
           "kind": "subsidiary",
-          "evidence": "Documented inside the main temple precinct in the cited source.",
+          "evidence": "The temple authority names Veenapani Veerabhadra. The 1961 Alampur survey describes a four-handed figure playing a veena.",
           "source_ids": [
-            "JOGULAMBA_TRUST"
+            "JOGULAMBA_TRUST",
+            "ALAMPUR_CENSUS_1961"
           ],
           "model_anchor": "Veenapani_Veerabhadra_Hall_Anchor",
-          "installed_image_unverified": true,
-          "placement": null,
-          "notes": "Named by the authority inside Jogulamba. Exact sculpture is represented by a reference altar until authenticated."
+          "landing_anchor": "Veenapani_Veerabhadra_Landing",
+          "notes": "This form of Shiva’s guardian plays the veena. The exact bay and currently installed carving require a close reference.",
+          "artwork_description": "Four-handed veena player study based on the historic description."
+        },
+        {
+          "id": "pool",
+          "label": "Jogulamba · Sanctuary Pool",
+          "deity": "",
+          "form": "sacred_symbol",
+          "kind": "heritage",
+          "evidence": "The temple authority associates the pool with cooling the fierce form. Aerial and ground views show the railing, sanctuary platform, and dry east approach.",
+          "source_ids": ["JOGULAMBA_TRUST", "ALAMPUR_AERIAL", "ALAMPUR_COURT_PHOTO"],
+          "model_anchor": "Jogulamba_Pool_View",
+          "landing_anchor": "Landing_Jogulamba_Pool",
+          "focus_height": true
+        },
+        {
+          "id": "dhwaja",
+          "label": "Jogulamba · Dhwaja Stambha",
+          "deity": "",
+          "form": "sacred_symbol",
+          "kind": "heritage",
+          "evidence": "The tall brass-colored flagstaff stands on the east approach directly in front of the pillared porch.",
+          "source_ids": ["ALAMPUR_COURT_PHOTO"],
+          "model_anchor": "Jogulamba_Dhwaja_View",
+          "landing_anchor": "Landing_Jogulamba_Dhwaja"
+        },
+        {
+          "id": "east_gopuram",
+          "label": "Jogulamba · East Gopuram",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "The photographed entrance has a stone base, painted courses, axial openings and a ridged barrel crest.",
+          "source_ids": ["ALAMPUR_AERIAL", "ALAMPUR_GATE_PHOTO"],
+          "model_anchor": "Jogulamba_East_Gopuram_View",
+          "landing_anchor": "Landing_Jogulamba_East_Gopuram",
+          "focus_height": true,
+          "artwork_description": "Tower profile and painted architectural bays follow the photograph. Individual relief figures and lettering remain to be documented."
         }
       ],
       "inventory_complete": false,

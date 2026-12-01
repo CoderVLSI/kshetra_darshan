@@ -54,6 +54,7 @@ func run() -> void:
 		{"id": "jajpur_biraja", "destinations": 32, "label": "Biraja",
 			"unverified": ["jupesvara", "mrityunjayesvara"]},
 		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"},
+		{"id": "alampur_jogulamba", "destinations": 9, "label": "Jogulamba"},
 		{"id": "draksharama_manikyamba", "destinations": 28, "label": "Draksharamam",
 			"unverified": ["sankaranarayana", "kulottunga_lamp_inscriptions"]},
 		{"id": "pithapuram_puruhutika", "destinations": 8, "label": "Pada Gaya",

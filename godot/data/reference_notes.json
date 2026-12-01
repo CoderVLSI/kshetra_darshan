@@ -136,13 +136,13 @@
   "alampur_jogulamba": {
     "name": "Jogulamba",
     "stotram_order": 5,
-    "architecture": "Present Jogulamba is a rebuilt shrine (2005), with a sculpted gateway and its own compound. Nearby ancient Navabrahma Shiva temples exhibit Badami Chalukyan forms; they are not interchangeable with the modern Devi temple.",
+    "architecture": "The 2005 Jogulamba shrine occupies the west end of its compound. The aerial footprint and ground photographs guide the raised pillared hall, surrounding pool and dry causeway, axial flagstaff, covered court passages and painted east gopuram.",
     "deity_form": "Fierce anthropomorphic form",
     "posture": "Seated on a corpse, documented",
     "arms": "Not established by the district source",
-    "attributes": "Tongue extended; scorpion, frog and lizard on the head, as described by district government",
-    "deity_notes": "Do not substitute a peaceful generic seated Devi or add a lion throne. Do not replace the district source's frog with a skull merely because another account differs.",
-    "uncertainties": "Arm count, hand attributes and exact current ornaments remain unverified.",
+    "attributes": "The district records the extended tongue and the scorpion, frog and lizard in the hair. The temple authority also records a skull and bat.",
+    "deity_notes": "The adorned study follows the photographed blue and red silk, broad headdress, round metal eyes, garlands and silver arch. The drapery covers most of the recumbent seat.",
+    "uncertainties": "The arm count, hand attributes, bat motif, bare carving and individual resident image alcoves require clearer references. The gate’s detailed reliefs and Telugu lettering remain under review.",
     "reconstruction": false,
     "sources": [
       {
@@ -154,8 +154,20 @@
         "url": "https://gadwal.telangana.gov.in/places-of-interest/"
       },
       {
-        "title": "Jogulamba Temple, Alampur",
-        "url": "https://en.wikipedia.org/wiki/Jogulamba_Temple%2C_Alampur"
+        "title": "Sri Jogulamba Bala Brahmeswara Devasthanam, temple history and iconography",
+        "url": "https://srijogulamba.com/public/index.php/about-us"
+      },
+      {
+        "title": "Temple Connect, adorned Jogulamba darshan photograph",
+        "url": "https://x.com/TempleConnect_/status/1497439968108687360"
+      },
+      {
+        "title": "Jogulamba courtyard, flagstaff and hall photo",
+        "url": "https://commons.wikimedia.org/wiki/File:Jogulamba_temple_alampur.JPG"
+      },
+      {
+        "title": "Painted Jogulamba gopuram, photographic record",
+        "url": "https://commons.wikimedia.org/wiki/File:Jogulamba_temple_gopuram_alampur.JPG"
       }
     ],
     "preservation_status": "This is an interpretive scene, not a complete record of surviving carvings or inscriptions. Exact epigraphy and object-by-object sculpture matching remain incomplete."
