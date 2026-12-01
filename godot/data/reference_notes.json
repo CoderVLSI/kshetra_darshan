@@ -457,18 +457,22 @@
   "draksharama_manikyamba": {
     "name": "Manikyamba / Bhimeswara",
     "stotram_order": 12,
-    "architecture": "Eastern Chalukyan complex with two prakaras and four outer gateways. Two stairways access the upper sanctum around the tall Bhimeswara linga; Manikyamba occupies the northern inner gallery. The other named shrine groups occupy their documented eastern, southern and western galleries.",
-    "deity_form": "Distinct Devi shrine in Bhimeswara complex",
-    "posture": "Not securely established",
-    "arms": "Not securely established",
-    "attributes": "A leftward-looking/tilted description occurs in secondary accounts only",
-    "deity_notes": "Do not treat an attractive generic Devi portrait or Samalkota's goddess as Manikyamba. Do not hard-code a tilt without a checked photo.",
-    "uncertainties": "An authoritative frontal view and complete attribute inventory are still required. Aerial imagery guides the precinct footprint. The seated Manikyamba study represents devotional iconography. Precise installed features and comparative shrine bays remain to be surveyed.",
+    "architecture": "The Eastern Chalukyan precinct has two prakaras and four outer gateways. Paired stairways reach the upper darshan of the same Bhimeswara linga. The survey plates guide the two-tala vimana, the pierced balustrade above Manikyamba, the southwest miniature shrine and the northeast Kala Bhairava shrine.",
+    "deity_form": "Manikyamba in the northern inner gallery",
+    "posture": "Published darshan photographs show a broad draped silhouette. The bare pose remains uncertain.",
+    "arms": "Two in M. Rama Rao’s archaeological survey",
+    "attributes": "Utpala or blue water lily in the right hand. The left hangs at the side.",
+    "deity_notes": "The sculptural study follows the survey’s hand arrangement. Published shrine photographs guide the jeweled crown, dark face, silver arch, white and yellow garlands, and blue and pale tiles.",
+    "uncertainties": "The cloth and garlands conceal parts of the installed figure. Sankaranarayana’s precise bay, surviving inscription faces, individual stone reliefs and exact sanctuary measurements still require documentation.",
     "reconstruction": false,
     "sources": [
       {
-        "title": "Leftward-looking description (secondary only)",
-        "url": "https://epaperimages.blob.core.windows.net/statetimes/files/1020211004333281.pdf"
+        "title": "M. Rama Rao, Eastern Chalukyan Temples of Andhra Desa, Draksharama survey and sculpture inventory",
+        "url": "https://archive.org/details/lgpr_eastern-chalukyan-temples-of-andhra-desha-by-m-rama-rao-edited-by-mohd-abdu/page/n29"
+      },
+      {
+        "title": "Manikyamba adorned at Draksharamam, shrine photograph",
+        "url": "https://templeconnect.com/wp-content/uploads/2022/06/Goddess-Manikyamba-of-Draksharamam.jpg"
       },
       {
         "title": "APSRTC: Draksharamam",

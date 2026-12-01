@@ -279,14 +279,14 @@ func _setup_sanctum_lighting() -> void:
 		sanctum_lights.add_child(ceiling_lamp)
 		ceiling_lamp.global_position = ceiling_lamp_position.global_position
 	if GameManager.current_temple_id == "draksharama_manikyamba":
-		var devi_location = _find_node_fuzzy(model_instance, "Manikyamba_Main_Reference") as Node3D
+		var devi_location := model_instance.find_child("Manikyamba_Adornment_View", true, false) as Node3D
 		if devi_location:
 			var lamp = OmniLight3D.new()
 			lamp.light_color = Color(1.0, .78, .52)
 			lamp.light_energy = 1.1
 			lamp.omni_range = 5.0
 			sanctum_lights.add_child(lamp)
-			lamp.global_position = devi_location.global_position + Vector3(0, 1.5, 1)
+			lamp.global_position = devi_location.global_position + Vector3(.35, .72, 1.12)
 
 func apply_sky_preset(index: int) -> void:
 	if not SKY_PRESETS.has(index):

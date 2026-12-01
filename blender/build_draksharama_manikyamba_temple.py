@@ -7,8 +7,8 @@ from mathutils import Matrix, Vector
 
 from common_geometry import clear_scene, create_gopuram, create_mandapa, create_nandi, create_pillar, create_tree
 from common_materials import create_gold_metal, create_granite_stone, create_green_foliage, create_tree_bark, create_white_marble
-from deity_detail import Sculpture, palette
-from present_day_sites import anchor, box, cylinder, finish, linga, material
+from deity_detail import Sculpture, garland, palette
+from present_day_sites import anchor, box, cylinder, finish, linga, material, sphere
 
 
 def rotate_new_objects(previous, transform):
@@ -70,6 +70,54 @@ def build_inner_enclosure(stone, paving):
         rotate_new_objects(previous, Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rotate, 4, 'Z'))
 
 
+def moulded_vimana(name, x, y, z, width, height, stone, finial):
+    """Two talas with a rounded square crown above the upper cornice."""
+    for label, base, size, rise in [
+        ("Plinth", .00, 1.00, .10), ("LowerTala", .10, .91, .24),
+        ("LowerKapota", .34, 1.03, .08), ("UpperTala", .42, .74, .18),
+        ("UpperKapota", .60, .82, .08),
+    ]:
+        box(f"{name}_{label}", (x, y, z + (base + rise / 2) * height),
+            (size * width, size * width, height * rise), stone, .013 * width)
+    for yaw in range(4):
+        previous = set(bpy.context.scene.objects)
+        for base, face, offsets, spacing in [
+            (.105, .456, [-3, -2, -1, 0, 1, 2, 3], .122),
+            (.425, .371, [-1, 1], .172),
+        ]:
+            for slot in offsets:
+                u = slot * spacing * width
+                box(f"{name}_Kosta", (u, -face * width, (base + .072) * height),
+                    (.088 * width, .039 * width, .14 * height), stone, .006 * width)
+                sphere(f"{name}_KostaHood", (u, -(face + .011) * width, (base + .148) * height),
+                       (.048 * width, .032 * width, .031 * height), stone, 16)
+        rotate_new_objects(previous, Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.pi * yaw / 2, 4, 'Z'))
+    rings = [(0, .405), (.048, .348), (.110, .281), (.175, .194), (.218, .103), (.232, .041)]
+    segments = 32
+    points = []
+    for rise, spread in rings:
+        for idx in range(segments):
+            ang = math.tau * idx / segments
+            c, s = math.cos(ang), math.sin(ang)
+            points.append((x + spread * width * math.copysign(abs(c) ** .65, c),
+                           y + spread * width * math.copysign(abs(s) ** .65, s),
+                           z + (.68 + rise) * height))
+    faces = [(r * segments + i, r * segments + (i + 1) % segments,
+              (r + 1) * segments + (i + 1) % segments, (r + 1) * segments + i)
+             for r in range(len(rings) - 1) for i in range(segments)]
+    faces.append(tuple(range((len(rings) - 1) * segments, len(points))))
+    mesh = bpy.data.meshes.new(f"{name}_RoundedCrown")
+    mesh.from_pydata(points, [], faces)
+    mesh.materials.append(stone)
+    obj = bpy.data.objects.new(mesh.name, mesh)
+    bpy.context.collection.objects.link(obj)
+    for poly in mesh.polygons:
+        poly.use_smooth = True
+    cylinder(f"{name}_Kalasha_Stem", (x, y, z + height * .955), width * .033, height * .11, finial)
+    sphere(f"{name}_Kalasha_Bowl", (x, y, z + height * .991),
+           (width * .049, width * .049, height * .055), finial, 20)
+
+
 def build_linga_shrine(stone, white, gold):
     # The main entrance faces east. Build the two stairs along its north and
     # south sides to leave the ground and upper darshan spaces connected.
@@ -107,13 +155,32 @@ def build_linga_shrine(stone, white, gold):
     for y in [-6.6, 6.6]:
         for x in range(-14, 6, 2):
             box("Bhimeswara_Upper_Stone_Pilaster", (x, y, 5.3), (.38, .9, 3.05), stone, .035)
-    for width, z, height in [(8.8, 7.52, .65), (7.2, 8.27, 1.1), (6.28, 9.11, .5),
-                             (5.45, 9.67, .69), (4.2, 10.24, .45)]:
-        box("Bhimeswara_Whitewashed_Vimana", (-7.1, 0, z), (width, width, height), white, .08)
-    cylinder("Bhimeswara_Kalasha", (-7.1, 0, 10.78), .25, .66, gold)
+    moulded_vimana("Bhimeswara_Whitewashed_Vimana", -7.1, 0, 7.12, 8.4, 3.75, white, gold)
     # A single tall pale shaft passes through the upper-floor opening.
     linga("Bhimeswara_Linga", (-5.65, 0, .52), 3.75, white)
     anchor("Bhimeswara_Upper_Darshan", (-4.5, 0, 4.25))
+    build_lower_east_porch(stone)
+
+
+def build_lower_east_porch(stone):
+    """Two documented subsidiary lingas beside the east doorway, on opposite sides."""
+    for name, y in [("North_Porch_Linga", 5.45), ("South_Porch_Sahasralinga", -5.45)]:
+        box(f"{name}_Niche_Sill", (5.25, y, .31), (.54, 1.42, .16), stone, .018)
+        for side in [-1, 1]:
+            box(f"{name}_Niche_Jamb", (5.16, y + side * .66, 1.04), (.27, .13, 1.38), stone, .022)
+        box(f"{name}_Niche_Hood", (5.22, y, 1.76), (.42, 1.46, .26), stone, .026)
+        anchor(f"{name}_View", (5.42, y, .91))
+        anchor(f"{name}_Landing", (7.03, y, .02))
+    linga("North_Porch_Linga_Shaft", (5.42, 5.45, .4), .91, stone)
+    linga("South_Porch_Sahasralinga_Shaft", (5.42, -5.45, .4), .83, stone)
+    study = Sculpture()
+    basalt = study.material("Sahasralinga_Relief_Stone", (.234, .199, .152), 0, .81)
+    for row in range(7):
+        for index in range(20):
+            angle = math.tau * index / 20
+            x, y, z = .174 * math.cos(angle), .174 * math.sin(angle), .19 + row * .065
+            study.ellipsoid((x, y, z), (.015, .015, .022), basalt, 10, 7)
+    study.finish("Sahasralinga_Miniature_Forms_OrnamentDetail", (5.42, -5.45, .4))
 
 
 def shrine_bay(name, xyz, yaw, stone, wide=2.65):
@@ -129,27 +196,160 @@ def shrine_bay(name, xyz, yaw, stone, wide=2.65):
 
 
 def manikyamba_study(position):
-    # A seated devotional study. The drapery and ornaments are original
-    # modeling and the hidden anatomy of the installed image is unverified.
+    """Model Rama Rao's attributes and the photographed darshan adornment."""
     study = Sculpture()
     colors = palette(study)
-    dark, gold, silk = colors["black"], colors["gold"], colors["red"]
-    study.ellipsoid((0, 0, .08), (.47, .35, .08), gold)
+    dark, gold, silver = colors["black"], colors["gold"], colors["silver"]
+    silk = study.material("Manikyamba_DeepGreenSilk", (.015, .069, .043), 0, .54)
+    canopy = study.material("Manikyamba_IndigoSilk", (.024, .061, .22), 0, .65)
+    lotus = study.material("Manikyamba_UtpalaBlue", (.11, .17, .40), 0, .82)
+    lamp = study.material("Manikyamba_OilLamp_Brass", (.42, .25, .07), .66, .48)
+
+    def stone_face(vertex):
+        if vertex.y < 0:
+            vertex.y -= .022 * math.exp(-(vertex.x / .025) ** 2 - ((vertex.z + .009) / .053) ** 2)
+        return vertex
+
+    study.ellipsoid((0, 0, .095), (.55, .32, .105), silver)
+    study.ellipsoid((0, .035, .39), (.43, .22, .28), silk, 36, 24)
+    for index in range(-7, 8):
+        angle = index * .17
+        study.ellipsoid((.41 * math.sin(angle), -.18 * math.cos(angle), .33),
+                       (.037, .075, .183), silk, 18, 12)
+    study.ellipsoid((0, -.025, .69), (.22, .15, .26), colors["red"])
+    study.ellipsoid((0, -.042, 1.00), (.131, .109, .148), dark, 72, 48, stone_face)
     for side in [-1, 1]:
-        study.ellipsoid((side * .19, -.045, .23), (.29, .185, .13), silk)
-        study.tube([(side*.18, 0, .6), (side*.33, -.052, .39), (side*.22, -.20, .35)], .061, dark, 12)
-    study.ellipsoid((0, 0, .48), (.21, .135, .25), silk)
-    study.ellipsoid((0, -.012, .78), (.13, .112, .16), dark)
+        x = side * .056
+        study.ellipsoid((side * .131, -.10, .98), (.030, .022, .053), gold, 24, 14)
+        study.ellipsoid((x, -.144, 1.028), (.044, .015, .020), gold, 36, 18)
+        study.ellipsoid((x, -.154, 1.026), (.030, .009, .013), colors["eye"], 30, 16)
+        study.ellipsoid((x, -.160, 1.026), (.012, .006, .011), dark, 24, 12)
+        study.tube([(x + t * .042, -.148, 1.055 + .019 * (1 - t * t))
+                    for t in (-1, -.67, -.33, 0, .33, .67, 1)], .008, colors["white"], 10)
+    study.ellipsoid((0, -.158, 1.064), (.009, .005, .012), colors["red"], 18, 12)
+    study.ellipsoid((0, -.147, .963), (.026, .012, .007), colors["red"], 24, 12)
+    study.ellipsoid((0, -.162, .986), (.012, .010, .013), gold, 20, 12)
+    for row, width in enumerate((.136, .129, .121, .104, .082, .058, .033)):
+        z = 1.13 + row * .039
+        study.ellipsoid((0, -.026, z), (width, width * .76, .038), gold, 32, 16)
+        for j in range(-3, 4):
+            study.rosette((width * .256 * j, -.118 + abs(j) * .006, z),
+                          .013, gold, colors["red"] if j == row - 3 else None, 5)
+    study.rosette((0, -.144, 1.21), .037, gold, colors["red"], 9)
+
+    # Two hands in the field survey. Her right is at the viewer's left.
+    study.tube([(-.177, -.04, .82), (-.277, -.09, .59), (-.348, -.211, .76)], .048, dark, 16)
+    study.ellipsoid((-.343, -.22, .761), (.04, .035, .064), dark, 24, 16)
+    study.tube([(-.34, -.231, .71), (-.347, -.236, .86), (-.351, -.241, .96)],
+               .011, colors["green"], 10)
+    study.rosette((-.351, -.245, .966), .067, lotus, gold, 10)
+    study.tube([(.18, -.05, .82), (.282, -.073, .58), (.324, -.145, .38)], .047, dark, 16)
+    study.ellipsoid((.324, -.155, .37), (.034, .027, .065), dark, 24, 16)
+    for width, low in [(.14, .74), (.17, .64), (.205, .56)]:
+        study.tube([(-width, -.182, .884), (0, -.211, low), (width, -.182, .884)], .014, gold, 12)
+        study.rosette((0, -.229, low), .035, gold, colors["red"], 9)
+
+    for width, top, thickness in ((.50, .54, .019), (.55, .59, .025), (.59, .63, .029)):
+        curve = [(width * math.cos(math.pi * idx / 64), .139,
+                  .89 + top * math.sin(math.pi * idx / 64)) for idx in range(65)]
+        study.tube([(width, .139, .11)] + curve + [(-width, .139, .11)], thickness, silver, 12)
+    for idx in range(27):
+        angle = math.pi * (idx + 1) / 28
+        study.rosette((.558 * math.cos(angle), .114, .89 + .585 * math.sin(angle)), .031, silver, petals=6)
     for side in [-1, 1]:
-        study.ellipsoid((side*.124, -.026, .77), (.038, .042, .067), gold)
-        study.ellipsoid((side*.053, -.106, .801), (.036, .017, .014), colors["eye"])
-        study.ellipsoid((side*.053, -.119, .801), (.012, .009, .012), dark)
-    for z, radius in [(.922, .143), (.982, .122), (1.035, .085)]:
-        study.ellipsoid((0, .012, z), (radius, radius*.72, .053), gold)
-    study.rosette((0, -.104, .974), .051, gold, colors["red"])
-    for width, middle in [(.15, .55), (.21, .44)]:
-        study.tube([(-width, -.068, .68), (0, -.155, middle), (width, -.068, .68)], .018, gold, 10)
-    return study.finish("Manikyamba_Seated_Sculpture_Study", position, 1.32)
+        points = [(0, .02, 1.43), (side * .23, .005, 1.34),
+                  (side * .51, -.062, 1.17), (side * .57, -.084, .94)]
+        study.tube(points, .052, canopy, 12)
+        study.tube([(x, y - .043, z - .028) for x, y, z in points], .017, colors["green"], 9)
+        study.ellipsoid((side * .685, -.11, .77), (.072, .068, .024), lamp, 26, 12)
+        study.tube([(side * .685, -.11, .79), (side * .685, -.11, 1.53)], .005, lamp, 8)
+    garland(study, colors, .25, .985, .48, -.220, 65)
+    garland(study, colors, .381, .99, .61, -.182, 77)
+    garland(study, colors, .475, 1.02, .68, -.133, 86)
+    return study.finish("Manikyamba_Two_Armed_Sculpture_Study", position, 1.18)
+
+
+def build_manikyamba_gallery(stone):
+    """Restore the north cell and pierced upper balustrade shown in plate 30."""
+    x = 1.3
+    shrine_bay("Manikyamba", (x, 18.1, 0), 0, stone, 4.0)
+    for side in [-1, 1]:
+        box("Manikyamba_Cell_Return", (x + side * 1.86, 18.46, 1.53),
+            (.30, 1.57, 3.06), stone, .018)
+    tile_blue = material("Manikyamba_Sanctum_Blue_Tile", (.085, .215, .31), .28)
+    tile_white = material("Manikyamba_Sanctum_Pale_Tile", (.48, .56, .59), .31)
+    box("Manikyamba_Tile_Mortar", (x, 19.15, 1.51), (3.48, .105, 2.97), stone)
+    for row in range(10):
+        for col in range(12):
+            box("Manikyamba_Back_Tile", (x + (col - 5.5) * .28, 19.08, .15 + row * .28),
+                (.268, .034, .269), tile_blue if row in (0, 1, 5, 9) else tile_white, .008)
+    manikyamba_study((x, 18.45, .475))
+    anchor("Manikyamba_Landing", (x, 15.96, .02))
+    anchor("Manikyamba_Adornment_View", (x, 18.32, 1.57))
+
+    lattice = Sculpture()
+    pale = lattice.material("North_Gallery_Lattice_Stone", (.44, .38, .31), 0, .82)
+    for offset in [-3.35, 0, 3.35]:
+        middle = x + offset - 1.15
+        for side in [-1, 1]:
+            box("Manikyamba_Screen_Post", (middle + side * 1.56, 15.31, 3.95),
+                (.15, .19, 1.18), stone, .02)
+        for height in [3.46, 4.43]:
+            box("Manikyamba_Screen_Frame", (middle, 15.31, height), (3.2, .20, .104), stone, .012)
+        for col in range(6):
+            center = middle + (col - 2.5) * .435
+            for row in range(2):
+                z = 3.72 + row * .44
+                points = [(center + dx, 15.29, z + dz)
+                          for dx, dz in [(0, .218), (.2175, 0), (0, -.218), (-.2175, 0), (0, .218)]]
+                lattice.tube(points, .026, pale, 7)
+                lattice.rosette((center, 15.277, z), .073, pale, petals=6)
+        for z in [3.52, 4.37]:
+            lattice.tube([(middle - 1.50, 15.3, z), (middle + 1.50, 15.3, z)], .022, pale, 8)
+    lattice.finish("Manikyamba_Pierced_Stone_OrnamentDetail")
+
+
+def build_miniature_shrine(stone):
+    """The in-court stone replica with paired guardians and a worn dome in plate 29."""
+    x, y = -21.7, -12.3
+    for level, width, depth, z, height in [
+        ("Platform", 2.95, 2.58, .15, .30), ("Upana", 1.81, 1.57, .36, .12),
+        ("Gala", 1.60, 1.39, .50, .16), ("Patta", 1.79, 1.55, .64, .12),
+        ("Back", 1.54, .34, 1.05, .78), ("Lintel", 1.63, 1.40, 1.46, .16),
+    ]:
+        box(f"Miniature_Bhimeswara_{level}", (x, y + (.53 if level == "Back" else 0), z),
+            (width, depth, height), stone, .025)
+    for side in [-1, 1]:
+        box("Miniature_Bhimeswara_Return", (x + side * .632, y, 1.055), (.285, 1.40, .83), stone, .026)
+    moulded_vimana("Miniature_Bhimeswara_Vimana", x, y, 1.54, 1.62, 1.10, stone, stone)
+    relief = Sculpture()
+    surface = relief.material("Miniature_Weathered_Relief_Stone", (.236, .193, .153), 0, .93)
+    for side in [-1, 1]:
+        u = side * .57
+        relief.ellipsoid((u, -.72, 1.15), (.10, .040, .18), surface)
+        relief.ellipsoid((u, -.73, 1.32), (.063, .032, .073), surface)
+        relief.tube([(u, -.745, 1.11), (u - side * .083, -.747, .94),
+                     (u - side * .072, -.742, .79)], .036, surface)
+    relief.ellipsoid((0, -.74, 1.82), (.21, .038, .088), surface)
+    relief.ellipsoid((0, -.74, 1.945), (.099, .043, .145), surface)
+    relief.ellipsoid((0, -.76, 2.076), (.069, .035, .076), surface)
+    relief.finish("Miniature_Bhimeswara_Front_OrnamentDetail", (x, y, 0))
+    anchor("Miniature_Bhimeswara_View", (x, y - .73, 1.28))
+    anchor("Miniature_Bhimeswara_Landing", (x, y - 2.55, 0))
+
+
+def build_kala_bhairava(stone, white):
+    x, y = 51, 45
+    shrine_bay("Kala_Bhairava", (x, y, 0), 0, stone, 1.8)
+    box("Kala_Bhairava_Moulded_Base", (x, y + .58, .16), (4.4, 4.7, .32), stone, .035)
+    for side in [-1, 1]:
+        box("Kala_Bhairava_Side_Wall", (x + side * 1.55, y + .51, 1.67), (.44, 3.72, 2.7), stone, .028)
+        box("Kala_Bhairava_Front_Return", (x + side * 1.37, y - .87, 1.68),
+            (.72, .48, 2.7), white, .028)
+    box("Kala_Bhairava_Back_Wall", (x, y + 2.20, 1.67), (3.4, .42, 2.7), stone, .025)
+    box("Kala_Bhairava_Cornice", (x, y + .58, 3.08), (4.18, 4.45, .32), stone, .045)
+    moulded_vimana("Kala_Bhairava_Vimana", x, y + .58, 3.23, 3.37, 2.08, white, white)
+    anchor("Kala_Bhairava_Landing", (x, y - 3.15, 0))
 
 
 def build_draksharama():
@@ -175,8 +375,8 @@ def build_draksharama():
     box("South_Passage_Sheet_Roof", (0,-42,3.45), (6,38,.16), canopy)
 
     # Named groups in the four inner galleries, in their documented sections.
-    shrine_bay("Manikyamba", (1.3, 18.1, 0), 0, stone, 4.0)
-    manikyamba_study((1.3, 18.37, .49))
+    build_manikyamba_gallery(stone)
+    build_miniature_shrine(stone)
     for name, x in [("Ganapati",-19),("Nakuleswara",-13.5),("Brahma",-8),
                     ("Lakshmi_Narayana",8),("Virupaksha",13.5),("Nataraja",19)]:
         shrine_bay(name, (x,-18.1,0), math.pi, stone)
@@ -212,7 +412,8 @@ def build_draksharama():
                       (side*.20,-.064,.62)], .034, relief, 10)
         lintel.rosette((side*.29,-.057,.29), .074, relief, petals=6)
     lintel.finish("Gajalakshmi_South_Gateway_Relief_Study", (0,-19.88,2.76))
-    anchor("Gajalakshmi_South_Lintel_Anchor", (0,-20.05,1.5))
+    anchor("Gajalakshmi_South_Lintel_Anchor", (0, -20.05, 3.14))
+    anchor("Gajalakshmi_South_Lintel_Landing", (0, -22.9, .08))
 
     # Three shrines in one west-facing hall outside the south inner entrance.
     create_mandapa("Vijayeswara_Triple_Shrine_Hall", (9.4,-25.8,0), width=10, depth=9.5,
@@ -224,8 +425,7 @@ def build_draksharama():
     ]:
         shrine_bay(name,pos,yaw,stone,2.2)
     linga("Vijayeswara_Linga", (13.5,-25.8,.48), .72, stone)
-    shrine_bay("Kala_Bhairava", (51,45,0), 0, stone, 3.9)
-    box("Kala_Bhairava_Roof", (51,45,3.12), (5.5,5.6,.28), stone, .04)
+    build_kala_bhairava(stone, white)
     create_mandapa("East_Nandi_Mandapa", (41,0,0), width=8.7, depth=8,
                    height=3.8, pillar_count_x=3, pillar_count_y=2, mat_stone=stone, mat_floor=paving)
     nandi = create_nandi("Bhimeswara_Nandi", (0,0,0), scale=1.9, mat=stone)

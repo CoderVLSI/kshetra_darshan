@@ -6571,17 +6571,48 @@
         },
         {
           "id": "DRAK_INSCRIPTION",
-          "title": "Epigraphia Indica XXII, no. 23, Draksharama inscription of Vanduvaraja, indexed reading",
-          "url": "https://teluguhistory.org/en/inscriptions/draksharama-kulottunga-i-1103/"
+          "title": "K. V. Subrahmanya Aiyer, Epigraphia Indica XXII, no. 23, Draksharama inscription of Kulottunga I",
+          "url": "https://archive.org/details/in.ernet.dli.2015.69621/page/n186"
         },
         {
           "id": "DRAK_MURI",
           "title": "National Sanskrit University, Eighteen Shaktipeethas, Draksharamam",
           "url": "https://nsktu.ac.in/wp-content/uploads/2022/01/M35-Eighteen-Shaktipeethas-Prof-Korada-subrahmanyam.pdf#page=51"
+        },
+        {
+          "id": "DRAK_MURI_PHOTO",
+          "title": "Manikyamba shrine, photograph of the adorned image",
+          "url": "https://templeconnect.com/wp-content/uploads/2022/06/Goddess-Manikyamba-of-Draksharamam.jpg"
+        },
+        {
+          "id": "DRAK_MANIKYAMBA_PLATE",
+          "title": "M. Rama Rao, plate 30, Manikyamba shrine frontage",
+          "url": "https://teluguhistory.org/en/gallery/rama-rao-1964-fig-30-manikyamba-shrine-draksharama/"
+        },
+        {
+          "id": "DRAK_MINIATURE_PLATE",
+          "title": "M. Rama Rao, plate 29, southwest miniature stone shrine",
+          "url": "https://teluguhistory.org/en/gallery/rama-rao-1964-fig-29-miniature-shrine-draksharama/"
+        },
+        {
+          "id": "DRAK_VIMANA_PLATE",
+          "title": "M. Rama Rao, plate 31, Bhimeswara vimana",
+          "url": "https://teluguhistory.org/en/gallery/rama-rao-1964-fig-31-vimana-draksharama/"
+        },
+        {
+          "id": "DRAK_LAMP_1295",
+          "title": "South Indian Inscriptions IV, no. 1295, Telugu record of a lamp gift",
+          "url": "https://archive.org/details/south-indian-inscriptions-vol-04/page/n490"
+        },
+        {
+          "id": "DRAK_LAMP_1302",
+          "title": "South Indian Inscriptions IV, no. 1302, Sanskrit and Telugu record of a lamp gift",
+          "url": "https://archive.org/details/south-indian-inscriptions-vol-04/page/n493"
         }
       ],
       "excluded": [],
-      "inventory_status": "Fourteen inner gallery locations and several documented outer sites are mapped. Exact shrine bays and the complete sculptural and inscription inventory remain under review.",
+      "inventory_complete": false,
+      "inventory_status": "The map covers named inner galleries, the southwest miniature shrine, two east porch lingas and documented outer sites. Closely spaced objects, inscription faces and the Sankaranarayana bay require further survey.",
       "shrines": [
         {
           "id": "main",
@@ -6589,14 +6620,18 @@
           "deity": "Manikyamba",
           "form": "devi",
           "kind": "main",
-          "evidence": "The Government of Andhra Pradesh archaeological survey locates Manikyamba in the north section.",
+          "evidence": "Rama Rao locates Manikyamba in the north gallery and describes two hands. Her right holds an utpala, or blue water lily, and her left hangs at her side.",
           "source_ids": [
             "DRAK_RAMA_RAO",
-            "DRAK_MURI"
+            "DRAK_MURI",
+            "DRAK_MURI_PHOTO",
+            "DRAK_MANIKYAMBA_PLATE"
           ],
-          "model_anchor": "Manikyamba_Anchor",
-          "placement": null,
-          "notes": "Shrine in the north inner gallery. Manikyamba is revered here as Bhimeswara’s consort. The seated figure is an iconographic study; the installed image remains to be documented."
+          "model_anchor": "Manikyamba_Adornment_View",
+          "landing_anchor": "Manikyamba_Landing",
+          "label_height": 0.72,
+          "notes": "Manikyamba is revered as Bhimeswara’s consort. The photo-led adornment includes a jeweled crown, silver arch, layered garlands and tiled backdrop.",
+          "artwork_description": "The study follows the survey’s attributes and the published darshan photographs. Garlands and fabric obscure the bare figure, leaving its original posture and hidden details uncertain."
         },
         {
           "id": "bhimeswara",
@@ -6604,10 +6639,11 @@
           "deity": "Bhimeswara",
           "form": "linga",
           "kind": "subsidiary",
-          "evidence": "Documented site identity; model details and positions are schematic.",
+          "evidence": "Rama Rao describes one tall linga connecting the ground sanctum and the upper darshan floor under a two-tala vimana.",
           "source_ids": [
             "DRAK_RAMA_RAO",
-            "DRAKSHARAMA"
+            "DRAKSHARAMA",
+            "DRAK_VIMANA_PLATE"
           ],
           "model_anchor": "Bhimeswara_Linga",
           "placement": null,
@@ -6634,13 +6670,12 @@
           "deity": "Sankaranarayana",
           "form": "unknown",
           "kind": "subsidiary",
-          "evidence": "Documented site identity; model details and positions are schematic.",
+          "evidence": "APSRTC names Sankaranarayana at Draksharamam.",
           "source_ids": [
             "DRAKSHARAMA"
           ],
-          "model_anchor": "",
-          "placement": null,
-          "notes": "APSRTC lists Sankaranarayana in the temple complex. The current map position is provisional pending a source for its bay."
+          "location_unverified": true,
+          "notes": "The exact bay and installed sacred image still need confirmation."
         },
         {
           "id": "ganapati",
@@ -6888,8 +6923,9 @@
             "DRAK_RAMA_RAO"
           ],
           "model_anchor": "Kala_Bhairava_Anchor",
+          "landing_anchor": "Kala_Bhairava_Landing",
           "placement": null,
-          "notes": "The exact bay and installed sculpture remain to be documented.",
+          "notes": "The northeast shrine now has the plain doorway and molded tower described by Rama Rao. Its exact dimensions and installed sculpture remain to be documented.",
           "installed_image_unverified": true
         },
         {
@@ -6917,8 +6953,45 @@
             "DRAK_RAMA_RAO"
           ],
           "model_anchor": "Gajalakshmi_South_Lintel_Anchor",
-          "placement": null,
+          "landing_anchor": "Gajalakshmi_South_Lintel_Landing",
+          "focus_height": true,
           "notes": "The relief is a study of the documented figure and flanking elephants."
+        },
+        {
+          "id": "miniature_bhimeswara",
+          "label": "Miniature Bhimeswara Shrine",
+          "deity": "Shiva",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "Rama Rao documents a miniature replica on a low platform in the southwest inner court, with doorway guardians and seated Shiva on its tower.",
+          "source_ids": ["DRAK_RAMA_RAO", "DRAK_MINIATURE_PLATE"],
+          "model_anchor": "Miniature_Bhimeswara_View",
+          "landing_anchor": "Miniature_Bhimeswara_Landing",
+          "artwork_description": "Stone profile and front relief studies based on the 1964 plate. Individual side carvings remain under review."
+        },
+        {
+          "id": "lower_north_linga",
+          "label": "North Porch · Shiva Linga",
+          "deity": "Shiva",
+          "form": "linga",
+          "kind": "subsidiary",
+          "evidence": "Rama Rao records a tall linga in a niche of the northern half of the lower east porch.",
+          "source_ids": ["DRAK_RAMA_RAO"],
+          "model_anchor": "North_Porch_Linga_View",
+          "landing_anchor": "North_Porch_Linga_Landing",
+          "artwork_description": "Tall linga in the documented north porch section. Niche dimensions are approximate."
+        },
+        {
+          "id": "lower_south_sahasralinga",
+          "label": "South Porch · Sahasralinga",
+          "deity": "Shiva",
+          "form": "linga",
+          "kind": "subsidiary",
+          "evidence": "Rama Rao records a Sahasralinga in a niche of the southern half of the lower east porch.",
+          "source_ids": ["DRAK_RAMA_RAO"],
+          "model_anchor": "South_Porch_Sahasralinga_View",
+          "landing_anchor": "South_Porch_Sahasralinga_Landing",
+          "artwork_description": "Representative miniature linga pattern. A close photograph is still needed for the installed carving."
         },
         {
           "id": "vanduvaraja_inscription",
@@ -6933,6 +7006,17 @@
           "model_anchor": "Bhimeswara_South_Wall_Inscription",
           "placement": null,
           "notes": "The Sanskrit record in Telugu script records a pavilion gift under Kulottunga I. The model marks the slab; lettering remains to be reproduced."
+        },
+        {
+          "id": "kulottunga_lamp_inscriptions",
+          "label": "Kulottunga I · Lamp gifts of 1107",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "South Indian Inscriptions IV, nos. 1295 and 1302, records two lamp gifts in Kulottunga I’s 37th regnal year. One text is Telugu and the other uses Sanskrit and Telugu.",
+          "source_ids": ["DRAK_LAMP_1295", "DRAK_LAMP_1302"],
+          "location_unverified": true,
+          "notes": "The original wall faces and surviving letter forms still need to be matched to photographs."
         }
       ]
     },
