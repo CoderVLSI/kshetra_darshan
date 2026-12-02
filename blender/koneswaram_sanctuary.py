@@ -4,6 +4,7 @@ import math
 
 from common_geometry import create_deepam
 from deity_detail import Sculpture
+from koneswaram_bronzes import koneswarar_surround
 from present_day_sites import anchor, box, linga, material
 
 
@@ -200,6 +201,7 @@ def sanctuary(floor,rock,gold,flame):
     facade(amman,south,0)
     box("Koneswarar_Stone_Altar",(1.31,shiva,floor+.208),(2.0,1.66,.416),rock,.049)
     linga("Koneswaram_Sanctum_Linga",(1.29,shiva,floor+.42),1.03,rock)
+    koneswarar_surround(east,shiva,floor)
     anchor("Landing_Koneswaram_Sanctum",(7.59,shiva,floor))
     anchor("Sanctum_Lamp_Position",(3.18,shiva-.74,floor+1.94))
     for y in (shiva-.94,shiva+.94):

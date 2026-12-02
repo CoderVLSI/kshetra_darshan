@@ -256,7 +256,11 @@ func _setup_sanctum_lighting() -> void:
 	add_child(sanctum_lights)
 	var deity = _find_node_fuzzy(model_instance, "Deity") as Node3D
 	if not deity:
-		var anchor_names = {"jwalamukhi_vaishnavi": "SacredFlame_Mahakali", "draksharama_manikyamba": "Bhimeswara_Linga"}
+		var anchor_names = {
+			"jwalamukhi_vaishnavi": "SacredFlame_Mahakali",
+			"draksharama_manikyamba": "Bhimeswara_Linga",
+			"lanka_shankari": "Koneswaram_Sanctum_Linga"
+		}
 		if anchor_names.has(GameManager.current_temple_id):
 			deity = _find_node_fuzzy(model_instance, anchor_names[GameManager.current_temple_id]) as Node3D
 	if deity:
@@ -278,6 +282,15 @@ func _setup_sanctum_lighting() -> void:
 		ceiling_lamp.omni_range = 5.0
 		sanctum_lights.add_child(ceiling_lamp)
 		ceiling_lamp.global_position = ceiling_lamp_position.global_position
+	var vasantha_position := model_instance.find_child("Koneswaram_Vasantha_Light", true, false) as Node3D
+	if vasantha_position:
+		var festival_lamp := OmniLight3D.new()
+		festival_lamp.name = "VasanthaMandapamFill"
+		festival_lamp.light_color = Color(.99, .83, .58)
+		festival_lamp.light_energy = 1.1
+		festival_lamp.omni_range = 5.6
+		sanctum_lights.add_child(festival_lamp)
+		festival_lamp.global_position = vasantha_position.global_position
 	var hero_stone := model_instance.find_child("Biraja_hero_stone", true, false) as Node3D
 	if hero_stone:
 		var relief_fill := OmniLight3D.new()

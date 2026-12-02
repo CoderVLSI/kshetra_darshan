@@ -655,7 +655,8 @@ func _add_destination_label(entry: Dictionary, destination: Dictionary) -> void:
 	add_child(group)
 	var target: Vector3 = destination["target"]
 	var landing: Vector3 = destination["position"]
-	var approach := target.lerp(landing, .35) if destination["available"] else target
+	var label_approach := clampf(float(entry.get("label_approach", .35)), 0.0, 1.0)
+	var approach := target.lerp(landing, label_approach) if destination["available"] else target
 	var label_height := float(entry.get("label_height", .80))
 	approach.y = maxf(target.y + label_height, landing.y + 1.70)
 	group.global_position = approach

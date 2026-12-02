@@ -55,7 +55,7 @@ func run() -> void:
 			"unverified": ["jupesvara", "mrityunjayesvara"]},
 		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"},
 		{"id": "alampur_jogulamba", "destinations": 9, "label": "Jogulamba"},
-		{"id": "lanka_shankari", "destinations": 15, "label": "Koneswaram"},
+		{"id": "lanka_shankari", "destinations": 20, "label": "Koneswaram"},
 		{"id": "mahur_renuka", "destinations": 4, "label": "Mahur"},
 		{"id": "pradyumna_shrinkhala", "destinations": 6, "label": "Pandua"},
 		{"id": "kanchipuram_kamakshi", "destinations": 22, "label": "Kanchi",

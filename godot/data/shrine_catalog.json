@@ -6678,6 +6678,16 @@
           "id": "LANKA_MATHUMAI_FESTIVAL",
           "title": "Koneswaram temple gallery, Maathumai Amman chariot festival, 15 August 2015",
           "url": "https://koneswaram.com/trincomalee-koneswaram-gallery/61/maathumai-amman-ther"
+        },
+        {
+          "id": "LANKA_VASANTHA_2005",
+          "title": "TamilNet, photographed Koneswarar sanctum and Vasantha Mandapam festival images, March 2005",
+          "url": "https://www.tamilnet.com/art.html?artid=14566&catid=13"
+        },
+        {
+          "id": "LANKA_NAYANMAR_ICON",
+          "title": "Government Museum Chennai, Bronze Images of Saiva Nayanmars, PDF page 41",
+          "url": "https://govtmuseumchennai.org/uploads/topics/16569318958551.pdf#page=41"
         }
       ],
       "excluded": [
@@ -6736,12 +6746,14 @@
           "source_ids": [
             "LANKA",
             "LANKA_JCIC",
-            "LANKA_INTERIOR_WALK"
+            "LANKA_INTERIOR_WALK",
+            "LANKA_VASANTHA_2005"
           ],
           "model_anchor": "Koneswaram_Sanctum_Linga",
           "landing_anchor": "Landing_Koneswaram_Sanctum",
           "placement": null,
-          "notes": "Koneswarar’s linga sits in the paired central sanctuary beside the Mathumai chamber. The east approach leads toward the linga. The stone form and exact sanctuary dimensions remain approximate."
+          "label_approach": 0.66,
+          "notes": "Koneswarar’s linga sits in the paired central sanctuary beside Mathumai’s chamber. The 2005 shrine photograph guides the receding silver arches and metal surround. The stone form and exact dimensions remain approximate."
         },
         {
           "id": "mathumai",
@@ -6898,6 +6910,96 @@
           "placement": null,
           "notes": "Murugan, Valli and Theivayanai are documented in the temple procession. This bay is provisional.",
           "render_iconographic_study": true
+        },
+        {
+          "id": "vasantha_mandapam",
+          "label": "Vasantha Mandapam · Festival Images",
+          "deity": "Konesar and Mathumai Ambal",
+          "form": "deity",
+          "kind": "heritage",
+          "evidence": "The photo and 2005 report document the festival bronzes in Vasantha Mandapam.",
+          "source_ids": [
+            "LANKA_VASANTHA_2005",
+            "LANKA_INTERIOR_WALK"
+          ],
+          "model_anchor": "Koneswaram_Vasantha_Anchor",
+          "landing_anchor": "Landing_Koneswaram_Vasantha",
+          "notes": "The 2005 festival report identifies the recovered Konesar and Mathumai bronzes in the central display. The temple brings the processional images out for worship and festivals.",
+          "artwork_description": "Photo-based study of three silver-framed groups on a red altar. The floor placement and sculptural details hidden by cloth and flowers remain approximate.",
+          "label_height": 0.67,
+          "label_distance": 6
+        },
+        {
+          "id": "sambandar",
+          "label": "Tirugnana Sambandar",
+          "deity": "Sambandar",
+          "form": "saint",
+          "kind": "acharya",
+          "evidence": "An eyewitness lists the four Nayanmars in the long shrine beside the main entrance.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_NAYANMAR_ICON"
+          ],
+          "model_anchor": "Koneswaram_Poet_sambandar",
+          "landing_anchor": "Landing_Koneswaram_Poet_sambandar",
+          "notes": "Sambandar is one of the four Tamil Shaiva teachers recorded together in the long shrine left of the main entrance. This child-saint study shows the raised finger and cup.",
+          "artwork_description": "The likeness follows comparative bronze iconography. The installed statue and its exact bay remain unverified.",
+          "label_height": 0.46,
+          "label_distance": 4.2
+        },
+        {
+          "id": "appar",
+          "label": "Appar · Tirunavukkarasar",
+          "deity": "Appar",
+          "form": "saint",
+          "kind": "acharya",
+          "evidence": "An eyewitness lists the four Nayanmars in the long shrine beside the main entrance.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_NAYANMAR_ICON"
+          ],
+          "model_anchor": "Koneswaram_Poet_appar",
+          "landing_anchor": "Landing_Koneswaram_Poet_appar",
+          "notes": "Appar, also called Tirunavukkarasar, is represented with joined hands and the long-handled tool associated with his service at Shiva temples.",
+          "artwork_description": "The figure’s attribute follows comparative bronze iconography. The installed statue and its exact bay remain unverified.",
+          "label_height": 0.46,
+          "label_distance": 4.2
+        },
+        {
+          "id": "sundarar",
+          "label": "Sundarar · Sundaramurti",
+          "deity": "Sundarar",
+          "form": "saint",
+          "kind": "acharya",
+          "evidence": "An eyewitness lists the four Nayanmars in the long shrine beside the main entrance.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_NAYANMAR_ICON"
+          ],
+          "model_anchor": "Koneswaram_Poet_sundarar",
+          "landing_anchor": "Landing_Koneswaram_Poet_sundarar",
+          "notes": "Sundarar is one of the Tevaram poet-saints. The study uses the ornate headdress seen in comparative bronzes of the young poet.",
+          "artwork_description": "The installed sculpture, hand gesture and precise position remain unverified.",
+          "label_height": 0.46,
+          "label_distance": 4.2
+        },
+        {
+          "id": "manikkavasakar",
+          "label": "Manikkavasakar",
+          "deity": "Manikkavasakar",
+          "form": "saint",
+          "kind": "acharya",
+          "evidence": "An eyewitness lists the four Nayanmars in the long shrine beside the main entrance.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_NAYANMAR_ICON"
+          ],
+          "model_anchor": "Koneswaram_Poet_manikkavasakar",
+          "landing_anchor": "Landing_Koneswaram_Poet_manikkavasakar",
+          "notes": "The author of the Tiruvacakam appears with a small palm-leaf manuscript and a teaching gesture in the bronze study.",
+          "artwork_description": "The installed sculpture and exact gallery position remain unverified.",
+          "label_height": 0.46,
+          "label_distance": 4.2
         },
         {
           "id": "seated_shiva",

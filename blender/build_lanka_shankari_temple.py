@@ -12,6 +12,7 @@ from common_materials import (
     create_green_foliage, create_sandstone, create_tree_bark,
 )
 from deity_detail import Sculpture, palette
+from koneswaram_bronzes import nayanmar_gallery, vasantha_mandapam
 from koneswaram_sanctuary import sanctuary
 from present_day_sites import anchor, box, cylinder, finish, linga, material
 
@@ -573,6 +574,8 @@ def build_koneswaram():
     anchor("Landing_Shiva_Public_Monument",(15.4,-22.1,.15))
 
     sanctuary(upper,rock,gold,flame)
+    nayanmar_gallery(upper,rock)
+    vasantha_mandapam(upper,rock)
     # The discrete Vinayagar and Murugan placements remain provisional.
     for name,x in [("Vinayagar",-14.5),("Murugan",10.7)]:
         altar_bay(name,x,15.9,upper,rock,gold)
