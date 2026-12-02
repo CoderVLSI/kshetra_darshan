@@ -5495,7 +5495,7 @@
           "notes": "Photographed with the adjacent dark relief of Kali. The Bhairavi image has one foot.",
           "model_anchor": "Biraja_ekapada_bhairavi",
           "landing_anchor": "Landing_ekapada_bhairavi",
-          "artwork_description": "Sculptural study. Exact carving and approach placement remain approximate.",
+          "artwork_description": "Photo-based relief study with a tall rectangular stele, one central leg, lower attendant reliefs and red sindoor. Fine carving and courtyard approach remain approximate.",
           "label_distance": 3.25
         },
         {
@@ -5511,7 +5511,7 @@
           "notes": "Photographed as the paired relief beside one-legged Bhairavi.",
           "model_anchor": "Biraja_dvipad_kali",
           "landing_anchor": "Landing_dvipad_kali",
-          "artwork_description": "Sculptural study. Exact carving and approach placement remain approximate.",
+          "artwork_description": "Photo-based relief study with a lower arched stele, bent legs and red sindoor on the shared plinth beside Bhairavi. Fine carving and courtyard approach remain approximate.",
           "label_distance": 3.25
         },
         {
@@ -5640,6 +5640,7 @@
             "BIRAJA_FIELD_PHOTOS"
           ],
           "notes": "The white arched stone platform carries the deity’s swing during Holi.",
+          "artwork_description": "Photographed stair, moulded white plinth, scalloped arch, paired lions and smaller stair figures are represented. Stone features are modeled from the available view.",
           "model_anchor": "Biraja_dola",
           "landing_anchor": "Landing_dola"
         },

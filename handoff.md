@@ -1,6 +1,6 @@
 # Kshetra Darshan handoff
 
-Updated 2 December 2026 after rebuilding Draksharamam’s east-court Sankaranarayana worship site.
+Updated 2 December 2026 after rebuilding Jajpur’s paired Bhairavi and Kali reliefs and Dola Mandapa.
 
 Pandua follows the Archaeological Survey of India’s site plans, historical measurements and present-day photographs. The model has the fluted minaret and its repaired crown, the surviving Bari Masjid arcades, mihrabs, carved mimbar and reused basalt columns. Six places are mapped for viewing. The original Shrinkhala shrine and sacred form remain unresolved.
 
@@ -33,7 +33,7 @@ The playable collection covers the traditional eighteen names plus Kalighat, Mad
 
 Kolhapur's roof axis and footprint follow the Esri aerial. The lower and upper plans are based on Prabhudesai's field survey and the adjoining shrine bays follow the numbered precinct diagram. The metadata records documented inscriptions in the western approach, at Navagraha Mandapa and near the east gate. Installed secondary art, ceiling relief motifs, epigraphy and the exact north court levels need further field verification. Some mapped shrines are documented bays without a reproduced installed image.
 
-Jajpur’s present compound uses a satellite-derived outline with an off-center main temple and four documented gates. The archaeological inventory guides the three-part main temple and dimensions and forms of Ishaneshwara, Baidyanatha and both linga halls. The temple trust records five inscriptions. Their selected locations and stone forms are modeled with references in the heritage view. The exact scripts and installed surfaces still require epigraphic sources. Bagalamukhi’s model follows a photographed porch and doorway. The installed sacred image remains unverified.
+Jajpur’s present compound uses a satellite-derived outline with an off-center main temple and four documented gates. The archaeological inventory guides the three-part main temple and dimensions and forms of Ishaneshwara, Baidyanatha and both linga halls. Field photographs guide the facing reliefs of Ekāpāda Bhairavī and Dvipāda Kālī on their shared plinth, and Dola Mandapa’s solid scalloped arch, stairs and four flanking figures. The fine carving and courtyard approaches remain approximate. The temple trust records five inscriptions. Their selected locations and stone forms are modeled with references in the heritage view. The exact scripts and installed surfaces still require epigraphic sources. Bagalamukhi’s model follows a photographed porch and doorway. The installed sacred image remains unverified.
 
 Ujjain’s footprint follows the aerial photograph keyed to the temple’s actual location and its offset east gate. State tourism and dated photographs document the painted ceiling, separate sunken shrine and raised Karkoteshwar cell, while a separate photograph documents the baoli entrance and grille. The game tilts the camera for ceiling and recessed sacred forms. The 726 lamp cups model the district’s combined count with a representative tier pattern. The mural’s inscriptions and surrounding characters, the baoli pillar’s exact date and lettering, and individual forms in the shared triad remain under review.
 

@@ -533,27 +533,108 @@ def plaque(name,x,y,z,m,turn=0,width=.85,height=.55):
 
 
 def dola_mandapa(x,y,m):
-    floor("Dola_Raised_Pitha",x-2.49,x+2.49,y-2.16,y+2.16,.59,m["trim"],.59)
-    steps("Dola_Mandapa_Steps",x+3.51,y,0,.59,4,.255,3.46,m["stone"])
-    for yy in (y-1.15,y+1.15):
-        pillar("Dola_Arch_Post",x-.52,yy,.59,1.98,.34,m["plaster"],m["trim"])
-        lion("Dola_Parapet_Lion",x+1.92,yy,.59,m,.51)
-    pts=[]
-    for j in range(30):
-        a=j*math.pi/29
-        r=1.20+.07*math.cos(a*12)
-        pts.append((x-.52,y+r*math.cos(a),2.54+r*.75*math.sin(a)))
-    carving_line("Dola_White_Cusped_Arch",pts,.14,m["plaster"])
-    landmark("dola",(x-.40,y,2.38),(x+1.05,y,.59))
+    white=m["dola_lime"]
+    floor("Dola_Raised_Pitha",x-2.49,x+2.49,y-2.16,y+2.16,.59,white,.59)
+    floor("Dola_Cornice",x-2.55,x+2.55,y-2.22,y+2.22,.62,white,.12)
+    steps("Dola_Mandapa_Steps",x+3.51,y,0,.62,4,.255,2.52,white)
+    for yy in (y-2.17,y+2.17):
+        for i in range(11):
+            box("OrnamentDetail_Dola_Frieze_Bracket",(x-2.24+i*.448,yy,.44),
+                (.144,.115,.18),white,.018)
+    arch_x=x-.52
+    for sign in (-1,1):
+        yy=y+sign*1.08
+        pillar("Dola_Arch_Post",arch_x,yy,.62,1.62,.36,white,white)
+        box("Dola_Arch_Post_Band",(arch_x,yy,1.67),(.46,.48,.13),white,.019)
+        box("Dola_Impost",(arch_x,yy,2.16),(.50,.56,.20),white,.025)
+        lion("Dola_Outer_Lion",x+2.08,y+sign*1.93,.62,m,.63)
+        # Two upright stone figures flank the stair mouth inside the lions.
+        guard_y=y+sign*1.30
+        box("Dola_Stair_Figure_Back",(x+2.18,guard_y,.94),(.17,.31,.64),white,.051)
+        bulb("Dola_Stair_Figure_Head",(x+2.29,guard_y,1.14),(.081,.086,.097),m["trim"])
+        bulb("Dola_Stair_Figure_Body",(x+2.29,guard_y,.97),(.103,.12,.145),m["trim"])
+        beam("Dola_Stair_Figure_Arm",(x+2.33,guard_y-sign*.084,1.02),
+             (x+2.37,guard_y+sign*.044,.94),.048,m["trim"])
+        beam("Dola_Stair_Figure_Leg",(x+2.32,guard_y,.93),
+             (x+2.39,guard_y-sign*.063,.69),.055,m["trim"])
+
+    # The field photograph shows a broad, solid arch with a scalloped opening.
+    vertices=[]
+    faces=[]
+    segments=72
+    for j in range(segments+1):
+        angle=math.pi*j/segments
+        cusp=1-.115*abs(math.sin(5*angle))**.72
+        for depth in (-.21,.21):
+            vertices.extend(((arch_x+depth,y+.91*cusp*math.cos(angle),2.20+1.04*cusp*math.sin(angle)),
+                             (arch_x+depth,y+1.29*math.cos(angle),2.20+1.39*math.sin(angle))))
+        if j:
+            a=4*(j-1)
+            b=4*j
+            faces.extend(((a,b,b+1,a+1),(a+2,a+3,b+3,b+2),
+                          (a,a+2,b+2,b),(a+1,b+1,b+3,a+3)))
+    faces.extend(((0,1,3,2),(4*segments,4*segments+2,4*segments+3,4*segments+1)))
+    arch=add_mesh("Dola_White_Cusped_Arch",vertices,faces,white)
+    bevel=arch.modifiers.new("Worn stone edges","BEVEL")
+    bevel.width=.013
+    bevel.segments=2
+    landmark("dola",(x-.35,y,2.62),(x+4.45,y-.55,0))
 
 
 def paired_reliefs(x,y,m):
-    floor("Bhairavi_Kali_Platform",x-.72,x+.71,y-1.15,y+1.15,.38,m["stone"])
-    box("Bhairavi_Kali_Alcove_Back",(x-.20,y,1.42),(.34,2.42,2.43),m["plaster"])
-    relief("Ekapaada_Bhairavi",x+.028,y-.47,.34,m["dark"],m,"one_leg")
-    relief("Dvipada_Kali",x+.02,y+.48,.34,m["dark"],m,"seated")
-    landmark("ekapada_bhairavi",(x+.13,y-.47,1.0),(x+2.4,y-.54,0))
-    landmark("dvipad_kali",(x+.13,y+.48,1.0),(x+2.4,y+.59,0))
+    stone=m["relief_stone"]
+    red=m["sindoor"]
+    floor("Bhairavi_Kali_Platform",x-.72,x+.47,y-1.04,y+1.04,.38,stone,.38)
+    box("Bhairavi_Kali_Alcove_Back",(x-.30,y,1.36),(.30,2.38,2.56),m["dola_lime"])
+    left=y-.50
+    right=y+.46
+    box("Ekapaada_Bhairavi_Tall_Rectangular_Stele",(x-.08,left,1.12),(.23,1.01,1.48),stone,.073)
+    box("Dvipada_Kali_Low_Stele",(x-.05,right,.82),(.235,.84,.87),stone,.085)
+    bulb("Dvipada_Kali_Rounded_Stele_Head",(x-.052,right,1.20),(.117,.412,.353),stone)
+    for name,yy,head,spread in (("Ekapaada_Bhairavi",left,1.54,1),
+                                ("Dvipada_Kali",right,1.33,.83)):
+        bulb(name+"_Head",(x+.125,yy,head),(.106,.124*spread,.177),stone)
+        bulb(name+"_Torso",(x+.107,yy,head-.36),(.112,.198*spread,.257),stone)
+        bulb(name+"_Sindoor_Face",(x+.212,yy,head-.013),(.044,.101*spread,.149),red)
+        beam(name+"_Sindoor_Torso",(x+.215,yy,head-.24),(x+.211,yy,head-.61),.018,red)
+        for sign in (-1,1):
+            elbow=(x+.128,yy+sign*.278*spread,head-.40)
+            beam(name+"_Upper_Arm",(x+.125,yy+sign*.132*spread,head-.235),elbow,.081,stone)
+            beam(name+"_Forearm",elbow,(x+.153,yy+sign*.307*spread,head-.171),.069,stone)
+            bulb(name+"_Upper_Corner_Detail",(x+.067,yy+sign*.332*spread,head+.14),
+                 (.074,.091,.131),stone)
+
+    beam("Ekapaada_Bhairavi_Single_Leg",(x+.13,left,1.23),(x+.167,left,.55),.096,stone)
+    bulb("Ekapaada_Bhairavi_Foot",(x+.205,left,.54),(.104,.106,.072),stone)
+    for sign in (-1,1):
+        attendant_y=left+sign*.343
+        bulb("Ekapaada_Bhairavi_Lower_Relief_Head",(x+.093,attendant_y,.89),(.064,.064,.078),stone)
+        beam("Ekapaada_Bhairavi_Lower_Relief_Body",(x+.098,attendant_y,.83),
+             (x+.116,attendant_y+sign*.039,.56),.076,stone)
+        knee=(x+.184,right+sign*.267,.71)
+        beam("Dvipada_Kali_Bent_Thigh",(x+.14,right+sign*.074,.87),knee,.113,stone)
+        beam("Dvipada_Kali_Bent_Leg",knee,(x+.205,right+sign*.133,.51),.087,stone)
+        bulb("Dvipada_Kali_Foot",(x+.22,right+sign*.137,.48),(.10,.095,.068),stone)
+    # Blend each stele and its carving into one weathered stone surface.
+    for prefix,stele in (("Ekapaada_Bhairavi","Tall_Rectangular_Stele"),
+                         ("Dvipada_Kali","Low_Stele")):
+        bpy.ops.object.select_all(action="DESELECT")
+        backing=bpy.data.objects[prefix+"_"+stele]
+        bpy.context.view_layer.objects.active=backing
+        for obj in bpy.context.scene.objects:
+            if obj.name.startswith(prefix+"_") and obj.data.materials[0]==stone:
+                obj.select_set(True)
+        bpy.ops.object.join()
+        remesh=backing.modifiers.new("Continuous carved stone","REMESH")
+        remesh.mode="VOXEL"
+        remesh.voxel_size=.009
+        remesh.use_smooth_shade=True
+        bpy.ops.object.modifier_apply(modifier=remesh.name)
+        smooth=backing.modifiers.new("Weathered relief transitions","SMOOTH")
+        smooth.factor=.65
+        smooth.iterations=9
+    landmark("ekapada_bhairavi",(x+.24,left,1.28),(x+2.4,y-.54,0))
+    landmark("dvipad_kali",(x+.24,right,1.10),(x+2.4,y+.59,0))
 
 
 def courtyard_paving(m):
@@ -642,6 +723,9 @@ def build():
         "paving":mats.create_sandstone("Biraja_Worn_Courtyard",(.32,.245,.176,1),roughness=.97),
         "stone":mats.create_sandstone("Biraja_Khondalite_Dressed",(.22,.188,.15,1),roughness=.92),
         "dark":mats.create_black_stone("Biraja_Dark_Relief",(.071,.059,.049,1),roughness=.88),
+        "relief_stone":mats.create_black_stone("Biraja_Paired_Relief_Stone",(.098,.089,.081,1),roughness=.92),
+        "sindoor":mats.create_terracotta("Biraja_Relief_Sindoor",(.57,.052,.058,1)),
+        "dola_lime":mats.create_sandstone("Biraja_Dola_Whitewash",(.73,.70,.66,1),roughness=.96),
         "idol":mats.create_sandstone("Biraja_Iconographic_Study_Stone",(.32,.22,.115,1),roughness=.76),
         "metal":mats.create_black_stone("Biraja_Corrugated_GI",(.15,.16,.17,1),roughness=.81),
         "wood":mats.create_wood("Biraja_Door_Grain",(.16,.077,.039,1)),
