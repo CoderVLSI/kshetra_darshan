@@ -1,6 +1,8 @@
 # Kshetra Darshan handoff
 
-Updated 2 December 2026 after rebuilding Jajpur’s Biraja darshan and sanctum portal.
+Updated 2 December 2026 after rebuilding the cliffside Ravana statue and platform at Koneswaram.
+
+At Koneswaram the east ledge now has the photographed painted Ravana statue with joined palms, a tall crown, indigo scarf, veena and coin offerings inside the green-screened platform. The teleport lands on the visitor terrace outside the enclosure. The current interior bays, exact cliff measurements and ancient Shankari sacred form remain unresolved.
 
 Pandua follows the Archaeological Survey of India’s site plans, historical measurements and present-day photographs. The model has the fluted minaret and its repaired crown, the surviving Bari Masjid arcades, mihrabs, carved mimbar and reused basalt columns. Six places are mapped for viewing. The original Shrinkhala shrine and sacred form remain unresolved.
 

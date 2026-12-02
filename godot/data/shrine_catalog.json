@@ -6648,6 +6648,11 @@
           "id": "LANKA_PHOTOS",
           "title": "Koneswaram facade, steps, carved gate and Ravana platform photographs",
           "url": "https://independent-travellers.com/sri_lanka/trincomalee/koneswaram_temple/"
+        },
+        {
+          "id": "LANKA_RAVANA_PLATFORM",
+          "title": "AntanO, Ravana statue and screened platform, 16 September 2014, CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Ravana_statue,_Koneswaram_temple.JPG"
         }
       ],
       "excluded": [
@@ -6776,13 +6781,17 @@
           "deity": "Ravana",
           "form": "deity",
           "kind": "heritage",
-          "evidence": "Documented in the cited record of the present compound.",
+          "evidence": "Field photographs place the single-headed prayer statue in a screened, maroon-tiled platform on the east cliff slope.",
           "source_ids": [
-            "LANKA_RAVANA"
+            "LANKA_RAVANA",
+            "LANKA_PHOTOS",
+            "LANKA_RAVANA_PLATFORM"
           ],
           "model_anchor": "Ravana_Prayer_Anchor",
+          "landing_anchor": "Landing_Ravana_Prayer",
           "placement": null,
-          "notes": "On the lower east-side ledge, Ravana stands with joined hands facing a small linga. Each figure is a study of its photographed setting."
+          "notes": "Ravana stands with joined hands and a tall crown. A veena rests diagonally near his feet beside the coin offerings. An older photograph shows a gold finish, while later field photographs show a painted figure and blue scarf.",
+          "artwork_description": "The statue and screened platform follow the later colour photographs and the earlier full view. Exact dimensions, fine sculpture and the cliff approach remain approximate."
         },
         {
           "id": "ravana_linga",
@@ -6796,7 +6805,7 @@
           ],
           "model_anchor": "Ravana_Ledge_Linga",
           "placement": null,
-          "notes": "The small linga that the lower Ravana statue faces. Its sculptural study is approximate."
+          "notes": "The field study records a small linga in relation to Ravana’s worship. Its model position outside the screened statue platform and its exact form remain approximate."
         },
         {
           "id": "ravana_vettu",

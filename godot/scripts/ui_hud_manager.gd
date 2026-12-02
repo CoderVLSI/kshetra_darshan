@@ -462,7 +462,8 @@ func _collect_map_shapes(node: Node) -> void:
 		return
 	if node is MeshInstance3D and node.mesh != null:
 		var key = str(node.name).to_lower()
-		if not ("ground" in key or "terrain" in key or "priest" in key or "tree" in key or "flame" in key or "flower" in key):
+		var excluded := ["ground", "terrain", "priest", "tree", "flame", "flower", "renderonly", "ocean_surface", "offshore_rock"]
+		if not excluded.any(func(tag): return tag in key):
 			var box: AABB = node.get_aabb()
 			var height := box.get_center().y
 			var outline := PackedVector2Array()
@@ -509,7 +510,10 @@ func _on_minimap_draw() -> void:
 		var mapped := PackedVector2Array()
 		for corner in shape["outline"]:
 			mapped.append(origin + (corner - map_bounds.position) * scale_factor)
-		minimap_panel.draw_colored_polygon(mapped, Color(shape["color"], 0.3))
+		# Some projected edges collapse at map scale. Keep the outline without
+		# passing an invalid polygon into the canvas renderer.
+		if not Geometry2D.triangulate_polygon(mapped).is_empty():
+			minimap_panel.draw_colored_polygon(mapped, Color(shape["color"], 0.3))
 		mapped.append(mapped[0])
 		minimap_panel.draw_polyline(mapped, Color(shape["color"], 0.65), .7)
 	map_marker_positions.clear()
