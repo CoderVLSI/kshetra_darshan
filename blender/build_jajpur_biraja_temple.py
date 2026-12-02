@@ -1,6 +1,7 @@
 """Present-day Biraja precinct, from the aerial footprint and IGNCA survey."""
 import math
 import os
+import random
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -233,8 +234,8 @@ def biraja_murti(x,y,z,m):
     # The weapon is in the raised right hand, opposite the tail-lifting left hand.
     arm_r=[p(.02,-.15,1.47),p(.11,-.39,1.57),p(.11,-.38,1.93)]
     arm_l=[p(.02,.15,1.45),p(.11,.33,1.22),p(.17,.61,1.31)]
-    legs=[([p(0,.08,1.05),p(.03,.13,.72),p(.07,.04,.27)],.112),
-          ([p(0,-.08,1.05),p(.07,-.28,.77),p(.14,-.20,.53)],.12)]
+    legs=[([p(0,-.08,1.05),p(.03,-.23,.70),p(.07,-.38,.27)],.112),
+          ([p(0,.08,1.05),p(.07,.28,.80),p(.14,.12,.70)],.12)]
     for points,r in [(arm_r,.069),(arm_l,.070)]+legs:
         for a,b in zip(points,points[1:]):
             beam("Biraja_Figure_Limb",a,b,r,c)
@@ -280,11 +281,188 @@ def biraja_murti(x,y,z,m):
         bulb("Biraja_Aureole_Bead",p(-.106,.37*math.cos(a),1.63+.54*math.sin(a)),(.029,.030,.034),c)
 
 
+def biraja_darshan(x,y,z,m):
+    """The maroon-and-gold adornment documented in the sanctum photograph."""
+    def p(depth,lateral,height):
+        return x+depth,y+lateral,z+height
+
+    def ornament(label,points,radius,material):
+        carving_line("OrnamentDetail_Biraja_"+label,[p(*point) for point in points],radius,material)
+
+    def cloth(name,rows,columns,surface,material):
+        vertices=[p(*surface(row/rows,column/columns)) for row in range(rows+1) for column in range(columns+1)]
+        stride=columns+1
+        faces=[(i,i+1,i+1+stride,i+stride) for i in range(rows*stride) if (i+1)%stride]
+        return add_mesh("Cloth_Biraja_"+name,vertices,faces,material,True)
+
+    gold=m["brass"]
+    silver=m["darshan_silver"]
+    black=m["darshan_black"]
+    burgundy=m["darshan_wine"]
+    orange=m["darshan_orange"]
+    floor("Biraja_Darshan_Black_Plinth",x-.68,x+.66,y-1.35,y+1.35,z+.38,black,.38)
+    for level,width in ((.09,2.76),(.21,2.69),(.35,2.72)):
+        box("Biraja_Darshan_Plinth_Moulding",p(.65,0,level),(.09,width,.046),m["metal"],.012)
+
+    # Two peaked woven wings and a separate centre brocade panel frame the crown.
+    for side in (-1,1):
+        def fan(row,column):
+            width=column*(.20+row*1.03)
+            h=2.79-row*(.53+.36*column)
+            depth=-.55+row*.16+.035*math.cos(column*math.pi*12)
+            return (depth,side*(.17+width),h)
+        cloth("Gold_Striped_Fan",24,44,fan,burgundy)
+        for band in range(1,9):
+            path=[]
+            for i in range(39):
+                d,w,h=fan(band/9,i/38)
+                path.append((d+.024,w,h))
+            ornament("Fan_Woven_Band",path,.011,gold)
+        for i in range(19):
+            d,w,h=fan(.985,i/18)
+            ornament("Fan_Gold_Fringe",[(d+.025,w,h),(d+.028,w,h-.058)],.009,gold)
+
+        def sari(row,column):
+            w=column*(1.36-row*.23)
+            h=1.99-1.55*row+.12*math.sin(math.pi*column)*row
+            fold=.047*math.sin(column*math.pi*17+row*.7)*(0.35+row*.65)
+            return (-.32+.44*(1-column)+fold,side*w,h)
+        cloth("Sari_Wing",36,54,sari,orange)
+        for k in range(5):
+            path=[]
+            for i in range(29):
+                d,w,h=sari(i/28,.82+k*.036)
+                path.append((d+.019,w,h))
+            ornament("Sari_Woven_Border",path,.007,gold)
+        for row in range(3,19):
+            for column in range(1,15):
+                d,w,h=sari(row/20,(column+row%2*.4)/17)
+                bulb("OrnamentDetail_Biraja_Sari_Dot",p(d+.006,w,h),(.008,.009,.008),gold)
+
+        def sash(row,column):
+            w=side*(1.28-row*1.15+(column-.5)*(.22+.11*row))
+            h=1.93-1.42*row-.032*math.sin(column*math.pi*4)
+            return (.17+row*.12+.021*math.sin(column*math.pi*7),w,h)
+        cloth("Diagonal_Sari_Fold",33,22,sash,burgundy)
+        for edge in (.08,.92):
+            points=[]
+            for i in range(34):
+                d,w,h=sash(i/33,edge)
+                points.append((d+.013,w,h))
+            ornament("Sari_Diagonal_Border",points,.009,gold)
+
+    cloth("Central_Brocade",18,28,
+          lambda r,c:(-.31+.018*math.cos(8*math.pi*c),(c-.5)*.59,2.93-r*.92),burgundy)
+    for i in range(3):
+        mid=2.21+i*.243
+        for side in (-1,1):
+            ornament("Brocade_Paisley",[(-.276,side*.045,mid-.10),(-.276,side*.17,mid-.023),
+                     (-.276,side*.185,mid+.068),(-.276,side*.123,mid+.104),
+                     (-.276,side*.067,mid+.057),(-.276,side*.116,mid+.020)],.008,gold)
+
+    # The viewed face and crown are sculptural studies of the visible adornment.
+    bulb("Biraja_Darshan_Hair",p(.122,0,1.807),(.183,.37,.347),black)
+    for side in (-1,1):
+        for i in range(8):
+            h=1.55+i*.060
+            ornament("Hair_Wave",[(.267,side*.13,h),(.268,side*.245,h+.018),
+                     (.198,side*.34,h+.065)],.019,m["metal"])
+    bulb("Biraja_Darshan_Face",p(.25,0,1.79),(.149,.155,.184),black)
+    bulb("Biraja_Darshan_Nose",p(.393,0,1.777),(.034,.034,.054),black)
+    for side in (-1,1):
+        bulb("Biraja_Darshan_Face_Eye",p(.377,side*.066,1.842),(.018,.041,.015),m["dola_lime"])
+        bulb("Biraja_Darshan_Face_Pupil",p(.391,side*.066,1.844),(.010,.016,.014),black)
+        ornament("Ornamented_Eye_Rim",[(.377,side*.028,1.839),(.387,side*.068,1.865),
+                 (.361,side*.109,1.839)],.005,gold)
+        bulb("Biraja_Darshan_Earring",p(.327,side*.165,1.737),(.025,.026,.057),gold)
+    ornament("Nose_Ring",[(.388,.049+.032*math.cos(i*math.tau/28),1.755+.032*math.sin(i*math.tau/28))
+                           for i in range(29)],.004,silver)
+    ornament("Silver_Mouth_Outline",[(.379,-.058,1.713),(.399,-.031,1.684),(.408,0,1.678),
+             (.399,.031,1.684),(.379,.058,1.713)],.006,silver)
+    bulb("Biraja_Darshan_Forehead_Jewel",p(.388,0,1.937),(.015,.024,.027),silver)
+
+    crown_outline=[(-.279,1.981),(.279,1.981),(.234,2.077),(.138,2.178),(0,2.406),(-.14,2.178),(-.233,2.077)]
+    crown=add_mesh("Biraja_Silver_Crown",[p(d,w,h) for d in (.192,.277) for w,h in crown_outline],
+                   [(6,5,4,3,2,1,0),(7,8,9,10,11,12,13),
+                    *((i,(i+1)%7,(i+1)%7+7,i+7) for i in range(7))],silver)
+    edges=crown.modifiers.new("Rounded repoussé edge","BEVEL")
+    edges.width=.011
+    edges.segments=3
+    for row in range(7):
+        height=2.009+row*.049
+        width=.253-row*.034
+        for i in range(-7+row,8-row):
+            w=i*width/(7-row+1)
+            if row%2==0:
+                path=[(.291,w+.013*math.cos(j*math.tau/12),height+.017*math.sin(j*math.tau/12)) for j in range(13)]
+                ornament("Silver_Crown_Rosette",path,.005,silver)
+            bulb("OrnamentDetail_Biraja_Crown_Bead",p(.296,w,height),(.011,.011,.011),gold)
+    ornament("Silver_Crown_Edge",[(.283,w,h) for w,h in crown_outline+[crown_outline[0]]],.014,silver)
+
+    # Thick, layered U-shaped offerings follow the photographed clusters.
+    rng=random.Random(1908)
+    flowers=[m["dola_lime"],m["darshan_yellow"],m["darshan_rose"],m["darshan_orange"]]
+    for ring,(span,top,drop,count) in enumerate(((.53,1.87,.51,32),(.70,1.91,.66,40),(.91,1.94,.79,49),
+                                               (1.01,1.91,1.01,52),(1.11,1.94,1.28,61))):
+        points=[]
+        for i in range(count):
+            a=math.pi*i/(count-1)
+            u=span*math.cos(a)
+            h=top-drop*math.sin(a)
+            depth=.49+.037*ring+.027*math.sin(a)
+            points.append((depth,u,h))
+            size=.023 if ring==4 else rng.uniform(.029,.052)
+            color=flowers[3] if ring==4 else rng.choice(flowers)
+            for j in range(3 if ring==4 else 5):
+                theta=j*math.tau/(3 if ring==4 else 5)+rng.uniform(-.3,.3)
+                bulb("Flower_Biraja_Offering_Petal",p(depth+rng.uniform(-.021,.026),
+                     u+size*.70*math.cos(theta),h+size*.67*math.sin(theta)),(size*.38,size*.60,size*.44),color)
+        ornament("Garland_Thread",points,.015,m["green"])
+
+    # The sanctuary photograph records a scalloped silver surround.
+    def sanctum_arc(radius):
+        points=[]
+        for i in range(129):
+            a=math.pi*i/128
+            r=radius-.044*math.sin(8*a)**2
+            points.append((r*math.cos(a),2.22+r*.53*math.sin(a)))
+        return points
+
+    inner=sanctum_arc(1.445)
+    outer=sanctum_arc(1.665)
+    add_mesh("OrnamentDetail_Biraja_Silver_Arch_Panel",
+             [p(.359,w,h) for w,h in outer+inner],
+             [(i,i+1,i+130,i+129) for i in range(128)],silver)
+    for side in (-1,1):
+        box("Biraja_Silver_Surround_Post",p(.33,side*1.555,1.30),(.146,.228,1.82),silver,.029)
+        for i in range(11):
+            height=.51+i*.148
+            points=[(.416,side*1.55+.043*math.cos(j*math.tau/16),height+.042*math.sin(j*math.tau/16))
+                    for j in range(17)]
+            ornament("Silver_Jamb_Rosette",points,.007,gold)
+        for w,material in ((1.45,silver),(1.53,m["gate_green"]),(1.59,gold)):
+            ornament("Sanctuary_Jamb",[(.38,w*side,.39),(.38,w*side,2.22)],.025,material)
+    for radius,key in ((1.45,"darshan_silver"),(1.53,"gate_green"),(1.59,"brass")):
+        ornament("Sanctuary_Scalloped_Edge",[(.38,w,h) for w,h in sanctum_arc(radius)],.029,m[key])
+
+
+def biraja_portal(x,y,z,m):
+    for side in (-1,1):
+        for column in range(10):
+            yy=y+side*(1.316+column*.247)
+            for row in range(13):
+                color=m["sanctum_tile_blue"] if (row+column)%2 else m["dola_lime"]
+                box("OrnamentDetail_Biraja_Portal_Tile",(x,yy,z+.55+row*.247),(.034,.240,.240),color,.004)
+        box("Biraja_Portal_Stone_Jamb",(x+.031,y+side*1.158,z+1.58),(.225,.245,3.16),m["dark"],.023)
+    box("Biraja_Portal_Dark_Lintel",(x+.031,y,z+3.21),(.245,2.55,.185),m["dark"],.02)
+
+
 def main_complex(m):
     # IGNCA records the east-facing three-part temple at 22.75 × 10.8 m.
     floor("Biraja_Continuous_Padmapitha",-4.7,18.05,-5.40,5.40,.36,m["stone"],.36)
     steps("Chandi_East_Steps",29.28,0,0,.36,3,.31,5.1,m["stone"])
     chamber("Biraja_Garbhagriha",0,0,8.55,8.20,.36,4.65,2.58,m["plaster"])
+    biraja_portal(4.282,0,.36,m)
     floor("Biraja_Sanctum_Ceiling",-4.37,4.37,-4.25,4.25,5.16,m["plaster"])
     for x,z in ((-3.85,.84),(-4.0,1.10),(-4.14,1.31)):
         for side in (-1,1):
@@ -314,10 +492,11 @@ def main_complex(m):
             ripple.append((28.45,y0+.02+1.4*j/10,3.17+.48*math.sin(a)+.065*math.sin(a*9)))
         carving_line("Chandi_Cusped_Arch",ripple,.076,m["trim"])
     biraja_murti(-1.0,0,.36,m)
-    anchor("Sanctum_Lamp_Position",(.6,-.9,2.14))
+    biraja_darshan(-.30,0,.36,m)
+    anchor("Sanctum_Lamp_Position",(1.36,-.52,2.79))
     for yy in (-1.24,1.24):
         lamp(-.21,yy,.36,m)
-    landmark("main",(-.93,0,1.64),(2.35,0,.36))
+    landmark("main",(.18,0,1.98),(2.35,0,.36))
     landmark("antarala",(5.36,0,1.87),(6.76,0,.36))
     landmark("jagamohana",(12.37,0,2.1),(15.2,0,.36))
     landmark("chandi",(22.5,0,1.96),(26.5,0,.36))
@@ -989,6 +1168,13 @@ def build():
         "gate_green":mats.create_black_stone("Biraja_Gate_Green_Paint",(.081,.32,.116,1),roughness=.85),
         "gate_purple":mats.create_black_stone("Biraja_Gate_Purple_Paint",(.23,.13,.32,1),roughness=.85),
         "gate_etch":mats.create_black_stone("Biraja_Gate_Worn_Edges",(.234,.205,.165,1),roughness=.95),
+        "darshan_black":mats.create_black_stone("Biraja_Darshan_Dark_Stone",(.052,.040,.037,1),roughness=.46),
+        "darshan_silver":mats.create_brass_metal("Biraja_Darshan_Silverwork",(.75,.73,.691,1)),
+        "darshan_wine":mats.create_red_silk("Biraja_Darshan_Maroon_Brocade",(.29,.046,.081,1)),
+        "darshan_orange":mats.create_red_silk("Biraja_Darshan_Saffron_Silk",(.64,.19,.027,1)),
+        "darshan_yellow":mats.create_terracotta("Biraja_Darshan_Yellow_Petals",(.85,.55,.047,1)),
+        "darshan_rose":mats.create_terracotta("Biraja_Darshan_Rose_Petals",(.66,.123,.219,1)),
+        "sanctum_tile_blue":mats.create_white_marble("Biraja_Sanctum_Blue_Tiles",(.17,.308,.453,1),roughness=.35),
         "idol":mats.create_sandstone("Biraja_Iconographic_Study_Stone",(.32,.22,.115,1),roughness=.76),
         "metal":mats.create_black_stone("Biraja_Corrugated_GI",(.15,.16,.17,1),roughness=.81),
         "wood":mats.create_wood("Biraja_Door_Grain",(.16,.077,.039,1)),

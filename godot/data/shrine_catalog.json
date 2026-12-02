@@ -5299,6 +5299,16 @@
           "url": "https://maabiraja.com/iconography.html"
         },
         {
+          "id": "BIRAJA_DARSHAN_PHOTO",
+          "title": "Krupasindhu Muduli, Biraja darshan photograph, 10 June 2012, CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Maa_Biraja_Jajpur.jpg"
+        },
+        {
+          "id": "BIRAJA_SANCTUM_PHOTO",
+          "title": "Jajpur District Administration, photograph of the tiled sanctuary entrance",
+          "url": "https://artsandculture.google.com/asset/the-sanctum-of-biraja-mata-temple/5QHdVFpicL90ug"
+        },
+        {
           "id": "BIRAJA_DISTRICT_PHOTOS",
           "title": "Jajpur Administration, photographic survey of Biraja Temple",
           "url": "https://artsandculture.google.com/story/MAXxyGWrHpU28Q"
@@ -5330,12 +5340,14 @@
           "source_ids": [
             "BIRAJA",
             "BIRAJA_IGNCA",
-            "BIRAJA_ICON"
+            "BIRAJA_ICON",
+            "BIRAJA_DARSHAN_PHOTO",
+            "BIRAJA_SANCTUM_PHOTO"
           ],
-          "notes": "Two-armed Mahishamardini in the east-facing sanctum. The right hand holds the trident, the left raises the buffalo's tail, and the left foot subdues the buffalo. The Trust identifies no lion on the installed image.",
+          "notes": "The Trust describes Biraja as two-armed Mahishamardini. Her right hand bears the trident, her left holds the buffalo’s tail, and her left foot presses the buffalo. The modeled darshan follows the 2012 photograph with a silver crown, maroon-and-gold brocade, saffron cloth and layered flower offerings.",
           "model_anchor": "Biraja_main",
           "landing_anchor": "Landing_main",
-          "artwork_description": "Original iconographic study using the Trust’s published figure and description. Installed surface and adornment remain approximate.",
+          "artwork_description": "Original 3D study of the photographed adornment with the Trust’s iconographic form underneath. The cloth arrangement is date-specific. The shape and finish of the covered original stone remain unverified.",
           "label_height": 1.11
         },
         {
