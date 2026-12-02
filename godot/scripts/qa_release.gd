@@ -60,7 +60,7 @@ func run() -> void:
 		{"id": "kanchipuram_kamakshi", "destinations": 22, "label": "Kanchi",
 			"unverified": ["ninran_irundan_kidanthan", "kamakoti_peetham_records"]},
 		{"id": "draksharama_manikyamba", "destinations": 28, "label": "Draksharamam",
-			"unverified": ["sankaranarayana", "kulottunga_lamp_inscriptions"]},
+			"unverified": ["kulottunga_lamp_inscriptions"]},
 		{"id": "pithapuram_puruhutika", "destinations": 9, "label": "Pada Gaya"}
 	]:
 		gm.current_temple_id = site.id
@@ -114,6 +114,15 @@ func run() -> void:
 					"Pada_Gaya_Rajarajeshwari_Dasara_Study"]:
 				check(model.find_child(artwork, true, false) is MeshInstance3D,
 					"Missing Pada Gaya sculpture " + artwork)
+		if site.id == "draksharama_manikyamba":
+			var model := temple.get_node("TempleModelHolder") as Node3D
+			for node in ["Sankaranarayana_Intertwined_Trunks", "Sankaranarayana_Vishnu_Study",
+					"Sankaranarayana_Naga_Reliefs_OrnamentDetail", "Sankaranarayana_Shiva_Linga"]:
+				check(model.find_child(node, true, false) != null, "Missing Sankaranarayana object " + node)
+			check(temple.shrine_registry.teleport_to("sankaranarayana"), "Draksharamam tree court needs a map landing")
+			var pin := model.find_child("Sankaranarayana_Landing", true, false) as Node3D
+			check(pin != null and temple.player.global_position.distance_to(pin.global_position) < .22,
+				"Sankaranarayana viewing stop must use the paved circuit")
 		current_scene = null
 		temple.free()
 		await process_frame

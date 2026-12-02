@@ -5,9 +5,10 @@ import math
 import bpy
 from mathutils import Matrix, Vector
 
-from common_geometry import clear_scene, create_gopuram, create_mandapa, create_nandi, create_pillar, create_tree
-from common_materials import create_gold_metal, create_granite_stone, create_green_foliage, create_tree_bark, create_white_marble
+from common_geometry import clear_scene, create_gopuram, create_mandapa, create_nandi, create_pillar
+from common_materials import create_gold_metal, create_granite_stone, create_white_marble
 from deity_detail import Sculpture, garland, palette
+from draksharama_tree_court import build_sankaranarayana
 from present_day_sites import anchor, box, cylinder, finish, linga, material, sphere
 
 
@@ -35,7 +36,8 @@ def build_gates(stone, white, gold, lawn):
                        height=height, tiers=5 if side == "West" else 3, mat=white, mat_gold=gold)
         rotate_new_objects(previous, Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rotation, 4, 'Z'))
 
-    for x in [-57, 57]:
+    # Keep the east entrance verandahs beside the gate, beyond the photographed tree court.
+    for x in [-57, 61.5]:
         for y in [-4.7, 4.7]:
             create_mandapa("Outer_Gate_Verandah", (x, y, 0), width=9.2, depth=5.2,
                            height=3.4, pillar_count_x=3, pillar_count_y=3,
@@ -360,8 +362,6 @@ def build_draksharama():
     gold = create_gold_metal("Draksharamam_Brass")
     lawn = material("Draksharamam_Outer_Court_Grass", (.26,.29,.175))
     water = material("Sapta_Godavari_Water", (.11,.23,.20), .58)
-    bark = create_tree_bark("Draksharamam_Peepal_Bark")
-    foliage = create_green_foliage("Draksharamam_Peepal")
     build_gates(stone, white, gold, lawn)
     build_inner_enclosure(stone, paving)
     build_linga_shrine(stone, white, gold)
@@ -431,8 +431,7 @@ def build_draksharama():
     nandi = create_nandi("Bhimeswara_Nandi", (0,0,0), scale=1.9, mat=stone)
     nandi.rotation_euler.z = math.pi / 2
     nandi.location = (41,0,.11)
-    cylinder("Peepal_Platform", (53,1,.27), 3,.55, stone)
-    create_tree("East_Courtyard_Peepal", (53,1,.55), height=8, mat_trunk=bark, mat_leaves=foliage)
+    build_sankaranarayana(stone, paving)
     box("Sapta_Godavari_Tank", (88,4,-.39), (27,145,.19), water)
     box("East_Tank_Causeway", (87,0,-.10), (38,4,.24), paving)
     box("Bhimeswara_South_Wall_Inscription_Stone", (-11,-7.11,1.3),

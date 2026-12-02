@@ -6836,11 +6836,26 @@
           "id": "DRAK_LAMP_1302",
           "title": "South Indian Inscriptions IV, no. 1302, Sanskrit and Telugu record of a lamp gift",
           "url": "https://archive.org/details/south-indian-inscriptions-vol-04/page/n493"
+        },
+        {
+          "id": "DRAK_RAMESAN_TREE",
+          "title": "N. Ramesan, Temples and Legends of Andhra Pradesh, Draksharama, p. 117",
+          "url": "https://www.scribd.com/document/1036583277/Temples-and-Legends-of-Andra-Pradesh-N-Ramesan-1962-Bharathiya-Vidya-Bhavan-Dd8478cfb2732416e87bbe9fb878c837-Anna-s-Archive"
+        },
+        {
+          "id": "DRAK_TREE_PHOTO",
+          "title": "Konaseema Life, photograph of the east-court peepal and naga stones",
+          "url": "https://konaseemalife.com/draksharamam-temple-darshan-timings-route-rooms/"
+        },
+        {
+          "id": "DRAK_TREE_TOURISM",
+          "title": "Andhra Pradesh Tourism, Konaseema brochure, Draksharamam tree and votive stones",
+          "url": "https://tourism.ap.gov.in/assets/img/Brochures/Konaseema%20Brochure.pdf#page=9"
         }
       ],
       "excluded": [],
       "inventory_complete": false,
-      "inventory_status": "The map covers named inner galleries, the southwest miniature shrine, two east porch lingas and documented outer sites. Closely spaced objects, inscription faces and the Sankaranarayana bay require further survey.",
+      "inventory_status": "The map covers named inner galleries, the southwest miniature shrine, two east porch lingas and documented outer sites including the Sankaranarayana tree precinct. Closely spaced objects and inscription faces require further survey.",
       "shrines": [
         {
           "id": "main",
@@ -6894,16 +6909,22 @@
         },
         {
           "id": "sankaranarayana",
-          "label": "Sankaranarayana",
+          "label": "Sankaranarayana · Sacred Tree",
           "deity": "Sankaranarayana",
-          "form": "unknown",
+          "form": "sacred_tree",
           "kind": "subsidiary",
-          "evidence": "APSRTC names Sankaranarayana at Draksharamam.",
+          "evidence": "Ramesan places the worship site on the east-gopuram approach and describes the intertwined trees and objects at their foot.",
           "source_ids": [
-            "DRAKSHARAMA"
+            "DRAKSHARAMA",
+            "DRAK_RAMESAN_TREE",
+            "DRAK_TREE_PHOTO",
+            "DRAK_TREE_TOURISM"
           ],
-          "location_unverified": true,
-          "notes": "The exact bay and installed sacred image still need confirmation."
+          "model_anchor": "Sankaranarayana_View",
+          "landing_anchor": "Sankaranarayana_Landing",
+          "tradition": "Shaiva and Vaishnava worship • Pradakshina around the peepal and neem",
+          "notes": "The linga and Vishnu image at the trees’ foot are worshipped together as Sankaranarayana. The named stop lands on the paved outer circuit beside the naga stones.",
+          "artwork_description": "Photo-based studies of the circular masonry plinth, entwined trunks and rows of naga stones. The linga and Vishnu image follow the written account. Individual carvings, image placement and dimensions are approximate."
         },
         {
           "id": "ganapati",
