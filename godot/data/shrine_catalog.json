@@ -6688,6 +6688,26 @@
           "id": "LANKA_NAYANMAR_ICON",
           "title": "Government Museum Chennai, Bronze Images of Saiva Nayanmars, PDF page 41",
           "url": "https://govtmuseumchennai.org/uploads/topics/16569318958551.pdf#page=41"
+        },
+        {
+          "id": "LANKA_NATARAJA_ICON",
+          "title": "The Metropolitan Museum of Art, Chola bronze Nataraja",
+          "url": "https://www.metmuseum.org/art/collection/search/39328"
+        },
+        {
+          "id": "LANKA_PARVATI_ICON",
+          "title": "The Metropolitan Museum of Art, Standing Parvati and comparative bronze iconography",
+          "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Art_of_South_and_Southeast_Asia_A_Resource_for_Educators.pdf#page=84"
+        },
+        {
+          "id": "LANKA_SANDESWARAR_ICON",
+          "title": "Government Museum Chennai, Chandikesvara with joined hands and axe",
+          "url": "https://govtmuseumchennai.org/uploads/topics/16569321498920.pdf#page=139"
+        },
+        {
+          "id": "LANKA_BHAIRAVA_ICON",
+          "title": "Government Museum Chennai, Bhairava iconography and companion dog",
+          "url": "https://govtmuseumchennai.org/uploads/topics/16569321498920.pdf#page=20"
         }
       ],
       "excluded": [
@@ -6729,11 +6749,12 @@
           "kind": "main",
           "evidence": "The Shakti Peetha tradition associates Shankari with Lanka. The visit takes place at the present Koneswaram compound.",
           "source_ids": [
-            "LANKA"
+            "LANKA",
+            "LANKA_INTERIOR_WALK"
           ],
           "model_anchor": "Shankari_Tradition_Anchor",
           "placement": null,
-          "notes": "The historical shrine plan and installed sacred form remain unresolved. This guide point identifies the Shankari tradition. Mathumai Amman is named in the current temple’s liturgy and has a separate guide entry.",
+          "notes": "The historical shrine plan and installed form remain unresolved. A visitor account records a Shankari painting on a wall of the present hall. Its exact position and imagery await an identified photograph. Mathumai Amman has a separate entry.",
           "installed_image_unverified": true
         },
         {
@@ -6897,6 +6918,59 @@
           "render_iconographic_study": true
         },
         {
+          "id": "bronze_lingam",
+          "label": "Small Bronze Sivalingam",
+          "deity": "Shiva",
+          "form": "linga",
+          "kind": "subsidiary",
+          "evidence": "The shrine is named in the first-hand account of Koneswaram’s interior circuit.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK"
+          ],
+          "model_anchor": "Koneswaram_Circuit_bronze_lingam",
+          "landing_anchor": "Landing_Koneswaram_Circuit_bronze_lingam",
+          "notes": "The clockwise interior account records a smaller bronze Sivalingam after the separate Vinayagar shrine. The model shows a bronze linga and its spouted base.",
+          "artwork_description": "The original photograph and measurements remain unverified.",
+          "label_height": 0.49,
+          "label_distance": 4.5
+        },
+        {
+          "id": "nataraja",
+          "label": "Nataraja · Nadarajar",
+          "deity": "Shiva",
+          "form": "deity",
+          "kind": "subsidiary",
+          "evidence": "The shrine is named in the first-hand account of Koneswaram’s interior circuit.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_NATARAJA_ICON"
+          ],
+          "model_anchor": "Koneswaram_Circuit_nataraja",
+          "landing_anchor": "Landing_Koneswaram_Circuit_nataraja",
+          "notes": "The documented bronze Nataraja stop follows the small lingam. The study shows the lifted left foot, drum, flame and ring of fire.",
+          "artwork_description": "The scene uses comparative Chola bronze iconography for the dancing figure. The installed casting remains unverified.",
+          "label_height": 0.49,
+          "label_distance": 4.5
+        },
+        {
+          "id": "parvati_amman",
+          "label": "Parvati Amman",
+          "deity": "Parvati",
+          "form": "devi",
+          "kind": "subsidiary",
+          "evidence": "The shrine is named in the first-hand account of Koneswaram’s interior circuit.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_PARVATI_ICON"
+          ],
+          "model_anchor": "Koneswaram_Circuit_parvati_amman",
+          "landing_anchor": "Landing_Koneswaram_Circuit_parvati_amman",
+          "notes": "A distinct Parvati Amman shrine follows Nataraja in the account. The modeled goddess stands in tribhanga with a lotus.",
+          "artwork_description": "The pose and attributes use museum references. The fixed shrine image and exact bay remain unverified.",
+          "label_height": 0.49,
+          "label_distance": 4.5
+        },
+        {
           "id": "murugan",
           "label": "Murugan",
           "deity": "Murugan",
@@ -6910,6 +6984,24 @@
           "placement": null,
           "notes": "Murugan, Valli and Theivayanai are documented in the temple procession. This bay is provisional.",
           "render_iconographic_study": true
+        },
+        {
+          "id": "sandeswarar",
+          "label": "Sandeswarar · Chandikesvara",
+          "deity": "Chandikesvara",
+          "form": "deity",
+          "kind": "subsidiary",
+          "evidence": "The shrine is named in the first-hand account of Koneswaram’s interior circuit.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_SANDESWARAR_ICON"
+          ],
+          "model_anchor": "Koneswaram_Circuit_sandeswarar",
+          "landing_anchor": "Landing_Koneswaram_Circuit_sandeswarar",
+          "notes": "The visitor account records a small shrine to Sandeswarar. This study shows the seated attendant with joined hands and an axe by the left shoulder.",
+          "artwork_description": "The comparative sculpture and compact model placement remain approximate.",
+          "label_height": 0.49,
+          "label_distance": 4.5
         },
         {
           "id": "vasantha_mandapam",
@@ -6928,6 +7020,24 @@
           "artwork_description": "Photo-based study of three silver-framed groups on a red altar. The floor placement and sculptural details hidden by cloth and flowers remain approximate.",
           "label_height": 0.67,
           "label_distance": 6
+        },
+        {
+          "id": "vairavar",
+          "label": "Vairavar · Bhairava",
+          "deity": "Shiva",
+          "form": "deity",
+          "kind": "subsidiary",
+          "evidence": "The shrine is named in the first-hand account of Koneswaram’s interior circuit.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_BHAIRAVA_ICON"
+          ],
+          "model_anchor": "Koneswaram_Circuit_vairavar",
+          "landing_anchor": "Landing_Koneswaram_Circuit_vairavar",
+          "notes": "The clockwise list concludes with Vairavar, the guardian. The model shows a four-armed Bhairava with a drum, trident and companion dog.",
+          "artwork_description": "The comparative form and place along the hall remain approximate.",
+          "label_height": 0.49,
+          "label_distance": 4.5
         },
         {
           "id": "sambandar",

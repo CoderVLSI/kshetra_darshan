@@ -13,6 +13,7 @@ from common_materials import (
 )
 from deity_detail import Sculpture, palette
 from koneswaram_bronzes import nayanmar_gallery, vasantha_mandapam
+from koneswaram_circuit import secondary_circuit
 from koneswaram_sanctuary import sanctuary
 from present_day_sites import anchor, box, cylinder, finish, linga, material
 
@@ -574,11 +575,13 @@ def build_koneswaram():
     anchor("Landing_Shiva_Public_Monument",(15.4,-22.1,.15))
 
     sanctuary(upper,rock,gold,flame)
+    secondary_circuit(upper,rock)
     nayanmar_gallery(upper,rock)
     vasantha_mandapam(upper,rock)
-    # The discrete Vinayagar and Murugan placements remain provisional.
-    for name,x in [("Vinayagar",-14.5),("Murugan",10.7)]:
-        altar_bay(name,x,15.9,upper,rock,gold)
+    # The separate Vinayagar bay precedes the bronze shrines in the recorded
+    # sequence. Precise Vinayagar and Murugan coordinates remain provisional.
+    altar_bay("Vinayagar",.43,18.01,upper,rock,gold)
+    altar_bay("Murugan",10.7,15.9,upper,rock,gold)
     create_hanging_bell("Ghanta",(-6.8,-4.1,upper+2.82),mat_brass=gold,scale=.78)
     anchor("Shankari_Tradition_Anchor",(-10.9,10.4,upper+1.15))
 
