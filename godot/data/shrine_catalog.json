@@ -6455,6 +6455,16 @@
           "id": "PANDUA_ASI_MOSQUE",
           "title": "ASI Kolkata Circle: Bari Masjid ruins, photographs and plan",
           "url": "https://asikolkata.in/monument-sites/the-mosque/"
+        },
+        {
+          "id": "PANDUA_FIELD_SURVEY",
+          "title": "ASI tour report, 1879–80, Pandua, pp. 124–127",
+          "url": "https://ignca.gov.in/Asi_data/85049.pdf#page=139"
+        },
+        {
+          "id": "PANDUA_CARVINGS",
+          "title": "The Antiquities and Traditions of Pandua, p. 113",
+          "url": "https://ignca.gov.in/Asi_data/31285.pdf#page=130"
         }
       ],
       "excluded": [],
@@ -6467,10 +6477,12 @@
           "kind": "heritage",
           "evidence": "Traditional association, not an archaeologically authenticated surviving sanctum.",
           "source_ids": [
+            "STOTRAM",
             "PANDUA_ASI_MINAR",
             "PANDUA_ASI_MOSQUE"
           ],
           "model_anchor": "Pandua_Interpretation_Point",
+          "landing_anchor": "Pandua_Interpretation_Landing",
           "placement": null,
           "notes": "Interpretation viewpoint. No original murti or functioning temple is reconstructed."
         },
@@ -6482,11 +6494,13 @@
           "kind": "heritage",
           "evidence": "ASI identifies a brick-built minar with four diminishing stages and restored upper portion.",
           "source_ids": [
-            "PANDUA_ASI_MINAR"
+            "PANDUA_ASI_MINAR",
+            "PANDUA_FIELD_SURVEY"
           ],
           "model_anchor": "Pandua_Minar",
+          "landing_anchor": "Pandua_Minar_Landing",
           "placement": null,
-          "notes": "ASI records 127 feet height and several possible historical purposes. The scene has no accessible internal spiral stair."
+          "notes": "ASI records a present height of 127 feet and several possible historical purposes. View the broad battered base, four diminishing upper shafts, shallow fluting and repaired crown from the mosque side. The spiral stair remains inaccessible in the preview."
         },
         {
           "id": "bari_masjid",
@@ -6496,15 +6510,56 @@
           "kind": "heritage",
           "evidence": "ASI documents the surviving mosque, lost domes, pillars and east-facing arcade.",
           "source_ids": [
-            "PANDUA_ASI_MOSQUE"
+            "PANDUA_ASI_MOSQUE",
+            "PANDUA_FIELD_SURVEY"
           ],
           "model_anchor": "BariMasjid_Ruins",
+          "landing_anchor": "BariMasjid_Ruins_Landing",
           "placement": null,
-          "notes": "Architecture study from ASI photos and site plan. Exact broken edges, reused carvings and inscriptions remain unrecorded."
+          "notes": "The three-aisled ruin retains parts of its east arcade, transverse pointed arches, a west wall of prayer niches and two rows of basalt column remains. The original domes are lost. Individual breaks are approximated from the ASI photographs."
+        },
+        {
+          "id": "central_mihrab",
+          "label": "Central Mihrab",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "The ASI records a row of prayer niches in the west wall opposite the eastern openings.",
+          "source_ids": ["PANDUA_ASI_MOSQUE", "PANDUA_CARVINGS"],
+          "model_anchor": "Bari_Masjid_Central_Mihrab",
+          "landing_anchor": "Bari_Masjid_Central_Mihrab_Landing",
+          "placement": null,
+          "notes": "The central mihrab is larger than the adjoining niches. An early field account describes cusped arches, diamond patterns and rosettes. The workmanship shown is an original study."
+        },
+        {
+          "id": "carved_mimbar",
+          "label": "Carved Stone Mimbar",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "The ASI photographs the stepped pulpit beside the principal mihrab.",
+          "source_ids": ["PANDUA_ASI_MOSQUE"],
+          "model_anchor": "Bari_Masjid_Mimbar",
+          "landing_anchor": "Bari_Masjid_Mimbar_Landing",
+          "placement": null,
+          "notes": "A weathered stone stair leads to the dark stone canopy. The model follows the visible stair, cusped portal, mouldings and floral motifs. Details under the canopy remain approximate."
+        },
+        {
+          "id": "reused_basalt_columns",
+          "label": "Reused Basalt Columns",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "ASI records reused temple material, and the period survey describes stone columns with horizontal patterned bands.",
+          "source_ids": ["PANDUA_ASI_MOSQUE", "PANDUA_FIELD_SURVEY", "PANDUA_CARVINGS"],
+          "model_anchor": "Bari_Masjid_Reused_Columns",
+          "landing_anchor": "Bari_Masjid_Reused_Columns_Landing",
+          "placement": null,
+          "notes": "The remaining columns and fallen sections mark the mosque’s former aisles. The specific original buildings that supplied these stones are unresolved."
         }
       ],
       "inventory_complete": false,
-      "inventory_status": "Source-backed working inventory; exhaustive temple-authority plan review remains incomplete."
+      "inventory_status": "Six monument and interpretation stops. The historic Shrinkhala location and any original sacred form remain unresolved."
     },
     "lanka_shankari": {
       "scope_note": "Present Koneswaram at the tip of Swami Rock and its immediate cliffside visitor paths. Aerial and photographic references guide the layout. The ancient Shankari footprint remains unresolved.",

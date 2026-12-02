@@ -80,13 +80,13 @@
   "pradyumna_shrinkhala": {
     "name": "Shrinkhala at Pradyumna (traditional identification)",
     "stotram_order": 3,
-    "architecture": "Present-day Pandua Minar and roofless Bari Masjid, based on ASI photographs and a published site plan. The precise ancient Shrinkhala shrine remains unresolved. The model dimensions, spacing and damage are approximate.",
+    "architecture": "Present-day Pandua Minar and roofless Bari Masjid. The ASI site plan guides the spacing, its photographs guide the surviving arcade and carved mimbar, and the 1879–80 survey records dimensions and tower fluting.",
     "deity_form": "No verified surviving original Shrinkhala image is supplied.",
     "posture": "Not established",
     "arms": "Not established",
     "attributes": "Not established",
     "deity_notes": "No verified surviving original murti established. Do not present modern devotional artwork as a documented ancient original.",
-    "uncertainties": "The traditional Pradyumna/Pandua association does not authenticate the minaret as temple fabric. No daily worship or exact ancient temple footprint is asserted. Reused carvings and any inscriptions require object-level documentation.",
+    "uncertainties": "The ancient Shrinkhala site and original sacred form remain unresolved. The surviving wall breaks and individual reused stone carvings remain approximate.",
     "reconstruction": true,
     "sources": [
       {
@@ -98,6 +98,16 @@
         "id": "PANDUA_ASI_MOSQUE",
         "title": "ASI Kolkata Circle: Bari Masjid ruins, photographs and plan",
         "url": "https://asikolkata.in/monument-sites/the-mosque/"
+      },
+      {
+        "id": "PANDUA_FIELD_SURVEY",
+        "title": "ASI tour report, 1879–80, Pandua",
+        "url": "https://ignca.gov.in/Asi_data/85049.pdf#page=139"
+      },
+      {
+        "id": "PANDUA_CARVINGS",
+        "title": "The Antiquities and Traditions of Pandua, recorded carving details",
+        "url": "https://ignca.gov.in/Asi_data/31285.pdf#page=130"
       }
     ],
     "preservation_status": "This is an interpretive scene, not a complete record of surviving carvings or inscriptions. Exact epigraphy and object-by-object sculpture matching remain incomplete."

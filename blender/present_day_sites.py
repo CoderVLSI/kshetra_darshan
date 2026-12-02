@@ -49,8 +49,8 @@ def sphere(name, p, scale, mat, segments=32):
     return o
 
 
-def cylinder(name, p, radius, height, mat):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=radius, depth=height, location=p)
+def cylinder(name, p, radius, height, mat, vertices=32):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=vertices, radius=radius, depth=height, location=p)
     o = bpy.context.object
     o.name = name
     o.data.materials.append(mat)

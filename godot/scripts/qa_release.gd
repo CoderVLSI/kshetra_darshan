@@ -56,6 +56,7 @@ func run() -> void:
 		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"},
 		{"id": "alampur_jogulamba", "destinations": 9, "label": "Jogulamba"},
 		{"id": "mahur_renuka", "destinations": 4, "label": "Mahur"},
+		{"id": "pradyumna_shrinkhala", "destinations": 6, "label": "Pandua"},
 		{"id": "kanchipuram_kamakshi", "destinations": 22, "label": "Kanchi",
 			"unverified": ["ninran_irundan_kidanthan", "kamakoti_peetham_records"]},
 		{"id": "draksharama_manikyamba", "destinations": 28, "label": "Draksharamam",
@@ -98,6 +99,16 @@ func run() -> void:
 				check(model.find_child(artwork, true, false) is MeshInstance3D, "Missing Kanchi sculpture " + artwork)
 			check(temple.shrine_registry.teleport_to("vasantha_ramayana"), "Kanchi reliefs need a map landing")
 			check(absf(temple.player.global_position.y - .64) < .15, "Kanchi reliefs need a raised terrace landing")
+		if site.id == "pradyumna_shrinkhala":
+			var model := temple.get_node("TempleModelHolder") as Node3D
+			check(model.find_child("Pandua_Minar_Restored_Crown", true, false) is MeshInstance3D,
+				"Pandua must include the repaired minaret crown")
+			check(model.find_child("Bari_Masjid_Mimbar_Canopy", true, false) is MeshInstance3D,
+				"Pandua must include the carved mimbar")
+			check(temple.shrine_registry.teleport_to("carved_mimbar"), "Pandua mimbar needs a viewing stop")
+			var pin := model.find_child("Bari_Masjid_Mimbar_Landing", true, false) as Node3D
+			check(pin != null and temple.player.global_position.distance_to(pin.global_position) < .20,
+				"Pandua mimbar must use the viewing stop across the aisle")
 		current_scene = null
 		temple.free()
 		await process_frame

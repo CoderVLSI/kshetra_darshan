@@ -10,11 +10,11 @@ import bpy
 import numpy as np
 
 
-def add_stone_detail(mat, bsdf, color):
+def add_stone_detail(mat, bsdf, color, brick_course=False):
     mat['kshetra_surface'] = True
     name = mat.name.lower()
     paving = any(tag in name for tag in ('paving', 'floor', 'courtyard'))
-    signature = repr((tuple(color), paving)).encode()
+    signature = repr((tuple(color), paving, 'brick') if brick_course else (tuple(color), paving)).encode()
     key = hashlib.sha256(signature).hexdigest()[:12]
     directory = Path(__file__).resolve().parent.parent / 'godot/assets/textures/stone'
     directory.mkdir(parents=True, exist_ok=True)
@@ -38,6 +38,15 @@ def add_stone_detail(mat, bsdf, color):
         joint = (x_joint < .006) | (y_joint < .012)
         shade[joint] *= .58
         height[joint] -= .10
+    if brick_course:
+        # Two metres of small brick courses, with staggered vertical joints.
+        row = np.floor(yy * 26).astype(int)
+        column = np.floor(xx * 10 + .5 * (row % 2)).astype(int)
+        joint = (np.mod(xx * 10 + .5 * (row % 2), 1) < .037) | (np.mod(yy * 26, 1) < .102)
+        brick_shades = rng.uniform(.76, 1.16, (26, 10))
+        shade *= brick_shades[row, column % 10]
+        shade[joint] = .61 + grain[joint]
+        height[joint] -= .063
     # Blender stores pixel channels in linear space; PNG export handles sRGB.
     rgba = np.ones((n, n, 4), dtype=np.float32)
     rgba[:, :, :3] = np.clip(np.asarray(color[:3])[None, None, :] * shade[:, :, None], 0, 1)
