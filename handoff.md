@@ -1,8 +1,10 @@
 # Kshetra Darshan handoff
 
-Updated 2 December 2026 after rebuilding the cliffside Ravana statue and platform at Koneswaram.
+Updated 2 December 2026 after rebuilding Koneswaram’s seated Shiva monument and entrance pavilion.
 
 At Koneswaram the east ledge now has the photographed painted Ravana statue with joined palms, a tall crown, indigo scarf, veena and coin offerings inside the green-screened platform. The teleport lands on the visitor terrace outside the enclosure. The current interior bays, exact cliff measurements and ancient Shankari sacred form remain unresolved.
+
+The Koneswaram forecourt now includes the asymmetric blessing pose of the gilded Shiva statue, the blue-grey rubble mound and its smaller golden figures. The separate open pavilion next to the gopuram follows the dated frontal photograph. Fine sculptural identities and measured dimensions still require field documentation.
 
 Pandua follows the Archaeological Survey of India’s site plans, historical measurements and present-day photographs. The model has the fluted minaret and its repaired crown, the surviving Bari Masjid arcades, mihrabs, carved mimbar and reused basalt columns. Six places are mapped for viewing. The original Shrinkhala shrine and sacred form remain unresolved.
 

@@ -6653,6 +6653,16 @@
           "id": "LANKA_RAVANA_PLATFORM",
           "title": "AntanO, Ravana statue and screened platform, 16 September 2014, CC BY-SA 4.0",
           "url": "https://commons.wikimedia.org/wiki/File:Ravana_statue,_Koneswaram_temple.JPG"
+        },
+        {
+          "id": "LANKA_SHIVA_FRONT",
+          "title": "Wonders of Ceylon, frontal photograph of seated Shiva and the sculpted figures at its base",
+          "url": "https://www.wondersofceylon.com/koneswaram-temple/"
+        },
+        {
+          "id": "LANKA_FORECOURT",
+          "title": "Shamli071, photograph of the stairs, gateway, small pavilion and Shiva mound, 2012",
+          "url": "https://commons.wikimedia.org/wiki/File:Spiritual_16.jpg"
         }
       ],
       "excluded": [
@@ -6767,13 +6777,17 @@
           "deity": "Shiva",
           "form": "deity",
           "kind": "heritage",
-          "evidence": "Documented in the cited record of the present compound.",
+          "evidence": "The modern outdoor monument sits east of the red forecourt steps. Photographs show the right palm raised and the left hand resting on the knee.",
           "source_ids": [
-            "LANKA_JCIC"
+            "LANKA_JCIC",
+            "LANKA_SHIVA_FRONT",
+            "LANKA_FORECOURT"
           ],
           "model_anchor": "Shiva_Public_Monument_Anchor",
+          "landing_anchor": "Landing_Shiva_Public_Monument",
           "placement": null,
-          "notes": "Large seated Shiva beside the entrance steps. Its proportions, paint and features are an original study based on site photographs."
+          "notes": "The golden Shiva has a crescent, serpent and bead necklaces. The blue-grey stone mound also carries a reclining bull and a small figure with joined hands. The adjacent gateway and open pavilion are distinct structures.",
+          "artwork_description": "The statue’s pose, gold finish, plinth and smaller figures follow the photographs. The exact measurements and fine carving remain approximate."
         },
         {
           "id": "ravana_ledge",

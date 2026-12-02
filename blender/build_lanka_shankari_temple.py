@@ -117,50 +117,210 @@ def gateway_tower(x, y, floor, stucco, indigo, green, red, gold):
                relief.material("Gopuram_Stucco_Cream",(.68,.60,.47))]
         for bay in range(5):
             local_x=(bay-2)*width/5
-            relief.ellipsoid((local_x,.01,.43),(.11,.06,.15),paint[(bay+i)%3])
-            relief.ellipsoid((local_x,-.01,.60),(.059,.047,.067),paint[2])
-            relief.ellipsoid((local_x,.02,.28),(.17,.083,.073),paint[(bay+i+1)%3])
+            figure=paint[2] if bay%2 else paint[(bay+i)%3]
+            for side in (-1,1):
+                xx=local_x+side*.19
+                relief.tube([(xx,.01,.285),(xx,.01,.612)],.025,paint[2],10)
+                relief.tube([(local_x+side*.055,-.015,.491),(xx-side*.055,-.071,.441),
+                             (local_x+side*.064,-.087,.389)],.028,figure,9)
+            relief.tube([(local_x-.19,.01,.60),(local_x-.139,-.008,.712),
+                         (local_x,-.027,.750),(local_x+.139,-.008,.712),(local_x+.19,.01,.60)],.028,paint[2],9)
+            relief.ellipsoid((local_x,-.018,.45),(.091,.078,.159),figure)
+            relief.ellipsoid((local_x,-.043,.607),(.063,.050,.063),paint[2])
+            relief.ellipsoid((local_x,-.027,.668),(.043,.038,.058),paint[0])
+            relief.ellipsoid((local_x,-.043,.324),(.138,.083,.052),figure)
         relief.finish("Gopuram_Tala_Relief_Study",(x,y-depth/2-.026,floor+height))
     barrel=box("Gopuram_Crown",(x,y,floor+6.58),(2.58,1.68,.35),stucco,.15)
     for dx in [-.87,0,.87]:
         cylinder("Gopuram_Finial",(barrel.location.x+dx,y,floor+6.92),.09,.43,gold)
 
 
+def entrance_pavilion(x,y,floor,stucco,indigo,green,red,gold):
+    # The frontal photo shows a separate, open two-storey pavilion between the
+    # gateway and the Shiva mound. Its upper columns are much slimmer.
+    box("Entrance_Pavilion_Platform",(x,y,floor+.10),(2.96,2.72,.20),stucco,.028)
+    for level,width,depth,height in ((.20,2.08,1.88,2.53),(3.20,1.66,1.46,1.85)):
+        for sx in (-1,1):
+            for sy in (-1,1):
+                xx,yy=x+sx*width/2,y+sy*depth/2
+                create_pillar("Entrance_Pavilion_Painted_Column",(xx,yy,floor+level),height=height,
+                              radius=.125,mat=indigo,style="square")
+                for z in (level+.16,level+height-.21):
+                    box("Entrance_Pavilion_Column_Band",(xx,yy,floor+z),(.34,.34,.11),gold,.02)
+        roof=floor+level+height
+        for offset,thick,pad,mat in ((.04,.12,.47,stucco),(.13,.08,.61,red),(.22,.10,.38,green),
+                                     (.30,.11,.25,stucco)):
+            box("Entrance_Pavilion_Roof_Band",(x,y,roof+offset),(width+pad,depth+pad,thick),mat,.017)
+    for i in range(6):
+        radius=.89-i*.104
+        cylinder("Entrance_Pavilion_Ribbed_Crown",(x,y,floor+5.41+i*.12),radius,.15,stucco,20)
+    cylinder("Entrance_Pavilion_Crown_Finial",(x,y,floor+6.23),.083,.25,gold,16)
+
+
+def shiva_plinth(x,y,z,blue_rock):
+    # The exposed blue-grey rounded stonework wraps an asymmetrical mound.
+    rng=random.Random(38)
+    segments=38
+    rings=[(6.30,3.27,.08),(5.64,2.99,.40),(5.15,2.42,.78),(4.80,2.10,1.16)]
+    vertices=[]
+    for radius_x,radius_y,height in rings:
+        for i in range(segments):
+            angle=math.tau*i/segments
+            xx=x+radius_x*math.cos(angle)+rng.uniform(-.21,.21)
+            yy=y+radius_y*math.sin(angle)+rng.uniform(-.13,.13)
+            vertices.append((xx,yy,z+height+rng.uniform(-.055,.055)))
+    faces=[]
+    for ring in range(len(rings)-1):
+        for i in range(segments):
+            a=ring*segments+i
+            b=ring*segments+(i+1)%segments
+            faces.append((a,b,b+segments,a+segments))
+    faces.append(tuple(range((len(rings)-1)*segments,len(rings)*segments)))
+    mesh=bpy.data.meshes.new("Shiva_Blue_Grey_Mound")
+    mesh.from_pydata(vertices,[],faces)
+    mesh.materials.append(blue_rock)
+    mesh.update()
+    base=bpy.data.objects.new("Shiva_Public_Monument_Rock_Mound",mesh)
+    bpy.context.collection.objects.link(base)
+
+    detail=Sculpture()
+    mottling=[detail.material("Shiva_Mound_Rubble_"+str(i),color,.05,.8) for i,color in enumerate(
+        ((.29,.37,.49),(.36,.43,.52),(.18,.26,.36),(.25,.31,.43),(.43,.47,.54)))]
+    for row in range(5):
+        t=(row+.50)/5
+        rx=6.18-1.37*t
+        ry=3.23-1.10*t
+        for index in range(73):
+            angle=(index+(row%2)*.5)*math.tau/73
+            detail.ellipsoid((x+rx*math.cos(angle)+rng.uniform(-.09,.09),
+                              y+ry*math.sin(angle)+rng.uniform(-.07,.07),
+                              z+.12+1.03*t+rng.uniform(-.065,.065)),
+                             (rng.uniform(.18,.31),rng.uniform(.12,.22),rng.uniform(.09,.16)),
+                             rng.choice(mottling),12,8)
+    detail.finish("RenderOnly_Shiva_Blue_Grey_Rubble")
+
+
 def shiva_landmark(p):
-    # The large outdoor statue is a separate monument from the sanctum linga.
+    # Photograph-based study of the two-armed outdoor monument on Swami Rock.
     s=Sculpture()
-    m=palette(s)
-    gold=m["gold"]
-    shade=s.material("Shiva_Landmark_Shadowed_Gold",(.47,.26,.042),.58,.44)
+    gold=s.material("Shiva_Landmark_Gilded_Paint",(.82,.50,.076),.61,.41)
+    shade=s.material("Shiva_Landmark_Shadowed_Gold",(.48,.24,.032),.47,.56)
+    raised=s.material("Shiva_Landmark_Bright_Ornaments",(.90,.61,.157),.68,.36)
+    eye=s.material("Shiva_Landmark_Eye_Paint",(.60,.42,.14),.24,.60)
+    pupil=s.material("Shiva_Landmark_Dark_Details",(.074,.039,.013),.16,.60)
+    s.ellipsoid((0,.049,.757),(.315,.218,.480),gold,54,34)
+    s.ellipsoid((0,.032,.44),(.335,.210,.192),gold,42,30)
+    s.ellipsoid((0,-.017,.255),(.470,.264,.185),gold,46,32)
+    s.ellipsoid((0,.008,1.174),(.134,.132,.151),gold,36,26)
+    s.ellipsoid((0,-.005,1.408),(.173,.170,.214),gold,80,52,
+                lambda v:Vector((v.x*(.83+.17*math.exp(-((v.z-.016)/.10)**2)),
+                    v.y-.035*math.exp(-(v.x/.032)**2-((v.z+.016)/.057)**2) if v.y<0 else v.y,v.z)))
+
+    # Raised right palm at the viewer's left. On the other side the forearm
+    # comes forward and the fingers descend over the left knee.
+    for coords,radius in [([(-.31,.023,1.033),(-.382,-.029,.832),(-.394,-.111,.585)],.092),
+                           ([(-.394,-.111,.585),(-.433,-.182,.646),(-.464,-.238,.841)],.075),
+                           ([(.311,.023,1.041),(.403,-.007,.855),(.485,-.081,.652)],.096),
+                           ([(.485,-.081,.652),(.452,-.206,.624),(.379,-.340,.657)],.080)]:
+        s.tube(coords,radius,gold,24)
+    s.ellipsoid((-.473,-.245,.920),(.107,.057,.123),gold,36,24)
+    for i,length in enumerate((.080,.126,.137,.105)):
+        x=-.543+i*.044
+        s.tube([(x,-.256,.984),(x-.006,-.264,1.021+length*.54),
+                (x-.002,-.263,1.021+length)],.021,gold,14)
+        s.ellipsoid((x-.002,-.263,1.021+length),(.020,.018,.019),gold,16,12)
+    s.tube([(-.417,-.253,.875),(-.388,-.249,.949),(-.391,-.251,.999)],.026,gold,16)
+    for z in (.878,.913,.947):
+        s.tube([(-.533,-.296,z),(-.482,-.305,z-.014),(-.436,-.295,z+.008)],.0055,shade,9)
+    s.ellipsoid((.380,-.359,.628),(.108,.083,.114),gold,36,24)
+    for i,length in enumerate((.121,.159,.149,.113)):
+        x=.309+i*.045
+        s.tube([(x,-.409,.618),(x+.002,-.423,.566),(x+.006,-.407,.55-length*.60)],.020,gold,14)
+        s.ellipsoid((x+.006,-.407,.55-length*.60),(.019,.017,.020),gold,16,12)
+    s.tube([(.295,-.382,.667),(.27,-.405,.611),(.28,-.408,.553)],.027,gold,15)
+
+    s.ellipsoid((-.485,-.135,.196),(.493,.282,.183),gold,52,35)
+    s.ellipsoid((.523,-.086,.254),(.447,.267,.165),gold,52,35)
+    s.ellipsoid((.452,-.273,.324),(.206,.179,.147),gold,43,28)
+    s.ellipsoid((.238,-.359,.172),(.203,.083,.070),gold,36,24)
+    s.ellipsoid((.390,-.412,.218),(.067,.058,.083),gold,29,20)
+    for i in range(5):
+        s.ellipsoid((.430,-.449,.265-i*.030),(.025,.026,.018),gold,18,12)
+    for side in (-1,1):
+        s.ellipsoid((side*.278,.023,1.026),(.140,.150,.152),gold,36,25)
+        s.ellipsoid((side*.249,-.034,.347),(.226,.192,.142),gold,36,25)
+        s.ellipsoid((side*.181,.021,1.375),(.108,.091,.195),gold,38,27)
+        for fold in range(6):
+            x=side*(.082+fold*.046)
+            s.tube([(x,-.175,.548),(x+side*.022,-.199,.457),(x+side*.053,-.222,.366),
+                    (x+side*.085,-.204,.326)],.011,shade,12)
+        for strand in range(10):
+            x=side*(.111+strand*.015)
+            s.tube([(side*.127,.033,1.544),(x+.010*side,-.019,1.467),
+                    (x+side*.060,-.011,1.338),(x+side*.075,-.032,1.225)],.012,shade if strand%3==0 else gold,10)
+        s.ellipsoid((side*.158,-.034,1.389),(.033,.058,.090),gold,28,20)
+        s.ellipsoid((side*.070,-.160,1.458),(.051,.018,.018),eye,28,20)
+        s.ellipsoid((side*.067,-.173,1.458),(.018,.009,.014),pupil,23,16)
+        s.tube([(side*.021,-.159,1.479),(side*.067,-.175,1.494),
+                (side*.117,-.140,1.479)],.009,shade,12)
+        s.rosette((side*.178,-.067,1.334),.037,raised,shade,9)
+        s.tube([(side*.313,-.077,.967),(side*.356,-.124,.954),(side*.405,-.086,.942)],.013,raised,12)
+    s.tube([(-.046,-.153,1.353),(-.025,-.176,1.358),(0,-.183,1.351),
+            (.025,-.176,1.358),(.046,-.153,1.353)],.0058,shade,12)
+    s.tube([(-.035,-.164,1.340),(0,-.180,1.335),(.035,-.164,1.340)],.0062,raised,12)
+    for i in range(3):
+        z=1.547+i*.013
+        s.tube([(-.083,-.137,z-.008),(0,-.166,z),(.083,-.137,z-.008)],.0042,raised,10)
+
+    s.ellipsoid((0,.013,1.609),(.168,.149,.099),gold,46,29)
+    s.ellipsoid((0,.030,1.713),(.116,.104,.098),gold,39,25)
+    s.ellipsoid((0,.028,1.813),(.066,.060,.051),raised,32,20)
+    for strand in range(13):
+        x=(strand-6)*.019
+        s.tube([(x,-.119,1.608),(x*.90-.025,-.107,1.659),
+                (x*.66-.026,-.064,1.736),(x*.33,-.023,1.782)],.0065,shade,10)
+    s.tube([(-.102,-.093,1.675),(-.148,-.088,1.723),(-.152,-.075,1.771),
+            (-.125,-.067,1.824),(-.123,-.067,1.775),(-.098,-.085,1.733)],.010,raised,12)
+
+    # Coiled serpent, bead necklaces and the long diagonal cord are prominent
+    # across the torso in the frontal photograph.
+    s.tube([(-.303,-.012,1.171),(-.211,-.107,1.137),(0,-.127,1.110),
+            (.263,-.093,1.116),(.285,-.044,1.152)],.020,raised,18)
+    s.ellipsoid((-.305,-.023,1.186),(.045,.021,.067),gold,27,18)
+    s.ellipsoid((-.304,-.034,1.225),(.022,.019,.031),raised,21,16)
+    for row,(width,drop,count) in enumerate(((.143,.27,42),(.212,.42,56))):
+        for i in range(count):
+            a=math.pi*i/(count-1)
+            s.ellipsoid((width*math.cos(a),-.146-.080*math.sin(a),1.12-drop*math.sin(a)),
+                        (.012+row*.003,.014+row*.003,.014+row*.003),shade,10,7)
+    s.tube([(.222,-.108,1.154),(.198,-.183,.933),(.091,-.203,.708),
+            (-.080,-.198,.543),(-.243,-.140,.475)],.009,raised,13)
+    statue=s.finish("Seated_Golden_Shiva_Statue",p,4.75)
+    statue["artwork_status"]="Original study of the photographed Swami Rock monument."
+
+
+def shiva_companions(p):
+    s=Sculpture()
+    gold=s.material("Shiva_Base_Companion_Gold",(.73,.46,.068),.55,.54)
+    dark=s.material("Shiva_Base_Carving_Shadow",(.31,.19,.038),.43,.57)
+    s.ellipsoid((-.80,-.308,.089),(.273,.141,.152),gold,32,22)
+    s.ellipsoid((-.688,-.314,.169),(.123,.121,.164),gold,34,24)
+    s.ellipsoid((-.587,-.315,.229),(.109,.098,.117),gold,29,20)
+    s.ellipsoid((-.518,-.358,.199),(.081,.077,.058),gold,27,18)
     for side in [-1,1]:
-        s.ellipsoid((side*.47,-.06,.20),(.54,.34,.22),gold,36,22)
-        s.ellipsoid((side*.27,-.32,.12),(.38,.17,.12),gold,28,16)
-        s.tube([(side*.325,-.015,.96),(side*.47,-.032,.66),
-                (side*.55,-.16,.41),(side*.63,-.21,.37)],.125,gold,18)
-        s.ellipsoid((side*.64,-.24,.35),(.13,.086,.063),gold)
-        for strand in range(4):
-            s.tube([(side*(.116+.018*strand),.04,1.52),
-                    (side*(.18+.018*strand),.09,1.36),
-                    (side*(.17+.016*strand),.04,1.15)],.026,shade,9)
-    s.ellipsoid((0,.022,.64),(.34,.24,.44),gold,42,28)
-    s.ellipsoid((0,.031,.29),(.46,.29,.20),shade,36,24)
-    s.ellipsoid((0,0,1.03),(.14,.12,.16),gold,30,20)
-    s.ellipsoid((0,-.013,1.26),(.197,.161,.247),gold,48,32)
-    s.ellipsoid((0,-.165,1.249),(.041,.060,.065),gold,26,18)
-    s.ellipsoid((0,-.157,1.168),(.071,.033,.023),shade,28,14)
-    s.ellipsoid((0,.028,1.54),(.158,.143,.115),shade,32,24)
-    s.ellipsoid((0,.03,1.65),(.106,.083,.11),gold,28,16)
-    for side in [-1,1]:
-        s.ellipsoid((side*.18,-.026,1.232),(.045,.059,.092),gold)
-        s.ellipsoid((side*.084,-.159,1.302),(.058,.025,.018),shade)
-        s.tube([(side*.064,-.16,1.365),(side*.104,-.15,1.375),
-                (side*.145,-.126,1.359)],.012,shade)
-        for i in range(4):
-            s.ellipsoid((side*(.61+i*.020),-.265,.347),(.020,.048,.020),gold,12,8)
-    for row in range(3):
-        s.tube([(-.25,-.096,.91),(0,-.25,.71-row*.09),(.25,-.096,.91)],.023,shade,12)
-    s.tube([(-.072,-.10,1.65),(-.117,-.095,1.70),(-.101,-.09,1.75)],.017,gold)
-    s.finish("Seated_Golden_Shiva_Statue",p,4.75)
+        yy=-.315+side*.054
+        s.tube([(-.615,yy,.296),(-.621,yy+side*.012,.342),(-.636,yy+side*.016,.368)],.014,gold,12)
+        s.ellipsoid((-.624,yy+side*.018,.288),(.050,.035,.015),gold)
+        s.ellipsoid((-.563,yy+side*.026,.260),(.011,.009,.013),dark)
+    s.tube([(-.639,-.414,.179),(-.686,-.366,.151),(-.698,-.297,.167),(-.663,-.241,.186)],.014,dark,12)
+    s.ellipsoid((.930,-.351,.181),(.117,.083,.128),gold,30,20)
+    s.ellipsoid((.889,-.392,.344),(.054,.057,.062),gold,24,17)
+    s.ellipsoid((.887,-.386,.406),(.034,.032,.025),gold,20,14)
+    s.tube([(.897,-.385,.286),(.844,-.422,.247),(.818,-.431,.291)],.020,gold,12)
+    s.tube([(.954,-.371,.282),(.891,-.437,.250),(.830,-.430,.291)],.019,gold,12)
+    s.tube([(.988,-.345,.146),(1.029,-.327,.079),(1.034,-.381,.031)],.035,gold,15)
+    s.tube([(.911,-.366,.144),(.870,-.410,.070),(.870,-.435,.029)],.031,gold,13)
+    s.finish("Shiva_Plinth_Nandi_And_Joined_Hands_Figure",p,4.75)
 
 
 def ravana_landmark(p):
@@ -382,11 +542,12 @@ def build_koneswaram():
         box("Koneswaram_Painted_Facade_Panel",(offset,-4.9,upper+.69),
             (2.2,.15,1.34),indigo if index%2 else stucco,.035)
     gateway_tower(-6.8,-5.15,upper,stucco,indigo,green,red,gold)
+    entrance_pavilion(-2.46,-5.02,upper,stucco,indigo,green,red,gold)
 
     # Golden seated Shiva landmark and his separate trident.
-    for size,z in [((10.2,7.7,.4),upper+.2),((9.0,6.8,.85),upper+.775)]:
-        box("Shiva_Public_Monument_Platform",(15.4,-9.2,z),size,blue_rock,.17)
-    shiva_landmark((15.4,-9.2,upper+1.2))
+    shiva_plinth(15.4,-9.2,upper,blue_rock)
+    shiva_landmark((15.4,-9.2,upper+1.12))
+    shiva_companions((15.4,-9.68,upper+1.02))
     create_pillar("Shiva_Public_Trident_Shaft",(9.5,-8.8,upper+1.25),height=7.5,radius=.045,mat=gold)
     trident=Sculpture()
     prong=trident.material("Trident_Brass",(.59,.44,.19),.82)
@@ -394,7 +555,8 @@ def build_koneswaram():
         trident.tube([(0,0,0),(side*.29,0,.34),(side*.33,0,.76),(side*.27,0,.98)],.053,prong)
     trident.tube([(0,0,0),(0,0,1.15)],.045,prong)
     trident.finish("Shiva_Public_Trident_Head",(9.5,-8.8,upper+8.37))
-    anchor("Shiva_Public_Monument_Anchor",(15.4,-12.88,upper+1.09))
+    anchor("Shiva_Public_Monument_Anchor",(15.4,-10.6,upper+4.8))
+    anchor("Landing_Shiva_Public_Monument",(15.4,-22.1,.15))
 
     # Interior bays communicate present-day worship identities. Their
     # individual coordinates and installed sculptures need a measured survey.
