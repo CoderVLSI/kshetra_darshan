@@ -693,14 +693,113 @@ def perimeter_features(m):
     landmark("sacred_tree",(x,y,1.62),(x,y-2.8,0))
 
 
+def jagamohana_hero_stone(x,y,z,m):
+    # Mishra and Acharya, figs. 12–13. Use the photographed silhouette and
+    # register proportions, scaled to the published 3 ft 6 in by 2 ft 5 in.
+    stone=m["hero_stone"]
+    name="Jagamohana_Hero_Stone"
+
+    def point(u,v,depth=0):
+        return (x+depth,y+(u-290)*.737/540,z+(1060-v)*1.067/1050)
+
+    def stroke(label,points,radius,depth=.005,material=stone):
+        carving_line("OrnamentDetail_"+name+"_"+label,[point(u,v,depth) for u,v in points],radius,material)
+
+    def oval(label,u,v,width,height,depth=.015,thick=.022):
+        bulb("OrnamentDetail_"+name+"_"+label,point(u,v,depth),(thick,width*.737/540,height*1.067/1050),stone)
+
+    def figure(label,head,body,arms,legs,scale):
+        u,v=head
+        oval(label+"_Head",u,v,12*scale,16*scale)
+        oval(label+"_Body",*body,17*scale,25*scale)
+        for limb in (*arms,*legs):
+            stroke(label+"_Limb",limb,.009*scale)
+
+    outline=[(510,1060),(552,834),(553,351),(543,222),(512,133),(457,77),
+             (377,42),(287,10),(199,42),(118,84),(61,146),(26,221),
+             (11,318),(17,592),(36,801),(91,1060)]
+    n=len(outline)
+    faces=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]
+    faces.extend((i,n+i,n+(i+1)%n,(i+1)%n) for i in range(n))
+    slab=add_mesh(name,[point(u,v,d) for d in (0,-.145) for u,v in outline],faces,stone)
+    bevel=slab.modifiers.new("Worn slab edges","BEVEL")
+    bevel.width=.014
+    bevel.segments=3
+    stroke("Tapered_Frame",[(508,902),(534,647),(528,343),(512,209),(474,139),(415,91),
+                          (287,29),(164,81),(94,136),(50,222),(33,327),(45,628),(76,896)],.017)
+    for height,left,right in ((321,45,525),(532,61,530),(896,102,497)):
+        stroke("Register_Moulding",[(left,height+3),(224,height-2),(371,height-2),(right,height+3)],.014)
+
+    # Upper register: a pidha shrine, seated pair and attendants with elephant.
+    for v,half in ((58,39),(90,86),(117,125)):
+        stroke("Pidha_Eave",[(285-half,v+3),(285,v-3),(285+half,v+3)],.014)
+    for u in (166,405):
+        stroke("Pidha_Jamb",[(u,124),(u,302)],.014)
+    figure("Crowned_Left",(219,151),(222,220),[[(220,181),(193,222),(208,252)],[(238,192),(269,192),(278,167)]],
+           [[(217,236),(204,271),(199,295)],[(231,234),(276,264),(251,292)]],1.35)
+    figure("Crowned_Right",(347,178),(347,241),[[(356,199),(377,234),(369,258)]],
+           [[(350,254),(370,284),(335,293)],[(344,254),(306,270),(309,294)]],1.25)
+    stroke("Left_Crown",[(204,148),(211,126),(219,130),(233,152)],.009)
+    stroke("Right_Crown",[(333,172),(337,157),(350,155),(363,168)],.007)
+    stroke("Seat_Platform",[(179,293),(232,285),(265,293),(290,305),(392,300)],.008)
+    figure("Standing_Attendant",(458,169),(457,227),[[(444,207),(419,226),(414,190)]],
+           [[(447,244),(439,295)],[(471,241),(469,297)]],1.05)
+    oval("Elephant_Body",89,265,37,22)
+    oval("Elephant_Head",131,253,15,15)
+    stroke("Elephant_Trunk",[(137,259),(147,274),(141,294),(130,298)],.006)
+    for u in (66,92,111):
+        stroke("Elephant_Leg",[(u,274),(u-3,303)],.007)
+
+    # Middle register: the palanquin and musicians, beneath the carved bows.
+    for u,width in ((84,25),(343,31),(444,36)):
+        stroke("Bow",[(u-width,345),(u-width*.7,367),(u+width*.7,369),(u+width,348)],.01)
+    stroke("Palanquin_Canopy",[(169,417),(169,345),(218,337),(279,345),(283,414)],.013)
+    stroke("Palanquin_Pole",[(62,426),(187,429),(314,429),(400,417)],.011)
+    figure("Palanquin_Seat",(211,370),(216,396),[],[[(216,398),(242,403),(244,417)]],.80)
+    for u,v,step in ((79,404,13),(141,409,20),(223,454,17),(313,416,25),(403,415,19),(477,411,17)):
+        figure("Procession",(u,v),(u+4,v+43),[[(u,v+26),(u+22,v+32),(u+30,v+14)]],
+               [[(u,v+55),(u-8,v+77),(u+7,min(522,v+105))],
+                [(u+11,v+56),(u+step,v+81),(u+step+8,min(521,v+106))]],.84)
+
+    # Lower register: the hero in a long stride, opposed by kneeling figures.
+    figure("Hero",(235,640),(203,719),[[(191,691),(139,652),(120,603)],[(226,696),(280,746),(352,749)]],
+           [[(187,743),(148,773),(125,857)],[(204,747),(225,797),(274,867)]],2.35)
+    oval("Hero_Topknot",241,605,18,20,depth=.018,thick=.026)
+    oval("Hero_Ear_Pendant",205,655,8,17,depth=.027,thick=.015)
+    stroke("Hero_Collar",[(204,669),(214,682),(235,682),(248,670)],.006,depth=.028)
+    stroke("Hero_Lower_Garment",[(174,730),(197,748),(221,749),(246,770),(263,804)],.008,depth=.018)
+    stroke("Hero_Upraised_Blade",[(117,599),(191,570),(279,557),(341,546)],.013)
+    stroke("Chhatra",[(91,571),(130,554),(184,547),(232,558),(265,571)],.009)
+    for u,v in ((433,604),(429,782)):
+        figure("Kneeling_Figure",(u,v),(u-6,v+35),[[(u-18,v+28),(u-48,v+12),(u-37,v-31)]],
+               [[(u-4,v+49),(u-36,v+58),(u+21,v+65)],[(u+2,v+45),(u+14,v+76),(u-24,v+79)]],1.19)
+    stroke("Lifted_Shield",[(376,558),(402,541),(469,549),(496,574),(475,595)],.012)
+    stroke("Lower_Shield_Rim",[(373,744),(399,720),(465,704),(490,720),(476,736)],.009)
+
+    # Trace only discernible incisions in the Trust close-up. The two published
+    # readings are in the viewer, leaving uncertain stroke joins unresolved.
+    visible_strokes=[[(31,130),(50,124),(65,128),(71,143),(52,143)],[(79,126),(97,126),(110,138),(105,153),(87,160)],
+                     [(112,114),(124,103),(150,103),(157,122),(146,133)],[(142,133),(157,133),(166,148),(149,158)],
+                     [(171,113),(195,113),(206,124),(204,142)],[(204,144),(214,131),(230,131),(242,149)],
+                     [(245,119),(269,118),(280,131),(280,150)],[(282,141),(301,138),(318,145),(324,157)],
+                     [(333,106),(349,99),(373,100)],[(352,102),(351,123),(368,145)],
+                     [(72,185),(104,182),(127,181),(145,184)],[(113,185),(112,205),(107,218),(93,220)],
+                     [(142,187),(160,182),(177,187),(182,200),(174,215),(158,210)],
+                     [(192,188),(225,188),(246,190)],[(222,190),(214,205),(233,215),(230,232)],
+                     [(243,188),(265,183),(277,191),(271,207)],[(298,186),(311,175),(334,177),(346,192)],
+                     [(335,188),(354,199),(351,220),(337,235)],[(357,196),(381,188),(399,191),(412,204)]]
+    for path in visible_strokes:
+        stroke("Surviving_Incision",[(101+u*.76,909+(v-95)*.62) for u,v in path],.0023,
+               depth=.0004,material=m["hero_incisions"])
+    landmark("hero_stone",(x+.045,y,z+.56),(x+1.75,y+.66,.36))
+
+
 def epigraphy(m):
     # Trust locations for all five surviving records. The fragmented text on
     # three pieces is undeciphered. Do not carve invented letters into them.
     plaque("Chodaganga_Lamp_Grant_Stone",8.30,-5.29,1.57,m["stone"],math.pi/2)
     landmark("chodaganga_record",(8.30,-5.42,1.57),(8.30,-7.42,0))
-    relief("Jagamohana_Hero_Stone",18.4,-4.06,.35,m["dark"],m)
-    plaque("Hero_Stone_Inscribed_Pedestal",18.53,-4.06,.31,m["stone"],width=.81,height=.27)
-    landmark("hero_stone",(18.60,-4.06,.93),(20.15,-3.40,.36))
+    jagamohana_hero_stone(18.4,-4.06,.36,m)
     plaque("Southwest_Wall_Inscribed_Fragment",-23.73,-33.57,1.37,m["stone"],math.pi/2,width=.96,height=.48)
     landmark("southwest_fragment",(-23.73,-33.50,1.39),(-23.73,-30.87,0))
     # The IGNCA records early fragments in the temple walls. Their positions
@@ -726,6 +825,8 @@ def build():
         "relief_stone":mats.create_black_stone("Biraja_Paired_Relief_Stone",(.098,.089,.081,1),roughness=.92),
         "sindoor":mats.create_terracotta("Biraja_Relief_Sindoor",(.57,.052,.058,1)),
         "dola_lime":mats.create_sandstone("Biraja_Dola_Whitewash",(.73,.70,.66,1),roughness=.96),
+        "hero_stone":mats.create_sandstone("Biraja_Hero_Khondalite",(.34,.30,.246,1),roughness=.95),
+        "hero_incisions":mats.create_black_stone("Biraja_Hero_Incision_Shadow",(.19,.16,.127,1),roughness=.97),
         "idol":mats.create_sandstone("Biraja_Iconographic_Study_Stone",(.32,.22,.115,1),roughness=.76),
         "metal":mats.create_black_stone("Biraja_Corrugated_GI",(.15,.16,.17,1),roughness=.81),
         "wood":mats.create_wood("Biraja_Door_Grain",(.16,.077,.039,1)),

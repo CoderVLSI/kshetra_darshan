@@ -5274,6 +5274,16 @@
           "url": "https://maabiraja.com/inscription.html"
         },
         {
+          "id": "BIRAJA_HERO_ROUTRAY",
+          "title": "Harihar Routray, Hero Stones of Jajpur, OHRJ XLVII(3), pp. 78–79",
+          "url": "https://magazines.odisha.gov.in/Journal/journalvol3/pdf/78-82.pdf#page=2"
+        },
+        {
+          "id": "BIRAJA_HERO_MISHRA_ACHARYA",
+          "title": "Umakanta Mishra and Subrata Kumar Acharya, inscribed images survey, OHRJ LVI(1–2), figs. 12–13",
+          "url": "https://www.academia.edu/33913627/Some_Recently_Discovered_Inscribed_images_from_Odisha_Odisha_Historical_Research_Journal_VOL_LVI_2017"
+        },
+        {
           "id": "BIRAJA_ISANESVARA",
           "title": "IGNCA archaeological inventory, Isanesvara Siva Temple",
           "url": "https://ignca.gov.in/asi_reports/Orjajpur022.pdf"
@@ -5710,15 +5720,16 @@
           "deity": "",
           "form": "unknown",
           "kind": "heritage",
-          "evidence": "The hero stone stands in front of the Jagamohana. The Trust describes an early inscription beneath its pedestal that remains undeciphered.",
+          "evidence": "This tapered Khondalite memorial stone beside the Jagamohana measures about 1.07 m high by 0.74 m wide. Routray and Mishra and Acharya publish different readings of the two worn lines beneath its three carved panels.",
           "source_ids": [
             "BIRAJA_INSCRIPTIONS",
-            "BIRAJA_IGNCA"
+            "BIRAJA_HERO_ROUTRAY",
+            "BIRAJA_HERO_MISHRA_ACHARYA"
           ],
-          "notes": "The hero stone stands in front of the Jagamohana. The Trust describes an early inscription beneath its pedestal that remains undeciphered.",
+          "notes": "From bottom to top the panels show the hero facing his opponents, a palanquin procession with musicians, and a pidha shrine with a seated pair and an elephant outside. Routray dates the carved lines to the ninth or tenth century and interprets them as praise of the hero. Mishra and Acharya date them to the tenth century and read a signature by Purṇarahasi. Both are published interpretations of the worn inscription.",
           "model_anchor": "Biraja_hero_stone",
           "landing_anchor": "Landing_hero_stone",
-          "artwork_description": "Stone and location study. Engraved characters have not been transcribed."
+          "artwork_description": "The published photograph guides the tapered outline and three panels. Visible strokes from the Trust's close-up are reproduced in the bottom band with eroded areas left open. Fine carving and exact mounting remain approximate."
         },
         {
           "id": "gate_wall_fragment",

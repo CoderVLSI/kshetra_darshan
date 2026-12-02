@@ -278,6 +278,16 @@ func _setup_sanctum_lighting() -> void:
 		ceiling_lamp.omni_range = 5.0
 		sanctum_lights.add_child(ceiling_lamp)
 		ceiling_lamp.global_position = ceiling_lamp_position.global_position
+	var hero_stone := model_instance.find_child("Biraja_hero_stone", true, false) as Node3D
+	if hero_stone:
+		var relief_fill := OmniLight3D.new()
+		relief_fill.name = "HeroStoneCourtyardBounce"
+		relief_fill.light_color = Color(.94, .88, .78)
+		relief_fill.light_energy = .72
+		relief_fill.light_specular = 0.0
+		relief_fill.omni_range = 3.8
+		sanctum_lights.add_child(relief_fill)
+		relief_fill.global_position = hero_stone.to_global(Vector3(1.4, .94, -.9))
 	if GameManager.current_temple_id == "draksharama_manikyamba":
 		var devi_location := model_instance.find_child("Manikyamba_Adornment_View", true, false) as Node3D
 		if devi_location:
