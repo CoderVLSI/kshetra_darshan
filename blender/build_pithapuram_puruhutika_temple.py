@@ -25,6 +25,7 @@ from common_geometry import (
     create_human_figure, create_mandapa, create_tree,
     create_nandi, export_glb
 )
+from pithapuram_subshrines import build_subshrines
 
 
 def export_temple_glb(filepath, apply_modifiers=True):
@@ -556,6 +557,7 @@ def build_pithapuram_puruhutika():
     reference_point("Kukkuteswara_Ekasila_Nandi", (-11.8, -6, 1.02))
     reference_point("Landing_Kukkuteswara_Ekasila_Nandi", (-9.55, -6, 0))
     reference_point("Landing_Kukkuteswara", (-17.1, -6, .11))
+    build_subshrines(mat_granite, mat_gold)
 
     # The visitor photograph shows pink paving and a blue, red and buff pavilion.
     pink = create_colorful_gopuram("Pada_Gaya_Pink", color=(.52, .28, .30, 1))

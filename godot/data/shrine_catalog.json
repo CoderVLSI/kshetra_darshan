@@ -5088,6 +5088,16 @@
           "id": "PITHAPURAM_GATE_PHOTO",
           "title": "Rajachandra, front photograph of Pada Gaya gopuram",
           "url": "https://4.bp.blogspot.com/-nEyYf_CXelQ/UL2SCcfaKgI/AAAAAAAAFlA/8mDrtzo4AYw/s1600/pada%2Bgaya%2Bexit.jpg"
+        },
+        {
+          "id": "PITHAPURAM_DATTA_PHOTOS",
+          "title": "World Teacher Trust, photographs at the Kukkuteswar temple",
+          "url": "https://sripada-srivallabha.org/en/web/material/impressions"
+        },
+        {
+          "id": "PITHAPURAM_RAJARAJESHWARI_DASARA",
+          "title": "Rajachandra, Rajarajeswari Devi during the eighth day of Dasara",
+          "url": "https://www.pithapuram.in/2017/09/rajarajeswari-devi-dasara-8th-day.html"
         }
       ],
       "excluded": [
@@ -5134,15 +5144,31 @@
           "id": "dattatreya",
           "label": "Swayambhu Dattatreya",
           "deity": "Dattatreya",
-          "form": "unknown",
+          "form": "dattatreya",
           "kind": "subsidiary",
           "evidence": "The district survey lists Dattatreya. The Sripada tradition places the Swayambhu shrine behind Kukkuteswara.",
           "source_ids": [
             "PITHAPURAM_APSAC",
-            "PITHAPURAM_DATTA_HISTORY"
+            "PITHAPURAM_DATTA_HISTORY",
+            "PITHAPURAM_DATTA_PHOTOS"
           ],
-          "location_unverified": true,
-          "notes": "The exact shrine building and installed sacred form still need confirmation."
+          "model_anchor": "Pada_Gaya_Datta_Darshan",
+          "landing_anchor": "Pada_Gaya_Datta_Landing",
+          "notes": "The source places the shrine behind Kukkuteswara and the entrance photograph identifies the Swayambhu Mulasthan. The west-court footprint and entrance orientation are modeled estimates.",
+          "artwork_description": "The veranda and entrance are studies of the photographed public approach. The three-faced figure draws on documented local devotional imagery. The installed Swayambhu form and hidden part of its room remain unverified."
+        },
+        {
+          "id": "sripada_srivallabha",
+          "label": "Sripada Srivallabha",
+          "deity": "Sripada Srivallabha",
+          "form": "acharya",
+          "kind": "acharya",
+          "evidence": "A photograph in the World Teacher Trust's Kukkuteswar section shows a seated figure of Sripada within this complex.",
+          "source_ids": ["PITHAPURAM_DATTA_PHOTOS", "PITHAPURAM_DATTA_HISTORY"],
+          "model_anchor": "Pada_Gaya_Sripada_Study",
+          "landing_anchor": "Pada_Gaya_Sripada_Landing",
+          "notes": "The preview places this figure on the Datta veranda. The original photograph establishes the form and setting within Pada Gaya, with the individual bay still unverified.",
+          "artwork_description": "Study of the photographed crossed-leg pose, red robes, topknot, forehead markings and white garland."
         },
         {
           "id": "rajarajeshwari",
@@ -5151,9 +5177,11 @@
           "form": "devi",
           "kind": "subsidiary",
           "evidence": "The Sri Raja Rajeswari Peetham account includes Rajarajeshwari in the Kukkuteswara temple.",
-          "source_ids": ["PITHAPURAM_LAYOUT"],
-          "location_unverified": true,
-          "notes": "The source gives the parent temple. The accessible bay and installed form need confirmation."
+          "source_ids": ["PITHAPURAM_LAYOUT", "PITHAPURAM_RAJARAJESHWARI_DASARA"],
+          "model_anchor": "Pada_Gaya_Rajarajeshwari_Darshan",
+          "landing_anchor": "Pada_Gaya_Rajarajeshwari_Landing",
+          "notes": "Rajarajeshwari is worshipped as Kukkuteswara’s consort. The game places her nearby. The exact bay and exterior footprint still require a measured plan.",
+          "artwork_description": "Original study of the published eighth-day Dasara adornment, with silk, garlands, a gold canopy, lion and trident. Details beneath the adornment remain unverified."
         },
         {
           "id": "ekasila_nandi",

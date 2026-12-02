@@ -61,8 +61,7 @@ func run() -> void:
 			"unverified": ["ninran_irundan_kidanthan", "kamakoti_peetham_records"]},
 		{"id": "draksharama_manikyamba", "destinations": 28, "label": "Draksharamam",
 			"unverified": ["sankaranarayana", "kulottunga_lamp_inscriptions"]},
-		{"id": "pithapuram_puruhutika", "destinations": 8, "label": "Pada Gaya",
-			"unverified": ["dattatreya", "rajarajeshwari"]}
+		{"id": "pithapuram_puruhutika", "destinations": 9, "label": "Pada Gaya"}
 	]:
 		gm.current_temple_id = site.id
 		var temple = load("res://scenes/temple_world.tscn").instantiate()
@@ -109,6 +108,12 @@ func run() -> void:
 			var pin := model.find_child("Bari_Masjid_Mimbar_Landing", true, false) as Node3D
 			check(pin != null and temple.player.global_position.distance_to(pin.global_position) < .20,
 				"Pandua mimbar must use the viewing stop across the aisle")
+		if site.id == "pithapuram_puruhutika":
+			var model := temple.get_node("TempleModelHolder") as Node3D
+			for artwork in ["Pada_Gaya_Dattatreya_Devotional_Study", "Pada_Gaya_Sripada_Seated_Study",
+					"Pada_Gaya_Rajarajeshwari_Dasara_Study"]:
+				check(model.find_child(artwork, true, false) is MeshInstance3D,
+					"Missing Pada Gaya sculpture " + artwork)
 		current_scene = null
 		temple.free()
 		await process_frame

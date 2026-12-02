@@ -391,7 +391,7 @@
     "arms": "Four, documented by university source",
     "attributes": "Seed bag (beeja), axe (parashu), lotus (kamala), dish (madhu patra); lower-right to lower-left order given in course",
     "deity_notes": "The game models the four documented attributes alongside an ornamental crown and festival garlands.",
-    "uncertainties": "Adornment obscures portions of the installed figure. Hand placement follows the course description. The exact Dattatreya doorway, individual pavilion attendants, lettering and sanctum reliefs are still under review. The Prithvisvara pillar inscription belongs to the separate Kunti Madhava temple.",
+    "uncertainties": "Adornment obscures portions of the installed figure. Hand placement follows the course description. The Datta veranda follows a photograph and Rajarajeshwari is shown in a recorded Dasara adornment. The subsidiary footprints, actual Swayambhu Datta image and individual sanctum reliefs still need verification. The Prithvisvara pillar inscription belongs to the separate Kunti Madhava temple.",
     "reconstruction": false,
     "sources": [
       {
@@ -421,6 +421,14 @@
       {
         "title": "E. Hultzsch, Pithapuram Pillar Inscription of Prithvisvara, Epigraphia Indica IV",
         "url": "https://whatisindia.com/inscriptions/epigraphica_indica/vol4_1896-97/hultzsch.html"
+      },
+      {
+        "title": "World Teacher Trust, Swayambhu Datta entrance and Sripada statue photographs at Kukkuteswar temple",
+        "url": "https://sripada-srivallabha.org/en/web/material/impressions"
+      },
+      {
+        "title": "Rajachandra, Rajarajeswari Devi during the eighth day of Dasara",
+        "url": "https://www.pithapuram.in/2017/09/rajarajeswari-devi-dasara-8th-day.html"
       }
     ],
     "preservation_status": "This is an interpretive scene, not a complete record of surviving carvings or inscriptions. Exact epigraphy and object-by-object sculpture matching remain incomplete."
