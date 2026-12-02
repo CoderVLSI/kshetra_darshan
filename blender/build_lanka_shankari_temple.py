@@ -12,6 +12,7 @@ from common_materials import (
     create_green_foliage, create_sandstone, create_tree_bark,
 )
 from deity_detail import Sculpture, palette
+from koneswaram_sanctuary import sanctuary
 from present_day_sites import anchor, box, cylinder, finish, linga, material
 
 
@@ -525,13 +526,26 @@ def build_koneswaram():
     box("Koneswaram_Upper_Plaza",(0,5,upper-.1),(47,27.4,.2),stone)
 
     # Broad rectangular, sheet-roofed main hall visible in aerial imagery.
-    for x in [-20.0,19.0]:
-        box("Koneswaram_Hall_Side",(x,7.2,upper+1.1),(.58,25,2.2),stucco,.045)
+    box("Koneswaram_Hall_West_Wall",(-20.0,7.2,upper+1.1),(.58,25,2.2),stucco,.045)
+    for limit,edge in ((-5.3,3.25),(7.75,19.70)):
+        box("Koneswaram_Hall_East_Wall",(19.0,(limit+edge)/2,upper+1.1),(.58,edge-limit,2.2),stucco,.045)
+    for y in (3.24,7.76):
+        create_pillar("Koneswaram_East_Entrance_Pillar",(19.28,y,upper),height=3.07,
+                      radius=.25,mat=indigo,style="square")
+        for z in (.24,1.01,2.72):
+            box("Koneswaram_East_Gateway_Pillar_Band",(19.34,y,upper+z),(.61,.59,.12),gold,.018)
+    for i,mat in enumerate((stucco,indigo,red,gold,green)):
+        box("Koneswaram_East_Gateway_Painted_Lintel",(19.22,5.50,upper+2.96+.106*i),
+            (.83,5.24-i*.115,.119),mat,.014)
+    anchor("Koneswaram_East_Entrance_Anchor",(19.26,5.5,upper+1.75))
+    anchor("Landing_Koneswaram_East_Entrance",(21.79,5.5,upper))
     box("Koneswaram_Hall_North_Wall",(-.5,19.6,upper+1.92),(39.5,.58,3.84),stucco,.041)
     for x in range(-19,20,4):
         for y in [-4.6,7.6,18.7]:
             if x == -7 and y == -4.6:
                 continue  # Keep the gateway axis open.
+            if -7.6 < x < 4.62 and y == 7.6:
+                continue  # The painted paired sanctuary occupies this area.
             create_pillar("Koneswaram_Hall_Column",(x,y,upper),height=3.72,
                           radius=.21,mat=indigo,style="square")
     for y in [1.4,13.7]:
@@ -558,16 +572,12 @@ def build_koneswaram():
     anchor("Shiva_Public_Monument_Anchor",(15.4,-10.6,upper+4.8))
     anchor("Landing_Shiva_Public_Monument",(15.4,-22.1,.15))
 
-    # Interior bays communicate present-day worship identities. Their
-    # individual coordinates and installed sculptures need a measured survey.
-    for name,x in [("Vinayagar",-14.5),("Koneswaram",-5.6),
-                   ("Mathumai_Amman",2.7),("Murugan",10.7)]:
+    sanctuary(upper,rock,gold,flame)
+    # The discrete Vinayagar and Murugan placements remain provisional.
+    for name,x in [("Vinayagar",-14.5),("Murugan",10.7)]:
         altar_bay(name,x,15.9,upper,rock,gold)
-    linga("Koneswaram_Sanctum_Linga",(-5.6,15.9,upper+.45),1.12,rock)
     create_hanging_bell("Ghanta",(-6.8,-4.1,upper+2.82),mat_brass=gold,scale=.78)
-    for x in [-7.13,-4.1]:
-        create_deepam("Koneswaram_Darshan_Deepam",(x,14.7,upper),mat_brass=gold,mat_flame=flame)
-    anchor("Shankari_Tradition_Anchor",(-.25,11.4,upper+1.15))
+    anchor("Shankari_Tradition_Anchor",(-10.9,10.4,upper+1.15))
 
     # A visitor terrace follows the cleft, with the photographed display of
     # the standing prayer statue in its own screened enclosure.

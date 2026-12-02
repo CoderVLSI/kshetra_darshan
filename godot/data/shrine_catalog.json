@@ -6663,6 +6663,21 @@
           "id": "LANKA_FORECOURT",
           "title": "Shamli071, photograph of the stairs, gateway, small pavilion and Shiva mound, 2012",
           "url": "https://commons.wikimedia.org/wiki/File:Spiritual_16.jpg"
+        },
+        {
+          "id": "LANKA_INTERIOR_WALK",
+          "title": "Shivashankari Sivananthan, first-hand account of the paired sanctuary and clockwise interior shrine sequence",
+          "url": "https://www.linkedin.com/pulse/call-koneswaram-shivashankari-sivananthan-uh4mc"
+        },
+        {
+          "id": "LANKA_KOSHTA_ICON",
+          "title": "National Sanskrit University, temple deities and Shaiva wall-niche arrangements",
+          "url": "https://nsktu.ac.in/wp-content/uploads/2022/01/M18-TEMPLE-DEITIES.pdf#page=17"
+        },
+        {
+          "id": "LANKA_MATHUMAI_FESTIVAL",
+          "title": "Koneswaram temple gallery, Maathumai Amman chariot festival, 15 August 2015",
+          "url": "https://koneswaram.com/trincomalee-koneswaram-gallery/61/maathumai-amman-ther"
         }
       ],
       "excluded": [
@@ -6720,11 +6735,13 @@
           "evidence": "Documented inside the main temple precinct in the cited source.",
           "source_ids": [
             "LANKA",
-            "LANKA_JCIC"
+            "LANKA_JCIC",
+            "LANKA_INTERIOR_WALK"
           ],
           "model_anchor": "Koneswaram_Sanctum_Linga",
+          "landing_anchor": "Landing_Koneswaram_Sanctum",
           "placement": null,
-          "notes": "Shiva worship as Koneswarar at the present temple. The stone linga is an iconographic study and the precise sanctum dimensions are approximate."
+          "notes": "Koneswarar’s linga sits in the paired central sanctuary beside the Mathumai chamber. The east approach leads toward the linga. The stone form and exact sanctuary dimensions remain approximate."
         },
         {
           "id": "mathumai",
@@ -6734,12 +6751,123 @@
           "kind": "subsidiary",
           "evidence": "Documented in the cited record of the present compound.",
           "source_ids": [
-            "LANKA_FESTIVAL"
+            "LANKA_FESTIVAL",
+            "LANKA_INTERIOR_WALK",
+            "LANKA_MATHUMAI_FESTIVAL"
           ],
           "model_anchor": "Mathumai_Amman_Anchor",
+          "landing_anchor": "Landing_Mathumai_Amman",
           "placement": null,
-          "notes": "The present temple’s consort goddess participates in the chariot festival with Koneswarar. This interior bay is provisional and the installed murti remains to be documented.",
-          "installed_image_unverified": true
+          "notes": "The chamber of Koneswarar’s consort opens toward the side entrance. The modeled form follows the gold crown, yellow cloth and flower offerings in the 2015 chariot album. The fixed sanctum image remains unverified.",
+          "artwork_description": "Study of Mathumai’s photographed festival image, shown in the modeled chamber. Precise forms hidden by the adornment and the fixed sanctum image remain unverified."
+        },
+        {
+          "id": "east_main_entrance",
+          "label": "Main entrance · east side",
+          "deity": "",
+          "form": "unknown",
+          "kind": "heritage",
+          "evidence": "The principal doorway is around the right-hand corner of the forecourt. The red-stair gopuram opens into the side entrance.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_PHOTOS"
+          ],
+          "model_anchor": "Koneswaram_East_Entrance_Anchor",
+          "landing_anchor": "Landing_Koneswaram_East_Entrance",
+          "notes": "The principal doorway is around the right-hand corner of the forecourt. The red-stair gopuram opens into the side entrance.",
+          "artwork_description": "The doorway and adjoining hall use the documented relationship. Exact width and carving placement remain approximate.",
+          "label_height": 0.52,
+          "label_distance": 5.5
+        },
+        {
+          "id": "narthana_vinayagar",
+          "label": "Narthana Vinayagar",
+          "deity": "Ganesha",
+          "form": "relief",
+          "kind": "subsidiary",
+          "evidence": "Dancing Ganesha starts the documented wall-niche sequence around the paired sanctuary. This wall figure is distinct from the separate Vinayagar shrine.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_KOSHTA_ICON"
+          ],
+          "model_anchor": "Koneswaram_Koshta_narthana_vinayagar",
+          "landing_anchor": "Landing_Koneswaram_Koshta_narthana_vinayagar",
+          "notes": "Dancing Ganesha starts the documented wall-niche sequence around the paired sanctuary. This wall figure is distinct from the separate Vinayagar shrine.",
+          "artwork_description": "Four-armed dancing Ganesha study. The exact installed pose and wall position remain approximate.",
+          "label_height": 0.52,
+          "label_distance": 4
+        },
+        {
+          "id": "dakshinamurti",
+          "label": "Dakshinamurti",
+          "deity": "Shiva",
+          "form": "relief",
+          "kind": "subsidiary",
+          "evidence": "Shiva as the seated teacher. The modeled south-facing niche includes the banyan canopy and listeners.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_KOSHTA_ICON"
+          ],
+          "model_anchor": "Koneswaram_Koshta_dakshinamurti",
+          "landing_anchor": "Landing_Koneswaram_Koshta_dakshinamurti",
+          "notes": "Shiva as the seated teacher. The modeled south-facing niche includes the banyan canopy and listeners.",
+          "artwork_description": "Iconographic study of the documented wall deity. Fine carving and placement remain approximate.",
+          "label_height": 0.52,
+          "label_distance": 4
+        },
+        {
+          "id": "lingodbhava",
+          "label": "Lingodbhava",
+          "deity": "Shiva",
+          "form": "relief",
+          "kind": "subsidiary",
+          "evidence": "Shiva emerging from a column of fire. The modeled west-wall niche follows the usual Shaiva arrangement and the documented clockwise sequence.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_KOSHTA_ICON"
+          ],
+          "model_anchor": "Koneswaram_Koshta_lingodbhava",
+          "landing_anchor": "Landing_Koneswaram_Koshta_lingodbhava",
+          "notes": "Shiva emerging from a column of fire. The modeled west-wall niche follows the usual Shaiva arrangement and the documented clockwise sequence.",
+          "artwork_description": "Iconographic study. The installed sculpture and its measurements remain unverified.",
+          "label_height": 0.52,
+          "label_distance": 4
+        },
+        {
+          "id": "brahma",
+          "label": "Brahma",
+          "deity": "Brahma",
+          "form": "relief",
+          "kind": "subsidiary",
+          "evidence": "Brahma follows Lingodbhava in the documented outer-wall sequence. Three faces are visible from the front of the rendered figure.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_KOSHTA_ICON"
+          ],
+          "model_anchor": "Koneswaram_Koshta_brahma",
+          "landing_anchor": "Landing_Koneswaram_Koshta_brahma",
+          "notes": "Brahma follows Lingodbhava in the documented outer-wall sequence. Three faces are visible from the front of the rendered figure.",
+          "artwork_description": "Iconographic study. The installed sculpture and precise niche placement remain unverified.",
+          "label_height": 0.52,
+          "label_distance": 4
+        },
+        {
+          "id": "durga_koshta",
+          "label": "Durga · Thurkai",
+          "deity": "Durga",
+          "form": "relief",
+          "kind": "subsidiary",
+          "evidence": "Durga is the final named figure in the documented wall-niche sequence. The current hall visit records her in the central sanctuary wall.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_KOSHTA_ICON"
+          ],
+          "model_anchor": "Koneswaram_Koshta_durga_koshta",
+          "landing_anchor": "Landing_Koneswaram_Koshta_durga_koshta",
+          "notes": "Durga is the final named figure in the documented wall-niche sequence. The current hall visit records her in the central sanctuary wall.",
+          "artwork_description": "The painted four-armed representation is an iconographic study. The installed sculpture’s finish and exact niche remain unverified.",
+          "label_height": 0.52,
+          "label_distance": 4
         },
         {
           "id": "vinayagar",

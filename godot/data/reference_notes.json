@@ -2,13 +2,13 @@
   "lanka_shankari": {
     "name": "Shankari / Koneswaram",
     "stotram_order": 1,
-    "architecture": "The present headland precinct follows aerial and ground photographs, with the red entrance stair, seated Shiva on a blue-grey mound, a small open two-storey pavilion beside the gateway, the wide temple hall and the eastern Ravana ledge.",
+    "architecture": "The present headland precinct follows aerial and ground photographs. The red stair reaches the side gateway beside the seated Shiva. The principal entrance around the right-hand corner leads to the central paired sanctuary and the clockwise sequence of painted wall niches. The hall and eastern Ravana ledge use the documented headland relationships.",
     "deity_form": "Shankari sacred form remains unresolved. The current temple worships Shiva as Koneswarar and his consort Mathumai Amman.",
     "posture": "Not established",
     "arms": "Not established",
     "attributes": "Not established",
     "deity_notes": "The Shankari guide point records the tradition. The current temple guide separately names Koneswarar, Mathumai Amman, Vinayagar and Murugan.",
-    "uncertainties": "Modern interior bays and cliff elevation are approximate. A measured survey is required for installed deity locations, recovered sculpture and surviving epigraphy.",
+    "uncertainties": "An eyewitness account guides the order of the five wall figures and the paired sanctuaries. The in-game dimensions, exact individual placements and installed images remain approximate. Mathumai’s image study uses the temple’s 2015 festival photographs. The fixed image, recovered bronzes, unmodeled subsidiary shrines and surviving epigraphy require more evidence.",
     "reconstruction": false,
     "sources": [
       {
@@ -42,6 +42,14 @@
       {
         "title": "Shamli071, photograph of the Koneswaram forecourt and gateway pavilion, 2012",
         "url": "https://commons.wikimedia.org/wiki/File:Spiritual_16.jpg"
+      },
+      {
+        "title": "Shivashankari Sivananthan, first-hand account of the paired sanctuary and clockwise worship route",
+        "url": "https://www.linkedin.com/pulse/call-koneswaram-shivashankari-sivananthan-uh4mc"
+      },
+      {
+        "title": "Koneswaram temple gallery, Maathumai Amman chariot festival, 2015",
+        "url": "https://koneswaram.com/trincomalee-koneswaram-gallery/61/maathumai-amman-ther"
       }
     ],
     "preservation_status": "The seated Shiva monument follows frontal photographs of the raised right palm, left hand on the knee, tied hair, ornaments, and the two smaller plinth figures. The modeled east ledge includes the photographed joined-hands Ravana statue, veena, coin offerings and separate screened platform. The complete identities of the gateway carvings, precise masonry and historical inscriptions still need closer survey evidence."
