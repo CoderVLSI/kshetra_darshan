@@ -288,6 +288,16 @@ func _setup_sanctum_lighting() -> void:
 		relief_fill.omni_range = 3.8
 		sanctum_lights.add_child(relief_fill)
 		relief_fill.global_position = hero_stone.to_global(Vector3(1.4, .94, -.9))
+	var gate_lintel := model_instance.find_child("Biraja_bhikari_das_lintel", true, false) as Node3D
+	if gate_lintel:
+		var lintel_fill := OmniLight3D.new()
+		lintel_fill.name = "LionGateVestibuleBounce"
+		lintel_fill.light_color = Color(.92, .88, .80)
+		lintel_fill.light_energy = .63
+		lintel_fill.light_specular = 0.0
+		lintel_fill.omni_range = 3.4
+		sanctum_lights.add_child(lintel_fill)
+		lintel_fill.global_position = gate_lintel.to_global(Vector3(1.45, .54, -.56))
 	if GameManager.current_temple_id == "draksharama_manikyamba":
 		var devi_location := model_instance.find_child("Manikyamba_Adornment_View", true, false) as Node3D
 		if devi_location:

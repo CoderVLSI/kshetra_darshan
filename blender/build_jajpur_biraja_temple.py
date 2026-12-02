@@ -508,21 +508,176 @@ def boundary(m):
     anchor("Arrival_Facing",(25,0,.0))
 
 
+def gate_guardian(x,y,side,m):
+    elephant=m["gate_elephant"]
+    gold=m["ochre"]
+    mane=m["gate_mane"]
+    ivory=m["dola_lime"]
+    red=m["sindoor"]
+    black=m["dark"]
+    name="Simhadwara_Gajasimha_"
+    box(name+"Base",(x,y,.091),(1.06,.86,.182),m["green"],.028)
+    bulb(name+"Elephant_Body",(x-.15,y,.49),(.47,.336,.32),elephant)
+    bulb(name+"Elephant_Forehead",(x+.19,y,.61),(.31,.26,.29),elephant)
+    carving_line(name+"Elephant_Trunk",[(x+.34,y,.55),(x+.45,y,.39),(x+.54,y,.23),
+                 (x+.61,y+side*.12,.22),(x+.63,y+side*.21,.32)],.076,elephant)
+    bulb(name+"Elephant_Tilaka",(x+.496,y,.675),(.014,.033,.083),red)
+    for sign in (-1,1):
+        yy=y+sign*.185
+        bulb(name+"Elephant_Ear",(x+.12,y+sign*.252,.58),(.175,.075,.20),elephant)
+        bulb(name+"Elephant_Inner_Ear",(x+.246,y+sign*.254,.582),(.048,.052,.115),red)
+        bulb(name+"Elephant_Eye",(x+.473,y+sign*.113,.657),(.027,.050,.022),ivory)
+        bulb(name+"Elephant_Pupil",(x+.495,y+sign*.113,.659),(.012,.019,.013),black)
+        carving_line("OrnamentDetail_"+name+"Elephant_Brow",[(x+.478,y+sign*.063,.690),
+                     (x+.477,y+sign*.107,.704),(x+.451,y+sign*.161,.687)],.006,black)
+        beam(name+"Elephant_Tusk",(x+.374,y+sign*.179,.51),(x+.574,y+sign*.165,.375),.029,ivory)
+        bulb(name+"Elephant_Foot",(x+.18,yy,.23),(.22,.101,.092),elephant)
+        for i in range(3):
+            bulb(name+"Elephant_Toenail",(x+.376,yy+(i-1)*.05,.21),(.021,.022,.025),ivory)
+
+    bulb(name+"Lion_Haunch",(x-.145,y,1.04),(.26,.263,.20),gold)
+    bulb(name+"Lion_Torso",(x-.01,y,1.24),(.25,.26,.37),gold)
+    bulb(name+"Lion_Mane",(x+.032,y,1.57),(.281,.30,.38),mane)
+    bulb(name+"Lion_Head",(x+.168,y,1.82),(.235,.234,.228),gold)
+    bulb(name+"Lion_Mouth",(x+.361,y,1.758),(.064,.144,.055),black)
+    bulb(name+"Lion_Tongue",(x+.407,y,1.71),(.026,.041,.059),red)
+    bulb(name+"Lion_Muzzle",(x+.387,y,1.80),(.064,.125,.04),gold)
+    bulb(name+"Lion_Nose",(x+.441,y,1.827),(.037,.059,.029),black)
+    for sign in (-1,1):
+        yy=y+sign*.169
+        bulb(name+"Lion_Ear",(x+.09,y+sign*.198,1.953),(.055,.043,.071),gold)
+        bulb(name+"Lion_Eye",(x+.334,y+sign*.104,1.891),(.028,.053,.045),ivory)
+        bulb(name+"Lion_Pupil",(x+.357,y+sign*.103,1.895),(.013,.020,.026),black)
+        carving_line(name+"Lion_Brow",[(x+.326,y+sign*.068,1.93),(x+.318,y+sign*.116,1.966),
+                     (x+.274,y+sign*.168,1.94)],.018,mane)
+        bulb(name+"Lion_Teeth",(x+.406,y+sign*.085,1.77),(.015,.030,.010),ivory)
+        paw=(x+.266,yy,.885) if sign==side else (x+.423,yy,1.47)
+        beam(name+"Lion_Foreleg",(x+.143,yy,1.37),paw,.077,gold)
+        bulb(name+"Lion_Paw",paw,(.092,.075,.061),gold)
+        for i in range(3):
+            bulb(name+"Lion_Claw",(paw[0]+.079,paw[1]+(i-1)*.043,paw[2]+.009),(.021,.019,.021),ivory)
+    for i in range(-4,5):
+        yy=y+i*.059
+        carving_line("OrnamentDetail_"+name+"Mane_Curl",[(x+.257,yy,1.741),
+                     (x+.289-abs(i)*.018,yy+.025,1.62),(x+.268-abs(i)*.017,yy+.004,1.47)],.008,m["wood"])
+
+
+def bhikari_lintel(face,y,m):
+    name="Bhikari_Das_Inscription_"
+    dark=m["dark"]
+    pale=m["gate_etch"]
+    box(name+"Stone",(face,y,2.76),(.205,2.24,.29),dark,.012)
+    for height,span in ((2.91,2.25),(2.615,2.20)):
+        box(name+"Stone_Entry_Band",(face+.07,y,height),(.10,span,.035),m["stone"],.008)
+    for sign in (-1,1):
+        yy=y+sign*.985
+        box(name+"End_Panel",(face+.109,yy,2.666),(.043,.25,.10),m["stone"],.012)
+        for offset in (-.064,0,.064):
+            box(name+"End_Panel_Detail",(face+.133,yy+offset,2.666),(.013,.022,.070),dark,.007)
+
+    # Visible groups traced from the Trust’s front photograph, in photo pixel
+    # coordinates. Worn and obscured gaps remain visible between the groups.
+    paths=[
+        [(9,72),(13,70),(20,71),(20,75)],[(24,77),(24,72),(28,71),(30,74),(29,77),(25,78)],
+        [(36,77),(38,72),(44,71),(44,78),(49,78)],[(50,74),(55,70),(57,73),(56,76),(52,76)],
+        [(53,76),(58,78),(61,83)],[(68,73),(72,70),(74,73),(70,76),(76,80)],
+        [(81,75),(87,73),(89,77),(87,79),(83,79)],[(91,79),(93,75),(95,76),(98,78)],
+        [(105,77),(110,77),(112,80),(111,84)],[(121,76),(125,74),(129,76),(126,79)],
+        [(134,75),(138,73),(141,75),(143,79),(139,80),(135,78)],
+        [(148,74),(154,74),(152,78),(152,82)],[(157,77),(161,75),(165,75),(168,80)],
+        [(166,73),(171,72),(173,75),(170,77)],[(174,76),(177,74),(181,74),(182,78),(179,80)],
+        [(185,77),(189,73),(193,75),(195,79),(191,81)],[(198,76),(204,75),(206,77),(207,81)],
+        [(211,76),(215,73),(220,75),(220,79),(216,81),(213,78)],
+        [(226,80),(226,76),(231,74),(235,76),(235,80)],[(239,74),(242,75),(244,79),(240,81)],
+        [(248,75),(253,75),(256,78),(254,81),(251,80)],[(260,77),(265,74),(267,78),(269,81)],
+        [(49,93),(55,91),(59,94),(57,98)],[(62,94),(67,91),(71,93),(72,97),(68,98)],
+        [(74,94),(78,91),(82,92),(84,95),(81,99)],[(90,94),(94,91),(97,93),(96,97),(91,97)],
+        [(101,94),(105,91),(109,94),(107,98),(104,99)],[(111,94),(117,91),(119,94),(118,98),(114,98)],
+        [(122,94),(126,92),(130,94),(129,97),(124,99)],[(133,94),(138,91),(141,94),(139,97),(136,97)],
+        [(145,93),(149,91),(153,94),(152,98),(149,99),(146,97)],
+        [(157,93),(163,93),(165,96),(162,99)],[(167,94),(171,91),(175,93),(176,98),(173,99),(170,97)],
+        [(181,96),(183,92),(188,92),(190,95),(189,99)],[(192,96),(196,92),(200,95),(198,98)],
+        [(202,94),(206,94),(211,95),(212,98)],[(214,96),(218,92),(222,94),(221,98),(217,99)],
+        [(224,94),(227,93),(232,94),(232,98),(228,99),(226,97)],
+        [(15,56),(18,52),(24,53),(26,57),(21,60)],[(33,60),(38,57),(41,58),(43,62)],
+        [(45,61),(49,57),(53,59),(55,63)],[(57,58),(62,57),(67,60),(65,64)],
+        [(72,58),(77,55),(79,57),(80,62)],[(85,57),(89,56),(94,58),(94,61)],
+        [(136,58),(140,56),(145,57),(146,62)],[(151,57),(155,55),(160,57),(161,61)],
+        [(168,57),(171,54),(176,54),(180,56),(181,60)],[(185,57),(189,56),(194,57),(195,61)],
+        [(200,57),(204,56),(207,58),(209,62)],[(214,58),(217,55),(221,55),(223,59)],
+        [(228,55),(233,55),(237,60),(235,63)],[(241,57),(246,55),(250,59),(250,63)],
+    ]
+    for path in paths:
+        carving_line("OrnamentDetail_"+name+"Odia_Stroke",
+                     [(face+.104,y+(u-150)*.0071,2.765+(72-v)*.00295) for u,v in path],.00215,pale)
+
+
 def simhadwara(x,y,m):
-    height=4.4
-    for s in (-1,1):
-        yy=y+s*3.30
-        floor("Simhadwara_Weighty_Base",x-2.64,x+2.64,yy-.70,yy+.70,.42,m["stone"],.42)
-        box("Simhadwara_Pier",(x,yy,2.40),(3.55,1.13,4.0),m["plaster"],.06)
-        for j,z in enumerate((.49,.67,3.36,3.67,3.89)):
-            floor("Simhadwara_Moulding"+str(j),x-1.91,x+1.91,yy-.68,yy+.68,z,m["trim"],.13)
-        lion("Simhadwara_Lion",x+2.13,yy,.51,m,.92)
-    floor("Simhadwara_Gate_Roof",x-2.27,x+2.27,y-4.09,y+4.09,height,m["plaster"],.66)
-    band_tower("Simhadwara_Gate_Pidha",x,y,height,5.18,2.78,m,tiers=5)
-    # Preserve the lintel's slab proportions and weathered stone as a study.
-    box("Bhikari_Das_Inscription_Stone",(x+2.34,y,4.13),(.16,2.44,.57),m["dark"],.018)
-    landmark("simhadwara",(x,y,3.00),(x-4.4,y,0))
-    landmark("bhikari_das_lintel",(x+2.42,y,4.13),(x+5.25,y,0))
+    # District and field photographs show a covered, painted vestibule with a
+    # view straight through the western opening into the courtyard.
+    height=4.54
+    arch_x=x+1.88
+    for side in (-1,1):
+        yy=y+side*2.60
+        box("Simhadwara_Passage_Wall",(x,yy,2.07),(4.60,.38,4.14),m["brick"],.025)
+        floor("Simhadwara_Dressed_Dado",x-2.30,x+2.42,yy-.23,yy+.23,.48,m["trim"],.48)
+        box("Simhadwara_Entrance_Bay",(arch_x,y+side*1.87,2.065),(.38,1.37,4.13),m["brick"],.028)
+        pillar("Simhadwara_Painted_Post",arch_x+.15,y+side*1.23,.13,2.44,.206,m["gate_red"],m["gate_green"])
+        gate_guardian(arch_x+.52,y+side*1.985,side,m)
+        for i in range(7):
+            box("Simhadwara_Façade_Brick_Band",(arch_x+.20,y+side*1.86,.67+i*.48),
+                (.10,1.20,.088),m["gate_mane"],.014)
+
+    # The door opening remains straight through; the visible upper spandrel
+    # carries the purple field, scalloped green border, and stacked eave bands.
+    for side in (-1,1):
+        yy=y+side*1.04
+        box("Simhadwara_Black_Carved_Jamb",(arch_x+.236,yy,1.34),(.164,.215,2.49),m["dark"],.015)
+        for line in (-.073,.073):
+            box("OrnamentDetail_Simhadwara_Jamb_Band",(arch_x+.329,yy+line,1.35),
+                (.028,.027,2.47),m["stone"],.006)
+        for i in range(30):
+            v=.22+i*.077
+            carving_line("OrnamentDetail_Simhadwara_Jamb_Leaf",[(arch_x+.344,yy-.024,v),
+                         (arch_x+.344,yy+.018,v+.029),(arch_x+.344,yy+.041,v+.016)],.005,m["gate_etch"])
+
+    def arc(span,rise,spring,scalloped=False):
+        points=[]
+        for i in range(109):
+            angle=math.pi*i/108
+            lobes=1-.051*math.sin(7*angle)**2 if scalloped else 1
+            points.append((arch_x+.226,y+span*lobes*math.cos(angle),spring+rise*lobes*math.sin(angle)))
+        return points
+
+    def spandrel(name,upper,lower,material):
+        n=len(upper)
+        front=[(arch_x+.212,yy,zz) for _,yy,zz in upper+lower]
+        back=[(arch_x+.103,yy,zz) for _,yy,zz in upper+lower]
+        faces=[]
+        for i in range(n-1):
+            quad=(i,i+1,i+n+1,i+n)
+            faces.extend((quad,tuple(index+2*n for index in reversed(quad)),
+                          (i,i+2*n,i+1+2*n,i+1), (i+n,i+n+1,i+1+3*n,i+3*n)))
+        faces.extend(((0,n,3*n,2*n),(n-1,3*n-1,4*n-1,2*n-1)))
+        add_mesh("Simhadwara_"+name,front+back,faces,material)
+
+    inner=arc(1.185,.88,2.59,True)
+    lower=[(xx,yy,min(zz-.009,2.875 if abs(yy-y)<1.07 else 2.59)) for xx,yy,zz in inner]
+    spandrel("Green_Spandrel",inner,lower,m["gate_green"])
+    spandrel("Purple_Spandrel",arc(1.785,.86,3.35),inner,m["gate_purple"])
+    for span,rise,spring,radius,key in ((1.185,.88,2.59,.035,"gate_green"),(1.217,.909,2.614,.016,"gate_gold"),
+                                        (1.62,.79,3.26,.041,"gate_red"),(1.69,.83,3.30,.043,"dark"),
+                                        (1.77,.86,3.35,.050,"dola_lime"),(1.79,.864,3.38,.027,"gate_gold")):
+        carving_line("OrnamentDetail_Simhadwara_Painted_Arch",arc(span,rise,spring,span<1.30),radius,m[key])
+
+    floor("Simhadwara_Vestibule_Roof",x-2.65,x+3.01,y-2.97,y+2.97,height,m["plaster"],.30)
+    for j in range(13):
+        box("Simhadwara_Roof_Frieze",(x+2.32,y+(j-6)*.429,4.24),(.44,.155,.19),m["trim"],.014)
+    band_tower("Simhadwara_Gate_Pidha",x-.21,y,height,4.88,2.35,m,tiers=5)
+    floor("Simhadwara_Threshold",arch_x-.44,arch_x+.64,y-1.06,y+1.06,.09,m["stone"],.09)
+    bhikari_lintel(arch_x+.249,y,m)
+    landmark("simhadwara",(arch_x+.33,y,2.25),(x+7.02,y,0))
+    landmark("bhikari_das_lintel",(arch_x+.354,y,2.78),(x+4.29,y,0))
     plaque("East_Gate_Wall_Fragment",x-.45,y-7.14,1.21,m["stone"])
     landmark("gate_wall_fragment",(x-.55,y-7.14,1.38),(x-2.97,y-7.14,0))
 
@@ -827,6 +982,13 @@ def build():
         "dola_lime":mats.create_sandstone("Biraja_Dola_Whitewash",(.73,.70,.66,1),roughness=.96),
         "hero_stone":mats.create_sandstone("Biraja_Hero_Khondalite",(.34,.30,.246,1),roughness=.95),
         "hero_incisions":mats.create_black_stone("Biraja_Hero_Incision_Shadow",(.19,.16,.127,1),roughness=.97),
+        "gate_elephant":mats.create_black_stone("Biraja_Gate_Elephant_Bluegrey",(.245,.32,.39,1),roughness=.87),
+        "gate_mane":mats.create_black_stone("Biraja_Gate_Mane_Oxide",(.18,.092,.075,1),roughness=.87),
+        "gate_red":mats.create_black_stone("Biraja_Gate_Red_Paint",(.47,.069,.124,1),roughness=.85),
+        "gate_gold":mats.create_black_stone("Biraja_Gate_Yellow_Paint",(.74,.47,.087,1),roughness=.85),
+        "gate_green":mats.create_black_stone("Biraja_Gate_Green_Paint",(.081,.32,.116,1),roughness=.85),
+        "gate_purple":mats.create_black_stone("Biraja_Gate_Purple_Paint",(.23,.13,.32,1),roughness=.85),
+        "gate_etch":mats.create_black_stone("Biraja_Gate_Worn_Edges",(.234,.205,.165,1),roughness=.95),
         "idol":mats.create_sandstone("Biraja_Iconographic_Study_Stone",(.32,.22,.115,1),roughness=.76),
         "metal":mats.create_black_stone("Biraja_Corrugated_GI",(.15,.16,.17,1),roughness=.81),
         "wood":mats.create_wood("Biraja_Door_Grain",(.16,.077,.039,1)),

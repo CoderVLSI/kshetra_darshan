@@ -5304,6 +5304,11 @@
           "url": "https://artsandculture.google.com/story/MAXxyGWrHpU28Q"
         },
         {
+          "id": "BIRAJA_GATE_PHOTO",
+          "title": "Jajpur district administration, Biraja Khetra main gate photograph",
+          "url": "https://jajpur.odisha.gov.in/sites/default/files/2023-06/Biraja%20Khetra%20main%20gate%20%281%29.jpg"
+        },
+        {
           "id": "BIRAJA_FIELD_PHOTOS",
           "title": "Anuradha Goyal, first-hand Biraja precinct photographs and visitor observations",
           "url": "https://inditales.com/biraja-devi-shaktipeeth-jajpur-odisha/"
@@ -5533,11 +5538,14 @@
           "evidence": "The principal entrance in the eastern wall of the Biraja enclosure.",
           "source_ids": [
             "BIRAJA",
-            "BIRAJA_IGNCA"
+            "BIRAJA_IGNCA",
+            "BIRAJA_FIELD_PHOTOS",
+            "BIRAJA_GATE_PHOTO"
           ],
-          "notes": "The principal entrance in the eastern wall of the Biraja enclosure.",
+          "notes": "The gate has a covered passage, a painted scalloped arch, dark stone doorjambs and two lions mounted on elephants. The district and field photographs record different paint finishes on the same entrance.",
           "model_anchor": "Biraja_simhadwara",
-          "landing_anchor": "Landing_simhadwara"
+          "landing_anchor": "Landing_simhadwara",
+          "artwork_description": "The painted entrance follows the maroon and purple field photograph. The proportions and fine sculpture are approximate."
         },
         {
           "id": "west_gate",
@@ -5694,10 +5702,10 @@
           "source_ids": [
             "BIRAJA_INSCRIPTIONS"
           ],
-          "notes": "The Trust records this nineteenth-century Odia inscription on the upper lion-gate lintel, commemorating the building of the enclosure wall.",
+          "notes": "The Trust records this nineteenth-century Odia inscription above the gateway opening. It commemorates the enclosure wall built by Bhikari Das with money collected from donors.",
           "model_anchor": "Biraja_bhikari_das_lintel",
           "landing_anchor": "Landing_bhikari_das_lintel",
-          "artwork_description": "Stone and location study. Engraved characters have not been transcribed."
+          "artwork_description": "The black lintel, side panels and selected visible strokes follow the Trust close-up. Worn sections stay unresolved. The source link shows the full photograph."
         },
         {
           "id": "chodaganga_record",

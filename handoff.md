@@ -1,6 +1,6 @@
 # Kshetra Darshan handoff
 
-Updated 2 December 2026 after rebuilding the inscribed Jagamohana hero stone at Jajpur.
+Updated 2 December 2026 after rebuilding Jajpur’s Simhadwara and Bhikari Das lintel.
 
 Pandua follows the Archaeological Survey of India’s site plans, historical measurements and present-day photographs. The model has the fluted minaret and its repaired crown, the surviving Bari Masjid arcades, mihrabs, carved mimbar and reused basalt columns. Six places are mapped for viewing. The original Shrinkhala shrine and sacred form remain unresolved.
 
@@ -44,6 +44,8 @@ Draksharamam has 27 mapped destinations. Rama Rao’s survey and historic plates
 The Trust and Odisha Endowment independently name Jupeshwara and Mrityunjayeshwara in Jajpur, whose positions are likewise unverified. A successful teleport establishes landing safety.
 
 The Jagamohana hero stone now follows Mishra and Acharya’s 2017 photograph and Routray’s field measurements, with three registers and traces of the two incised lines from the trust’s close-up. The shrine details distinguish the two published readings. Exact letter forms and stone mounting remain approximate.
+
+Simhadwara follows the district and field photographs of the covered passage, painted arch, carved jambs and lion-on-elephant guardians. The Bhikari Das record is above the passage and includes selected strokes from the Trust close-up. The external roof profile and complete Odia reading still require stronger evidence.
 
 Alampur’s 2005 Jogulamba compound has nine mapped destinations. Aerial and ground photographs guide the sanctuary island, pool railings, dry east approach, flagstaff, covered passages and painted gopuram. Jogulamba’s current adorned study combines the headdress and drapery from a published darshan photograph with the temple authority and district descriptions of the sacred form. The historical census describes the Saptamatrikas and Veenapani Veerabhadra, whose sculptural studies appear in their approximate hall bays. The installed modern Chandi and Mundi figures, individual reliefs, gate lettering and exact subsidiary bays remain under review.
 
