@@ -7169,11 +7169,44 @@
           "kind": "heritage",
           "evidence": "Documented in the cited record of the present compound.",
           "source_ids": [
-            "LANKA_JCIC"
+            "LANKA_JCIC",
+            "LANKA_PHOTOS"
           ],
           "model_anchor": "Ravana_Vettu_Anchor",
+          "landing_anchor": "Landing_Ravana_Vettu",
           "placement": null,
-          "notes": "The photographed fissure is associated with Ravana in the local tradition. The cliff outline and ledge elevations are approximate."
+          "notes": "Local tradition associates the fissure with Ravana. The viewpoint follows the visitor railing opposite the screened statue ledge. The cliff outline and ledge elevations are approximate."
+        },
+        {
+          "id": "cleft_lookout",
+          "label": "Cliffside lookout pavilion",
+          "deity": "",
+          "form": "structure",
+          "kind": "heritage",
+          "evidence": "Photographed across Ravana’s Cleft; dimensions are approximate.",
+          "source_ids": ["LANKA_PHOTOS"],
+          "model_anchor": "Cleft_Pavilion_Anchor",
+          "landing_anchor": "Landing_Cleft_Pavilion",
+          "label_approach": 0.15,
+          "label_height": 0.42,
+          "placement": null,
+          "notes": "Field photographs show a shallow blue hipped roof on yellow columns at the far end of the red and cream balustrade."
+        },
+        {
+          "id": "cleft_nandi",
+          "label": "Painted Nandi · cliff path",
+          "deity": "Nandi",
+          "form": "nandi",
+          "kind": "subsidiary",
+          "evidence": "Field photograph shows the painted sculpture. Its position on the path is approximate.",
+          "source_ids": ["LANKA_PHOTOS"],
+          "model_anchor": "Cleft_Nandi_Anchor",
+          "landing_anchor": "Landing_Cleft_Nandi",
+          "label_approach": 0.08,
+          "label_height": 0.55,
+          "placement": null,
+          "artwork_description": "Reclining Nandi sculpted from a field photograph. The precise position and hidden surfaces are approximate.",
+          "notes": "Nandi is Shiva’s bull. This study follows the photographed reclining figure with white paint, a green saddle cloth and marigold offerings."
         }
       ],
       "inventory_complete": false,

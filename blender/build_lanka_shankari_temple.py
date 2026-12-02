@@ -14,6 +14,7 @@ from common_materials import (
 from deity_detail import Sculpture, palette
 from koneswaram_bronzes import nayanmar_gallery, vasantha_mandapam
 from koneswaram_circuit import secondary_circuit
+from koneswaram_cliff import lookout
 from koneswaram_sanctuary import sanctuary
 from present_day_sites import anchor, box, cylinder, finish, linga, material
 
@@ -602,8 +603,7 @@ def build_koneswaram():
     box("Ravana_Statue_Low_Pedestal",(31.03,-26.98,low+.135),(.57,.65,.054),rock,.039)
     anchor("Ravana_Prayer_Anchor",(30.74,-26.98,low+1.40))
     anchor("Landing_Ravana_Prayer",(28.05,-27.91,low))
-    anchor("Ravana_Vettu_Anchor",(24.3,-33.18,.95))
-    balustrade("South_Cliff_Guard",[(18,-39),(23,-37),(25.5,-34)],.04,stone,green)
+    lookout(rock, stone)
     balustrade("East_Cliff_Guard",[(32,-22),(40,-14),(44,0),(38,19)],.04,stone,green)
 
     anchor("Spawn_Point",(-6.8,-25.2,.18))
