@@ -253,6 +253,19 @@ def jyoti(m):
             p = j/31
             petals.ellipsoid((sign*(.34+.51*p),y-.41,.85+.85*p*p),
                              (.052,.052,.054),j%3,12,7)
+    # Layered repousse and flower strands around the opening leave the
+    # central vent unobstructed. See jawalaji.in/main-jawala-maa-jyoti/.
+    petals.materials.extend([s,m['dark_silver']])
+    for j in range(15):
+        x=(j-7)*.117
+        petals.rosette((x,y-.425,1.548),.054,3,2)
+        petals.ellipsoid((x,y-.48,1.681),(.046,.031,.046),4,10,6)
+    for sign in (-1,1):
+        for j in range(16):
+            petals.rosette((sign*(.421+.027*math.sin(j*.7)),y-.445,.02+j*.049),
+                           .036,1 if j%3 else 0,2,6)
+        for j in range(9):
+            petals.rosette((sign*.705,y-.443,.075+j*.159),.074,3,4,8)
     petals.finish('Jyoti_Marigold_And_Red_Flower_Garlands-renderonly')
     identities = [
         ('Mahakali',0,-.39,-.37,0,-2.18),
@@ -269,13 +282,29 @@ def jyoti(m):
         flame_y = y+dy
         stone = Sculpture()
         stone.materials.append(rock)
-        stone.ellipsoid((x,flame_y,z-.06),(.22,.18,.12),0,14,8)
+        for sign in (-1,1):
+            stone.ellipsoid((x+.103*sign,flame_y,z-.062),(.095,.17,.104),0,16,9,
+                            lambda v: v*(1+.101*math.sin(v.x*88+v.y*49+index)))
         stone.finish('Jyoti_Natural_Vent_'+name)
         flame = Sculpture()
         flame.materials.extend([m['blue_fire'],m['amber_fire']])
-        scale = .20 if index == 0 else .11 + (index%3)*.018
-        flame.ellipsoid((x,flame_y-.025,z+.035),(.049,.036,scale*.48),0)
-        flame.ellipsoid((x+.018,flame_y-.026,z+scale*.55),(.026,.022,scale*.47),1)
+        scale = .49 if index == 0 else .22 + (index%3)*.021
+        # Tapering jets with blue roots and asymmetrical hot tips.
+        for jet in (-1,0,1):
+            base=len(flame.vertices)
+            h=scale*(1-.34*abs(jet))
+            for j,radius in enumerate((.055,.099,.112,.104,.082,.064,.033,.004)):
+                t=j/7
+                dx=h*(jet*(.13+.11*t)+.104*t*math.sin(6*t+index+jet))
+                for k in range(12):
+                    a=k*math.tau/12
+                    flame.vertices.append((x+dx+h*radius*math.cos(a),
+                                           flame_y-.02+h*radius*.69*math.sin(a),z+h*t))
+                    if j:
+                        low=base+(j-1)*12
+                        q=(k+1)%12
+                        flame.faces.append((low+k,low+q,low+12+q,low+12+k))
+                        flame.face_materials.append(int(j>=5+(jet%2)))
         flame.finish('Flame_Jyoti_'+name+'-renderonly')
         anchor('SacredFlame_'+name,(x,flame_y,z+scale*.65))
         anchor('Landing_Jyoti_'+name,(lx,y+ly,.27))

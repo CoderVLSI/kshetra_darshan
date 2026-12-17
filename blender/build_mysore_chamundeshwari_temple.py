@@ -283,12 +283,22 @@ def chamundi(position):
     s = Sculpture(); p = palette(s)
     gold = p['gold']
     pink = s.material('Chamundi_Flower_Pink',(.82,.09,.30),0,.68)
-    human(s,0,1.92,gold,p['red'],'seated')
-    s.ellipsoid((0,.02,.63),(.77,.24,.49),p['red'],48,32)
-    for i in range(24):
-        crease = (i-11.5)*.061
-        s.tube([(crease*.29,-.217,.89),(crease*.71,-.238,.62),
-                (crease,-.236,.33)],.012,gold,6)
+    from south_alankara import portrait, necklace, mala, crown, pleats, strand
+    s.ellipsoid((0,.02,.49),(.68,.25,.34),p['red'],48,28)
+    s.ellipsoid((0,.01,1.06),(.327,.218,.43),gold,48,30)
+    pleats(s,.735,.289,.143,.887,p['red'],gold,pink)
+    portrait(s,p,1.56,-.058,.212,.238,.177,'chamu')
+    crown(s,p,1.712,.251,.303,gold)
+    for j in range(3):
+        necklace(s,p,.202+.045*j,1.373,1.238-.121*j,-.237-.022*j,gold)
+    for side in [-1,1]:
+        x=side*.833
+        s.tube([(x,.117,.182),(x,.117,1.261)],.073,p['silver'],16)
+        for j in range(13):
+            s.rosette((x,.036,.2+j*.089),.057,p['silver'],None,7)
+    for j in range(4):
+        s.tube([((.79+.031*j)*math.cos(math.pi*i/80),.129,
+                1.21+(.862+.031*j)*math.sin(math.pi*i/80)) for i in range(81)],.023,p['silver'])
     for side in [-1,1]:
         for i in range(4):
             height = 1.44-i*.226
@@ -296,25 +306,26 @@ def chamundi(position):
             elbow = (side*(.42+i*.125),.032,height-.13)
             hand = (side*(.57+i*.12),-.115-i*.015,height+.13)
             s.tube([start,elbow,hand],.055,gold,14)
-            s.ellipsoid(hand,(.083,.051,.105),gold)
-            s.ellipsoid((hand[0],hand[1],hand[2]-.065),(.072,.058,.028),gold)
-    for i in range(71):
-        a = math.pi*i/70
-        px,pz = 1.06*math.cos(a),.60+1.51*math.sin(a)
-        s.ellipsoid((px,.144,pz),(.060,.055,.073),gold,12,8)
-        if i%4==0:
-            s.rosette((px,.11,pz),.078,gold,p['red'])
-    crown_band(s,p,.44,1.78,-.15,4)
-    for row,color in enumerate([p['white'],pink,p['white'],p['green'],p['orange'],p['white']]):
-        for index in range(74):
-            angle = math.pi + math.pi*index/73
-            x = (.58+row*.086)*math.cos(angle)
-            z = 1.37+(.57+row*.135)*math.sin(angle)
-            s.rosette((x,-.29-row*.019,z),.041,color,None,6)
-    for index in range(56):
-        a = math.pi*index/55
-        s.rosette((1.015*math.cos(a),-.113,.66+1.40*math.sin(a)),.052,
-                  p['white'] if index%7<4 else p['orange'],None,6)
+            x,y,z = hand
+            s.ellipsoid(hand,(.067,.041,.071),gold)
+            for k in range(4):
+                dx=(k-1.5)*.03
+                s.ellipsoid((x+dx,y-.007,z+.067-.009*abs(k-1)),(.016,.027,.053),gold,12,8)
+            s.ellipsoid((x-side*.053,y-.024,z+.01),(.024,.026,.048),gold)
+            for k in range(3):
+                s.ellipsoid((x-side*(.024+k*.013),y+.033+k*.009,z-.054-k*.022),
+                            (.068,.065,.014),gold,18,8)
+    for i in range(31):
+        a=math.pi*i/30
+        s.rosette((.834*math.cos(a),.08,1.21+.899*math.sin(a)),.055,p['silver'],None,7)
+    for j,color in enumerate([p['white'],p['orange'],p['green'],p['green']]):
+        mala(s,.442+j*.113,1.732+.051*j,.788-.164*j,-.321-.022*j,
+             .059 if j<2 else .071,[color],j)
+    for side in (-1,1):
+        strand(s,lambda t:(side*.962,-.167,1.72-t*1.41),.068,25,[p['yellow']],55)
+    for k in range(-6,7):
+        strand(s,lambda t:(k*.14+.092*math.sin(t*6),-.357-.13*t,.29-.214*t),
+               .078,6,[[pink,p['white'],p['yellow']][k%3]],66+k)
     s.finish('Deity_Chamundeshwari',position)['has_authored_ornaments'] = True
 
 

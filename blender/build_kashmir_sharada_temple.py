@@ -241,6 +241,47 @@ def sanctuary(palette, trim, shadow, grass):
     box('Surviving_North_Porch_Pillar',(x0-1.19,cy+.98,floor+2.01),(.67,.64,4.02),trim,.081)
     box('North_Porch_Pillar_Capital',(x0-1.19,cy+.98,floor+4.08),(.83,.83,.34),trim,.045)
     box('Lost_South_Porch_Pillar_Plinth',(x0-1.19,cy-.98,floor+.12),(.78,.78,.24),palette[2],.085)
+    # Fragmentary dressed courses, stepped returns and tufts visible in
+    # sharada_side.jpg and sharada_overview.jpg. Keep the crown open.
+    rng=random.Random(473)
+    leaves,triangles=[],[]
+    for nx,ny in ((0,1),(1,0),(0,-1),(-1,0)):
+        for sign in (-1,1):
+            u=2.29*sign
+            px=cx+nx*half-ny*u
+            py=cy+ny*half+nx*u
+            level=floor
+            for row in range(rng.randint(8,10)):
+                h=rng.uniform(.34,.48)
+                width=rng.uniform(.51,.69)
+                depth=rng.uniform(.27,.45)
+                if row in (0,1,7):
+                    width+=.19
+                    depth+=.15
+                    h*=.63
+                block=box('Sharada_Fragmentary_Return',(px,py,level+h/2),
+                          (depth,width,h-.012) if nx else (width,depth,h-.012),
+                          rng.choice(palette),rng.uniform(.031,.057))
+                block.rotation_euler.z=rng.uniform(-.046,.046)
+                level+=h
+            for j in range(10):
+                ox=px+rng.uniform(-.15,.15)
+                oy=py+rng.uniform(-.15,.15)
+                for k in range(7):
+                    a=rng.random()*math.tau
+                    i=len(leaves)
+                    leaves.extend([(ox-.018*math.sin(a),oy+.018*math.cos(a),level-.027),
+                                   (ox+.018*math.sin(a),oy-.018*math.cos(a),level-.027),
+                                   (ox+.11*math.cos(a),oy+.11*math.sin(a),level+rng.uniform(.05,.22))])
+                    triangles.extend([(i,i+1,i+2),(i+2,i+1,i)])
+    mesh('Sharada_Stone_Joint_Grass-renderonly',leaves,triangles,grass)
+    # Recessed dark joints and broken fascia of the surviving porch pier.
+    for j in range(1,10):
+        h=floor+.394*j
+        box('Porch_Pier_Bedding_Joint',(x0-1.19,cy+.98,h),(.676,.649,.019),shadow,.007)
+    for j in range(5):
+        box('Porch_Capital_Weathered_Slab',(x0-1.19,cy+.67+.154*j,floor+4.29),
+            (rng.uniform(.62,.86),.149,rng.uniform(.13,.21)),rng.choice(palette),.026)
     anchor('Sanctuary_Ruins',(x0-.75,cy,floor+.66))
     anchor('Landing_Sanctuary_Ruins',(x0-3.72,cy,COURT+.03))
     anchor('Sanctuary_Trefoil_Relief',(x1+.035,cy,floor+2.20))

@@ -207,38 +207,13 @@ def manikyamba_study(position):
     lotus = study.material("Manikyamba_UtpalaBlue", (.11, .17, .40), 0, .82)
     lamp = study.material("Manikyamba_OilLamp_Brass", (.42, .25, .07), .66, .48)
 
-    def stone_face(vertex):
-        if vertex.y < 0:
-            vertex.y -= .022 * math.exp(-(vertex.x / .025) ** 2 - ((vertex.z + .009) / .053) ** 2)
-        return vertex
-
+    from south_alankara import pleats, portrait, necklace, mala, strand, crown, fabric
     study.ellipsoid((0, 0, .095), (.55, .32, .105), silver)
     study.ellipsoid((0, .035, .39), (.43, .22, .28), silk, 36, 24)
-    for index in range(-7, 8):
-        angle = index * .17
-        study.ellipsoid((.41 * math.sin(angle), -.18 * math.cos(angle), .33),
-                       (.037, .075, .183), silk, 18, 12)
-    study.ellipsoid((0, -.025, .69), (.22, .15, .26), colors["red"])
-    study.ellipsoid((0, -.042, 1.00), (.131, .109, .148), dark, 72, 48, stone_face)
-    for side in [-1, 1]:
-        x = side * .056
-        study.ellipsoid((side * .131, -.10, .98), (.030, .022, .053), gold, 24, 14)
-        study.ellipsoid((x, -.144, 1.028), (.044, .015, .020), gold, 36, 18)
-        study.ellipsoid((x, -.154, 1.026), (.030, .009, .013), colors["eye"], 30, 16)
-        study.ellipsoid((x, -.160, 1.026), (.012, .006, .011), dark, 24, 12)
-        study.tube([(x + t * .042, -.148, 1.055 + .019 * (1 - t * t))
-                    for t in (-1, -.67, -.33, 0, .33, .67, 1)], .008, colors["white"], 10)
-    study.ellipsoid((0, -.158, 1.064), (.009, .005, .012), colors["red"], 18, 12)
-    study.ellipsoid((0, -.147, .963), (.026, .012, .007), colors["red"], 24, 12)
-    study.ellipsoid((0, -.162, .986), (.012, .010, .013), gold, 20, 12)
-    for row, width in enumerate((.136, .129, .121, .104, .082, .058, .033)):
-        z = 1.13 + row * .039
-        study.ellipsoid((0, -.026, z), (width, width * .76, .038), gold, 32, 16)
-        for j in range(-3, 4):
-            study.rosette((width * .256 * j, -.118 + abs(j) * .006, z),
-                          .013, gold, colors["red"] if j == row - 3 else None, 5)
-    study.rosette((0, -.144, 1.21), .037, gold, colors["red"], 9)
-
+    pleats(study,.468,.242,.136,.637,silk,gold,colors['red'])
+    study.ellipsoid((0,-.025,.69),(.22,.15,.26),colors['red'])
+    portrait(study,colors,1,-.042,.131,.148,.109,'mani')
+    crown(study,colors,1.097,.149,.257,gold)
     # Two hands in the field survey. Her right is at the viewer's left.
     study.tube([(-.177, -.04, .82), (-.277, -.09, .59), (-.348, -.211, .76)], .048, dark, 16)
     study.ellipsoid((-.343, -.22, .761), (.04, .035, .064), dark, 24, 16)
@@ -247,10 +222,8 @@ def manikyamba_study(position):
     study.rosette((-.351, -.245, .966), .067, lotus, gold, 10)
     study.tube([(.18, -.05, .82), (.282, -.073, .58), (.324, -.145, .38)], .047, dark, 16)
     study.ellipsoid((.324, -.155, .37), (.034, .027, .065), dark, 24, 16)
-    for width, low in [(.14, .74), (.17, .64), (.205, .56)]:
-        study.tube([(-width, -.182, .884), (0, -.211, low), (width, -.182, .884)], .014, gold, 12)
-        study.rosette((0, -.229, low), .035, gold, colors["red"], 9)
-
+    for i in range(3):
+        necklace(study,colors,.142+.037*i,.89,.782-.091*i,-.198-.034*i,gold)
     for width, top, thickness in ((.50, .54, .019), (.55, .59, .025), (.59, .63, .029)):
         curve = [(width * math.cos(math.pi * idx / 64), .139,
                   .89 + top * math.sin(math.pi * idx / 64)) for idx in range(65)]
@@ -259,15 +232,24 @@ def manikyamba_study(position):
         angle = math.pi * (idx + 1) / 28
         study.rosette((.558 * math.cos(angle), .114, .89 + .585 * math.sin(angle)), .031, silver, petals=6)
     for side in [-1, 1]:
-        points = [(0, .02, 1.43), (side * .23, .005, 1.34),
-                  (side * .51, -.062, 1.17), (side * .57, -.084, .94)]
-        study.tube(points, .052, canopy, 12)
-        study.tube([(x, y - .043, z - .028) for x, y, z in points], .017, colors["green"], 9)
+        def drape(u,v):
+            return (side*(.549*u-.022*v),-.069-.032*math.cos(14*v)-.012*math.sin(14*u),
+                    1.45-.413*u-.151*v-.044*math.sin(u*5))
+        fabric(study,24,52,drape,lambda i,j: gold if j in (2,21) else
+               colors['green'] if j<6 else canopy if j<18 else colors['red'])
+        strand(study,lambda t:(side*.585,-.177,1.656-1.372*t),.042,39,
+               [colors['yellow']]*3+[colors['red']],23)
         study.ellipsoid((side * .685, -.11, .77), (.072, .068, .024), lamp, 26, 12)
         study.tube([(side * .685, -.11, .79), (side * .685, -.11, 1.53)], .005, lamp, 8)
-    garland(study, colors, .25, .985, .48, -.220, 65)
-    garland(study, colors, .381, .99, .61, -.182, 77)
-    garland(study, colors, .475, 1.02, .68, -.133, 86)
+    mala(study,.192,1.199,.605,-.291,.056,[colors['white']],11)
+    mala(study,.281,1.093,.482,-.321,.05,[colors['yellow']],12)
+    mala(study,.409,1.087,.374,-.284,.061,
+         [colors[k] for k in ('white','white','yellow','green','red','white','white')],13)
+    strand(study,lambda t:(.021*math.sin(t*7),-.309,.39-.227*t),.052,8,
+           [colors['green'],colors['red']],19)
+    for i in range(3):
+        mala(study,.36+.061*i,1.821,1.708-.063*i,-.136,.023,
+             [colors['white'] if i<2 else colors['yellow']],i)
     return study.finish("Manikyamba_Two_Armed_Sculpture_Study", position, 1.18)
 
 

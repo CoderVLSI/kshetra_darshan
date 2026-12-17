@@ -168,6 +168,8 @@ def ambabai(m):
             t=j*.071
             sphere("Sanctum_Offering_Flower",(side*(.33+t),-.31,.25),(.057,.039,.031),
                    m["cream"] if j%2 else ochre)
+    from west_sanctum_relief import ambabai_relief
+    ambabai_relief()
     profile=[(-.79,.31,.23),(-.79,.31,1.15),(-.69,.31,1.64),(-.44,.31,2.02),
              (0,.31,2.19),(.44,.31,2.02),(.69,.31,1.64),(.79,.31,1.15),(.79,.31,.23)]
     line("Sanctum_Surround_Moulding",profile,.083,m["base"])
@@ -639,6 +641,11 @@ def build():
             obj.matrix_world=north @ obj.matrix_world
     path=os.path.join(os.path.dirname(os.path.dirname(__file__)),"godot","assets","models",
                       "kolhapur_mahalakshmi_kshetra_full.glb")
+    if globals().get('DEFER_GLB_EXPORT'):
+        return
+    from surface_detail import prepare_scene
+    bpy.context.view_layer.update()
+    prepare_scene()
     bpy.ops.export_scene.gltf(filepath=path,export_format="GLB",export_apply=True,
                               export_yup=True,export_materials="EXPORT",export_cameras=False,
                               export_lights=False)

@@ -69,7 +69,10 @@
           "landing_anchor": "Kamakhya_Darshan_Landing",
           "placement": null,
           "notes": "Kamakhya is worshipped through the sacred rock and its perennial spring.",
-          "artwork_description": "Original non-figurative model of the natural rock and spring. The stone contours and altar dressing are approximate."
+          "artwork_description": "A spring gathers in a cleft between sloping rock faces. The contours, red silk, flowers and lamps are interpretive.",
+          "tradition": "Shakta tradition • Spring-fed rock Peetha",
+          "view_offset_y": -0.14,
+          "view_height": 3.07
         },
         {
           "id": "matangi",
@@ -85,7 +88,8 @@
           "landing_anchor": "Matangi_Peetha_Landing",
           "placement": null,
           "notes": "Sacred form worshipped alongside the Kamakhya/Sodasi Peetha.",
-          "artwork_description": "A separate sacred-stone study inside the cave. The precise installed position and contours remain unverified."
+          "artwork_description": "A separate sacred-stone study inside the cave. The precise installed position and contours remain unverified.",
+          "tradition": "Shakta tradition • Manobhava Guha"
         },
         {
           "id": "kamala",
@@ -101,7 +105,8 @@
           "landing_anchor": "Kamala_Peetha_Landing",
           "placement": null,
           "notes": "Sacred form worshipped alongside the Kamakhya/Sodasi Peetha.",
-          "artwork_description": "A separate sacred-stone study inside the cave. The precise installed position and contours remain unverified."
+          "artwork_description": "A separate sacred-stone study inside the cave. The precise installed position and contours remain unverified.",
+          "tradition": "Shakta tradition • Manobhava Guha"
         },
         {
           "id": "kameshwari",
@@ -149,7 +154,8 @@
           "landing_anchor": "Batuk_Bhairava_Landing",
           "placement": null,
           "notes": "The guardian Bhairava is recorded within Chalanta.",
-          "artwork_description": "Original small iconographic study. Exact bay and image remain approximate."
+          "artwork_description": "Original small iconographic study. Exact bay and image remain approximate.",
+          "tradition": "Shaiva tradition • Bhairava worship"
         },
         {
           "id": "ganesha",
@@ -300,7 +306,7 @@
           "id": "vimana_north_reliefs",
           "label": "Vimana · North Stone Reliefs",
           "deity": "",
-          "form": "architecture",
+          "form": "relief",
           "kind": "heritage",
           "evidence": "The thesis records standing sculpture niches along the stone bada.",
           "source_ids": [
@@ -309,14 +315,15 @@
           "model_anchor": "Vimana_North_Sculptures_Anchor",
           "landing_anchor": "Vimana_North_Sculptures_Landing",
           "placement": null,
-          "notes": "The sculpture band is a reference to the documented older masonry. Individual figures need a full inventory.",
-          "artwork_description": "Reference location with a short source-backed description. Exact surface detail remains approximate."
+          "notes": "Standing figures in tribhanga appear in the niches of the stone base. Their identities and exact sequence remain under study.",
+          "artwork_description": "The fourteen modeled figures across the exposed bays follow the standing poses documented in the IIT survey, pp. 97–98. Details and spacing are approximate.",
+          "tradition": "Kamakhya • Stone sculpture of the vimana"
         },
         {
           "id": "vimana_south_reliefs",
           "label": "Vimana · South Stone Reliefs",
           "deity": "",
-          "form": "architecture",
+          "form": "relief",
           "kind": "heritage",
           "evidence": "The thesis records standing sculpture niches along the stone bada.",
           "source_ids": [
@@ -325,8 +332,9 @@
           "model_anchor": "Vimana_South_Sculptures_Anchor",
           "landing_anchor": "Vimana_South_Sculptures_Landing",
           "placement": null,
-          "notes": "The northern and southern walls have separate map viewpoints.",
-          "artwork_description": "Reference location with a short source-backed description. Exact surface detail remains approximate."
+          "notes": "Standing figures in tribhanga appear in the niches of the stone base. Their identities and exact sequence remain under study.",
+          "artwork_description": "The fourteen modeled figures across the exposed bays follow the standing poses documented in the IIT survey, pp. 97–98. Details and spacing are approximate.",
+          "tradition": "Kamakhya • Stone sculpture of the vimana"
         },
         {
           "id": "koch_inscription",
@@ -683,7 +691,9 @@
           "landing_anchor": "Vishalakshi_Darshan_Landing",
           "placement": null,
           "notes": "Vishalakshi is the Wide-Eyed Goddess of Kashi and a station on the local Nava Gauri pilgrimage.",
-          "artwork_description": "Photo-led model of the visible dressed form and silverwork. The concealed iconography still needs verification."
+          "artwork_description": "Photo-led model of the visible dressed form and silverwork. The concealed iconography still needs verification.",
+          "view_offset_y": -0.16,
+          "view_height": 3.15
         },
         {
           "id": "adi_vishalakshi",
@@ -766,7 +776,8 @@
           "landing_anchor": "bhairava_Landing",
           "placement": null,
           "notes": "A Shaiva guardian form in this mandapa. The dedicated Kala Bhairava temple belongs to a separate city stop.",
-          "artwork_description": "Iconographic study with trishula. Installed image and exact bay remain unverified."
+          "artwork_description": "Iconographic study with trishula. Installed image and exact bay remain unverified.",
+          "tradition": "Shaiva tradition • Bhairava worship"
         },
         {
           "id": "navagraha",
@@ -815,7 +826,8 @@
           "landing_anchor": "Shankaracharya_Landing",
           "placement": null,
           "notes": "The shrine honours Adi Shankaracharya, a teacher in the Advaita Vedanta tradition.",
-          "artwork_description": "Seated study on the rear circuit. Installed form and exact position remain unverified."
+          "artwork_description": "Seated study on the rear circuit. Installed form and exact position remain unverified.",
+          "tradition": "Advaita Vedanta • Teacher shrine"
         },
         {
           "id": "mir_ghat_gateway",
@@ -904,6 +916,16 @@
           "url": "https://ignca.gov.in/Asi_data/53832.pdf#page=52"
         },
         {
+          "id": "KANCHI_GAYATRI_SCULPTURE",
+          "title": "Archaeological description of the Gayatri Mandapam images and the three-level Vishnu shrine, pp. 47–48",
+          "url": "https://ignca.gov.in/Asi_data/53832.pdf#page=69"
+        },
+        {
+          "id": "KANCHI_TANK_VISHNU",
+          "title": "108 Divya Desas, Tirukkalvanur and the tank-side shrine",
+          "url": "https://srisrinivasaniketan.org/108%20Divya%20Desas.pdf#page=142"
+        },
+        {
           "id": "KANCHI_EPIGRAPHY",
           "title": "Annual Report on Epigraphy 1954–55 nos. 349 and 350, as transcribed in the archaeological study, pp. 36–37",
           "url": "https://ignca.gov.in/Asi_data/53832.pdf#page=56"
@@ -962,12 +984,13 @@
           "source_ids": [
             "KANCHI_TRUST",
             "KANCHI_CEC",
-            "KANCHI_TTD"
+            "KANCHI_TTD",
+            "KANCHI_GAYATRI_SCULPTURE"
           ],
           "model_anchor": "Arupa_Lakshmi_Anchor",
           "placement": null,
           "notes": "Devotees offer kumkum here. This tradition distinguishes Anjana or Arupa Lakshmi from Soundarya Lakshmi.",
-          "artwork_description": "Kumkum offerings and a recessed sacred form study. The exact installed relief has not been verified.",
+          "artwork_description": "The folded legs, central groove from the face to the legs and kumkum on the lap follow the published description. The worn contours are approximate.",
           "landing_anchor": "Arupa_Lakshmi_Landing",
           "tradition": "Lakshmi worship • Kumkum offerings at Anjana Lakshmi"
         },
@@ -1000,12 +1023,13 @@
             "KANCHI_TRUST",
             "KANCHI_RESTORATION",
             "KANCHI_TTD",
-            "KANCHI_CEC"
+            "KANCHI_CEC",
+            "KANCHI_GAYATRI_SCULPTURE"
           ],
           "model_anchor": "Kalvar_Perumal_Anchor",
           "placement": null,
-          "notes": "Also known as Adi Varaha Perumal. The installed figure’s details are unverified.",
-          "artwork_description": "Original pillar-side Varaha form study. Four arms follow the published description. Head, ornaments and carved details are approximate.",
+          "notes": "Kalvar Perumal is also known as Adi Varaha Perumal. The Gayatri Mandapam houses this Divya Desam.",
+          "artwork_description": "Four-armed standing Vishnu against a carved pillar. The head, gestures and ornamentation are comparative studies.",
           "landing_anchor": "Kalvar_Perumal_Landing",
           "tradition": "Sri Vaishnava tradition • Tirukkalvanur Divya Desam"
         },
@@ -1110,7 +1134,8 @@
           "placement": null,
           "notes": "Temple tradition associates Shankaracharya with the installation of Sri Chakra.",
           "artwork_description": "Sculptural study of the documented crossed legs, raised right hand, drapery and six pedestal figures. The current adornment and exact bay dimensions remain approximate.",
-          "landing_anchor": "Adi_Shankara_Landing"
+          "landing_anchor": "Adi_Shankara_Landing",
+          "tradition": "Advaita Vedanta • Teacher shrine"
         },
         {
           "id": "kala_bhairava",
@@ -1223,7 +1248,11 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "The Kanchi Kamakoti Peetam publishes four photographs of the hall’s Ramayana reliefs.",
-          "source_ids": ["KANCHI_RAMAYANA", "KANCHI_VMIS", "KANCHI_ARCHAEOLOGY"],
+          "source_ids": [
+            "KANCHI_RAMAYANA",
+            "KANCHI_VMIS",
+            "KANCHI_ARCHAEOLOGY"
+          ],
           "model_anchor": "Vasantha_Ramayana_Reference",
           "landing_anchor": "Vasantha_Ramayana_Landing",
           "label_distance": 5.0,
@@ -1233,15 +1262,24 @@
         },
         {
           "id": "ninran_irundan_kidanthan",
-          "label": "Ninran–Irundan–Kidanthan Vishnu Shrine",
-          "deity": "Vishnu",
+          "label": "Ninran–Irundan–Kidanthan · Vishnu",
+          "deity": "Bhuta Nigraha Perumal",
           "form": "vishnu",
           "kind": "subsidiary",
           "evidence": "The Devasthanam’s restoration account lists this shrine separately from Kalvar Perumal.",
-          "source_ids": ["KANCHI_RESTORATION"],
+          "source_ids": [
+            "KANCHI_RESTORATION",
+            "KANCHI_CEC",
+            "KANCHI_GAYATRI_SCULPTURE",
+            "KANCHI_TANK_VISHNU"
+          ],
+          "model_anchor": "Kanchi_Tank_Vishnu_Anchor",
+          "landing_anchor": "Kanchi_Tank_Vishnu_Landing",
+          "view_height": 8.4,
           "placement": null,
-          "location_unverified": true,
-          "notes": "The sanctuary’s position and installed forms need a plan or an identifiable view."
+          "tradition": "Vaishnava tradition • Bhuta Nigraha Perumal",
+          "notes": "The shrine overlooks the north bank of the temple tank. Its three levels present Vishnu standing, seated and reclining.",
+          "artwork_description": "The precise bay, order of the three levels and sculptural details are approximate."
         },
         {
           "id": "kamakoti_peetham_records",
@@ -1250,7 +1288,10 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "The archaeological account locates records on a west wall and at the Utsava Mandapam base.",
-          "source_ids": ["KANCHI_ARCHAEOLOGY", "KANCHI_EPIGRAPHY"],
+          "source_ids": [
+            "KANCHI_ARCHAEOLOGY",
+            "KANCHI_EPIGRAPHY"
+          ],
           "placement": null,
           "location_unverified": true,
           "notes": "Annual Report on Epigraphy 1954–55 nos. 349 and 350. These Sanskrit records use Telugu script and name Narasimhadhvari in connection with the Kamakoti Peetham. No. 350 is partly built in. The published transcription is linked here. The individual stone faces and letterforms remain to be identified."
@@ -2449,7 +2490,9 @@
           "placement": null,
           "notes": "The Mysuru Wodeyars’ tutelary deity and revered here as Mahishasuramardini. The displayed form follows temple-gallery adornment.",
           "artwork_description": "Original sculpture and floral adornment based on official gallery views. Details beneath the garlands remain approximate.",
-          "landing_anchor": "Chamundeshwari_Darshan_Landing"
+          "landing_anchor": "Chamundeshwari_Darshan_Landing",
+          "view_offset_y": -0.21,
+          "view_height": 3.27
         },
         {
           "id": "entrance_ganesha",
@@ -2684,7 +2727,7 @@
         {
           "id": "main",
           "label": "Mahalakshmi / Ambabai",
-          "deity": "",
+          "deity": "Mahalakshmi / Ambabai",
           "form": "devi",
           "kind": "main",
           "evidence": "West-facing Ambabai image at the center of the eastern sanctum, reached through Garuda, Mukha, Sabha and Antarala.",
@@ -2698,7 +2741,9 @@
           "landing_anchor": "Landing_main",
           "notes": "West-facing Ambabai image at the center of the eastern sanctum, reached through Garuda, Mukha, Sabha and Antarala.",
           "artwork_description": "Original sculpted study of the dark-stone face and four documented attributes, with a modeled seasonal presentation. Fine contours and the concealed surfaces are approximate.",
-          "label_height": 1.66
+          "label_height": 1.66,
+          "view_offset_y": 0.23,
+          "view_height": 2.4
         },
         {
           "id": "mahakali",
@@ -2822,7 +2867,8 @@
           "model_anchor": "Kolhapur_paduka",
           "landing_anchor": "Landing_paduka",
           "notes": "The upper sanctum contains a sacred foot impression alongside Ganesha and the linga.",
-          "artwork_description": "Stone and footprint study of the observed form. The precise shape remains approximate."
+          "artwork_description": "Stone and footprint study of the observed form. The precise shape remains approximate.",
+          "tradition": "Matulinga chamber • Sacred footprints • Image unverified"
         },
         {
           "id": "matulinga_stair",
@@ -2885,7 +2931,8 @@
           "model_anchor": "Kolhapur_gowri_shankar",
           "landing_anchor": "Landing_gowri_shankar",
           "notes": "South-facing exterior bhadra shrine identified with Gauri and Shiva together.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shaiva tradition • Shiva and Parvati • Image unverified"
         },
         {
           "id": "navagrahas",
@@ -2916,7 +2963,8 @@
           "model_anchor": "Kolhapur_surya",
           "landing_anchor": "Landing_surya",
           "notes": "The diagram places Surya beside the Mahakali approach and the Matulinga staircase.",
-          "render_iconographic_study": true
+          "render_iconographic_study": true,
+          "tradition": "Surya worship • Sun deity • Image unverified"
         },
         {
           "id": "mahishasuramardini",
@@ -2946,7 +2994,8 @@
           "model_anchor": "Kolhapur_vitthal_rakhmai",
           "landing_anchor": "Landing_vitthal_rakhmai",
           "notes": "The pair share a named shrine on the north arcade.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Vaishnava tradition • Vitthal worship • Image unverified"
         },
         {
           "id": "courtyard_shiva",
@@ -3180,7 +3229,8 @@
           "model_anchor": "Kolhapur_umashankar",
           "landing_anchor": "Landing_umashankar",
           "notes": "At the north edge of Garuda Mandapa.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shaiva tradition • Shiva and Parvati • Image unverified"
         },
         {
           "id": "jay",
@@ -3195,7 +3245,8 @@
           "model_anchor": "Kolhapur_jay",
           "landing_anchor": "Landing_jay",
           "notes": "North of the inner threshold.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Temple guardian tradition • Image unverified"
         },
         {
           "id": "vijay",
@@ -3210,7 +3261,8 @@
           "model_anchor": "Kolhapur_vijay",
           "landing_anchor": "Landing_vijay",
           "notes": "South of the inner threshold.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Temple guardian tradition • Image unverified"
         },
         {
           "id": "bharata",
@@ -3225,7 +3277,8 @@
           "model_anchor": "Kolhapur_bharata",
           "landing_anchor": "Landing_bharata",
           "notes": "Named guardian on the south side of the Mahakali hall.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Vaishnava tradition • Ramayana • Image unverified"
         },
         {
           "id": "shatrughna",
@@ -3240,7 +3293,8 @@
           "model_anchor": "Kolhapur_shatrughna",
           "landing_anchor": "Landing_shatrughna",
           "notes": "Named guardian on the north side of the Mahakali shrine.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Vaishnava tradition • Ramayana • Image unverified"
         },
         {
           "id": "ravalnath",
@@ -3255,7 +3309,8 @@
           "model_anchor": "Kolhapur_ravalnath",
           "landing_anchor": "Landing_ravalnath",
           "notes": "On the south side of the Sabha approach.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Kolhapur • Ravalnath worship • Image unverified"
         },
         {
           "id": "krushna",
@@ -3390,7 +3445,8 @@
           "model_anchor": "Kolhapur_shankaracharya",
           "landing_anchor": "Landing_shankaracharya",
           "notes": "Named acharya bay along the northern court.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Advaita Vedanta • Teacher shrine • Image unverified"
         },
         {
           "id": "swami_samarth",
@@ -3405,7 +3461,8 @@
           "model_anchor": "Kolhapur_swami_samarth",
           "landing_anchor": "Landing_swami_samarth",
           "notes": "Named bay in the north row, near the northeast corner.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Saint veneration • Image unverified"
         },
         {
           "id": "dashavatara",
@@ -3420,7 +3477,8 @@
           "model_anchor": "Kolhapur_dashavatara",
           "landing_anchor": "Landing_dashavatara",
           "notes": "Named ten-avatars bay near the northeast corner.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Vaishnava tradition • Vishnu worship • Image unverified"
         },
         {
           "id": "rama_panchayatana",
@@ -3435,7 +3493,8 @@
           "model_anchor": "Kolhapur_rama_panchayatana",
           "landing_anchor": "Landing_rama_panchayatana",
           "notes": "Named group along the northeast part of the eastern row.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Vaishnava tradition • Ramayana • Image unverified"
         },
         {
           "id": "maruti",
@@ -3450,7 +3509,8 @@
           "model_anchor": "Kolhapur_maruti",
           "landing_anchor": "Landing_maruti",
           "notes": "Named Maruti bay between Rama Panchayatana and the east gate.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Maruti worship • Hanuman • Image unverified"
         },
         {
           "id": "east_shani",
@@ -3465,7 +3525,8 @@
           "model_anchor": "Kolhapur_east_shani",
           "landing_anchor": "Landing_east_shani",
           "notes": "Shared bay just south of the east gate.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shani and Hanuman worship • Image unverified"
         },
         {
           "id": "gajanan_maharaj",
@@ -3480,7 +3541,8 @@
           "model_anchor": "Kolhapur_gajanan_maharaj",
           "landing_anchor": "Landing_gajanan_maharaj",
           "notes": "Named bay in the eastern row.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Saint veneration • Image unverified"
         },
         {
           "id": "shani_maruti",
@@ -3495,7 +3557,8 @@
           "model_anchor": "Kolhapur_shani_maruti",
           "landing_anchor": "Landing_shani_maruti",
           "notes": "Named pair in the southern reach of the east arcade.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shani and Hanuman worship • Image unverified"
         },
         {
           "id": "lakshmi_narayana",
@@ -3510,7 +3573,8 @@
           "model_anchor": "Kolhapur_lakshmi_narayana",
           "landing_anchor": "Landing_lakshmi_narayana",
           "notes": "Shared Lakshmi and Narayana shrine in the eastern arcade.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Vaishnava tradition • Vishnu worship • Image unverified"
         },
         {
           "id": "khandoba",
@@ -3525,7 +3589,8 @@
           "model_anchor": "Kolhapur_khandoba",
           "landing_anchor": "Landing_khandoba",
           "notes": "Named bay near the southeast corner.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Kolhapur • Khandoba worship • Image unverified"
         },
         {
           "id": "nagai",
@@ -3540,7 +3605,8 @@
           "model_anchor": "Kolhapur_nagai",
           "landing_anchor": "Landing_nagai",
           "notes": "Named bay near the southeast corner.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Kolhapur • Nagai worship • Image unverified"
         },
         {
           "id": "atibaleshwar",
@@ -3570,7 +3636,8 @@
           "model_anchor": "Kolhapur_kala_bhairava",
           "landing_anchor": "Landing_kala_bhairava",
           "notes": "Paired shrine just west of the south gate.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shaiva tradition • Bhairava worship • Image unverified"
         },
         {
           "id": "siddhivinayak_south",
@@ -3600,7 +3667,8 @@
           "model_anchor": "Kolhapur_ekamukhi_datta",
           "landing_anchor": "Landing_ekamukhi_datta",
           "notes": "West end of the southern shrine row before the Nagarkhana.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Datta tradition • Image unverified"
         },
         {
           "id": "nagmandir",
@@ -3615,7 +3683,8 @@
           "model_anchor": "Kolhapur_nagmandir",
           "landing_anchor": "Landing_nagmandir",
           "notes": "Serpent shrine near the five lamp towers in the western courtyard.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Naga worship • Image unverified"
         },
         {
           "id": "gurudev_datta",
@@ -3630,7 +3699,8 @@
           "model_anchor": "Kolhapur_gurudev_datta",
           "landing_anchor": "Landing_gurudev_datta",
           "notes": "Freestanding worship location north of Garuda Mandapa and east of the Audumbar tree marker on the diagram.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Datta tradition • Image unverified"
         },
         {
           "id": "niranjan_samadhi",
@@ -3645,7 +3715,8 @@
           "model_anchor": "Kolhapur_niranjan_samadhi",
           "landing_anchor": "Landing_niranjan_samadhi",
           "notes": "Samadhi beside the western courtyard lamp towers.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Saint veneration • Samadhi • Image unverified"
         }
       ],
       "inventory_complete": false,
@@ -3789,7 +3860,8 @@
           "model_anchor": "Markandeya_Anchor",
           "placement": null,
           "notes": "To the right after Sardar Nimbalkar entrance according to first-party practitioner account; exact image unverified.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Rishi tradition • Sage Markandeya"
         },
         {
           "id": "bhavani_shankar",
@@ -3846,7 +3918,8 @@
           "model_anchor": "Vitthal_Rakhumai_Anchor",
           "placement": null,
           "notes": "Paired shrine near Gomukh Tirtha. Installed image details remain unverified.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Vaishnava tradition • Vitthal worship • Image unverified"
         },
         {
           "id": "adimaya_adishakti",
@@ -3954,7 +4027,8 @@
           "landing_anchor": "Renuka_Darshan_Landing",
           "placement": null,
           "artwork_description": "Sculptural study of the district photograph and its five-by-four-foot mask measurements. The depth and adornment remain approximate.",
-          "notes": "The hilltop temple worships Renuka Mata. Darshan is from the Sabha Mandapa through the silver-clad sanctum doorway. The Peetha hymn names Ekaveerika at Mahur, and National Sanskrit University records a tradition of a separate Ekaveerika shrine."
+          "notes": "The hilltop temple worships Renuka Mata. Darshan is from the Sabha Mandapa through the silver-clad sanctum doorway. The Peetha hymn names Ekaveerika at Mahur, and National Sanskrit University records a tradition of a separate Ekaveerika shrine.",
+          "tradition": "Shakta tradition • Renuka face form"
         },
         {
           "id": "hanuman",
@@ -4096,7 +4170,9 @@
           "landing_anchor": "Landing_Jogulamba",
           "label_height": 0.95,
           "notes": "Yogula Amma or Mother of Yogis. The model follows the photographed adornment with blue drapery, dark face, wide patterned headdress and a silver arch.",
-          "artwork_description": "Darshan study. Hand attributes and details concealed by the drapery remain unverified."
+          "artwork_description": "Darshan study. Hand attributes and details concealed by the drapery remain unverified.",
+          "view_offset_y": -0.51,
+          "view_height": 3.1
         },
         {
           "id": "chandi",
@@ -4144,7 +4220,8 @@
           "model_anchor": "Saptamatrikas_Hall_Anchor",
           "landing_anchor": "Saptamatrikas_Landing",
           "notes": "The seven mother goddesses are shown as a group. The census describes the images before the 2005 relocation of Jogulamba’s worship.",
-          "artwork_description": "Seven-figure stone study guided by the historic inventory. The installed arrangement, individual attributes and stone finish remain approximate."
+          "artwork_description": "Seven-figure stone study guided by the historic inventory. The installed arrangement, individual attributes and stone finish remain approximate.",
+          "tradition": "Shakta tradition • Seven Mothers • Image unverified"
         },
         {
           "id": "vighneswara",
@@ -4176,7 +4253,8 @@
           "model_anchor": "Veenapani_Veerabhadra_Hall_Anchor",
           "landing_anchor": "Veenapani_Veerabhadra_Landing",
           "notes": "This form of Shiva’s guardian plays the veena. The exact bay and currently installed carving require a close reference.",
-          "artwork_description": "Four-handed veena player study based on the historic description."
+          "artwork_description": "Four-handed veena player study based on the historic description.",
+          "tradition": "Shaiva tradition • Veerabhadra worship • Image unverified"
         },
         {
           "id": "pool",
@@ -4185,7 +4263,11 @@
           "form": "sacred_symbol",
           "kind": "heritage",
           "evidence": "The temple authority associates the pool with cooling the fierce form. Aerial and ground views show the railing, sanctuary platform, and dry east approach.",
-          "source_ids": ["JOGULAMBA_TRUST", "ALAMPUR_AERIAL", "ALAMPUR_COURT_PHOTO"],
+          "source_ids": [
+            "JOGULAMBA_TRUST",
+            "ALAMPUR_AERIAL",
+            "ALAMPUR_COURT_PHOTO"
+          ],
           "model_anchor": "Jogulamba_Pool_View",
           "landing_anchor": "Landing_Jogulamba_Pool",
           "focus_height": true
@@ -4197,7 +4279,9 @@
           "form": "sacred_symbol",
           "kind": "heritage",
           "evidence": "The tall brass-colored flagstaff stands on the east approach directly in front of the pillared porch.",
-          "source_ids": ["ALAMPUR_COURT_PHOTO"],
+          "source_ids": [
+            "ALAMPUR_COURT_PHOTO"
+          ],
           "model_anchor": "Jogulamba_Dhwaja_View",
           "landing_anchor": "Landing_Jogulamba_Dhwaja"
         },
@@ -4208,7 +4292,10 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "The photographed entrance has a stone base, painted courses, axial openings and a ridged barrel crest.",
-          "source_ids": ["ALAMPUR_AERIAL", "ALAMPUR_GATE_PHOTO"],
+          "source_ids": [
+            "ALAMPUR_AERIAL",
+            "ALAMPUR_GATE_PHOTO"
+          ],
           "model_anchor": "Jogulamba_East_Gopuram_View",
           "landing_anchor": "Landing_Jogulamba_East_Gopuram",
           "focus_height": true,
@@ -4221,6 +4308,11 @@
     "srisailam_bhramaramba": {
       "scope_note": "Srisailam main enclosure, from the east gateway to the raised Bhramaramba court. Named rows, halls and springs follow published architectural accounts. Mapped placement of individual small sanctums remains approximate.",
       "sources": [
+        {
+          "id": "SRISAILAM_SIDDHA",
+          "title": "Ancient Asia, 2025, Srisailam survey, figures 2, 5 and 9, pp. 84–87",
+          "url": "https://www.arfjournals.com/image/catalog/Journals%20Papers/AAJ/2025/6_Prasanna%20Mallik_Final.pdf#page=8"
+        },
         {
           "id": "SRISAILAM_GOV",
           "title": "APSAC Nandyal District Survey Report: Bhramaramba and Mallikarjuna",
@@ -4304,7 +4396,9 @@
           "landing_anchor": "Bhramaramba_Darshan_Landing",
           "placement": null,
           "notes": "Bhramaramba is the presiding goddess at the Srisailam Shakti Peetha. The western shrine stands above the main stone court.",
-          "artwork_description": "Original sculptural study of a documented alankara with kavacha, flower garlands and pendant ornaments. The underlying stone figure still needs confirmation."
+          "artwork_description": "Original sculptural study of a documented alankara with kavacha, flower garlands and pendant ornaments. The underlying stone figure still needs confirmation.",
+          "view_offset_y": -0.44,
+          "view_height": 3.36
         },
         {
           "id": "sri_chakra",
@@ -4320,7 +4414,8 @@
           "landing_anchor": "Sri_Chakra_Landing",
           "placement": null,
           "notes": "The Sri Chakra is worshipped in front of Bhramaramba. Local tradition associates its installation with Adi Shankaracharya.",
-          "artwork_description": "Original stone diagram study. The installed carving pattern and wear remain approximate."
+          "artwork_description": "Original stone diagram study. The installed carving pattern and wear remain approximate.",
+          "tradition": "Shakta tradition • Sri Chakra worship"
         },
         {
           "id": "mallikarjuna",
@@ -4409,7 +4504,8 @@
           "landing_anchor": "Jwala_Veerabhadra_Landing",
           "placement": null,
           "notes": "The guardian shrine is distinct from the Sudarshana Veerabhadra in Mallikarjuna's Mukhamandapa.",
-          "artwork_description": "Original sacred-form study. Appearance and exact measured bay remain approximate."
+          "artwork_description": "Original sacred-form study. Appearance and exact measured bay remain approximate.",
+          "tradition": "Shaiva tradition • Veerabhadra worship"
         },
         {
           "id": "kumara",
@@ -4511,7 +4607,8 @@
           "landing_anchor": "Akkamahadevi_Landing",
           "placement": null,
           "notes": "The Kannada saint's bhakti is devoted to Chennamallikarjuna.",
-          "artwork_description": "Original sacred-form study. Appearance and exact measured bay remain approximate."
+          "artwork_description": "Original sacred-form study. Appearance and exact measured bay remain approximate.",
+          "tradition": "Shaiva tradition • Devotee of Shiva"
         },
         {
           "id": "hema_reddy_mallamma",
@@ -4528,7 +4625,8 @@
           "landing_anchor": "Hema_Reddy_Mallamma_Landing",
           "placement": null,
           "notes": "The local devotee is associated with Srisailam's Mallikarjuna tradition.",
-          "artwork_description": "Original sacred-form study. Appearance and exact measured bay remain approximate."
+          "artwork_description": "Original sacred-form study. Appearance and exact measured bay remain approximate.",
+          "tradition": "Shaiva tradition • Devotee of Shiva"
         },
         {
           "id": "ratnagarbha_ganapati",
@@ -4562,7 +4660,8 @@
           "landing_anchor": "Sudarshana_Veerabhadra_Landing",
           "placement": null,
           "notes": "The installed warrior form is described with forty arms. The game uses a small multi-armed iconographic study.",
-          "artwork_description": "Original sacred-form study. Appearance and exact measured bay remain approximate."
+          "artwork_description": "Original sacred-form study. Appearance and exact measured bay remain approximate.",
+          "tradition": "Shaiva tradition • Veerabhadra worship"
         },
         {
           "id": "bhadrakali",
@@ -4848,13 +4947,52 @@
           "evidence": "The east enclosure opening is the main ceremonial approach.",
           "source_ids": [
             "SRISAILAM_ISPRS",
-            "SRISAILAM_AERIAL"
+            "SRISAILAM_AERIAL",
+            "SRISAILAM_SIDDHA"
           ],
           "model_anchor": "East_Rajagopura_Anchor",
           "landing_anchor": "East_Rajagopura_Landing",
           "placement": null,
-          "notes": "The east gateway is associated with Krishnadevaraya in architectural records.",
+          "notes": "The five-storey eastern tower marks the ceremonial entrance. Architectural records associate this gateway with Krishnadevaraya.",
           "artwork_description": "Original architectural study. Some construction details and positions remain approximate."
+        },
+        {
+          "id": "north_siddha_panel",
+          "label": "North wall · Siddha and attendant",
+          "deity": "",
+          "form": "relief",
+          "kind": "heritage",
+          "evidence": "The field study places this third-row panel on the western half of the north enclosure wall.",
+          "source_ids": [
+            "SRISAILAM_SIDDHA"
+          ],
+          "model_anchor": "North_Siddha_Panel_Anchor",
+          "landing_anchor": "North_Siddha_Panel_Landing",
+          "focus_height": true,
+          "placement": null,
+          "notes": "Locks radiate from the seated Siddha’s head. A vessel and standing attendant appear beside him.",
+          "artwork_description": "Relief study after figure 5. The individual stone and its position along the wall are approximate.",
+          "view_height": 1.57,
+          "tradition": "Prakara sculpture • Siddha tradition"
+        },
+        {
+          "id": "east_siddha_panel",
+          "label": "East wall · Siddha and stacked vessels",
+          "deity": "",
+          "form": "relief",
+          "kind": "heritage",
+          "evidence": "The field study places this third-row panel in the central portion of the east wall.",
+          "source_ids": [
+            "SRISAILAM_SIDDHA"
+          ],
+          "model_anchor": "East_Siddha_Panel_Anchor",
+          "landing_anchor": "East_Siddha_Panel_Landing",
+          "focus_height": true,
+          "placement": null,
+          "notes": "Look for the seated long-haired ascetic, a vessel, an attendant and child, and three groups of stacked pots.",
+          "artwork_description": "Relief study after figure 9. The individual stone and its position along the wall are approximate.",
+          "view_height": 1.57,
+          "tradition": "Prakara sculpture • Siddha tradition"
         },
         {
           "id": "western_gateway",
@@ -5164,11 +5302,15 @@
           "form": "acharya",
           "kind": "acharya",
           "evidence": "A photograph in the World Teacher Trust's Kukkuteswar section shows a seated figure of Sripada within this complex.",
-          "source_ids": ["PITHAPURAM_DATTA_PHOTOS", "PITHAPURAM_DATTA_HISTORY"],
+          "source_ids": [
+            "PITHAPURAM_DATTA_PHOTOS",
+            "PITHAPURAM_DATTA_HISTORY"
+          ],
           "model_anchor": "Pada_Gaya_Sripada_Study",
           "landing_anchor": "Pada_Gaya_Sripada_Landing",
           "notes": "The preview places this figure on the Datta veranda. The original photograph establishes the form and setting within Pada Gaya, with the individual bay still unverified.",
-          "artwork_description": "Study of the photographed crossed-leg pose, red robes, topknot, forehead markings and white garland."
+          "artwork_description": "Study of the photographed crossed-leg pose, red robes, topknot, forehead markings and white garland.",
+          "tradition": "Datta tradition"
         },
         {
           "id": "rajarajeshwari",
@@ -5177,7 +5319,10 @@
           "form": "devi",
           "kind": "subsidiary",
           "evidence": "The Sri Raja Rajeswari Peetham account includes Rajarajeshwari in the Kukkuteswara temple.",
-          "source_ids": ["PITHAPURAM_LAYOUT", "PITHAPURAM_RAJARAJESHWARI_DASARA"],
+          "source_ids": [
+            "PITHAPURAM_LAYOUT",
+            "PITHAPURAM_RAJARAJESHWARI_DASARA"
+          ],
           "model_anchor": "Pada_Gaya_Rajarajeshwari_Darshan",
           "landing_anchor": "Pada_Gaya_Rajarajeshwari_Landing",
           "notes": "Rajarajeshwari is worshipped as Kukkuteswara’s consort. The game places her nearby. The exact bay and exterior footprint still require a measured plan.",
@@ -5190,7 +5335,10 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "The district account describes a single-stone Nandi on the approach to Kukkuteswara.",
-          "source_ids": ["PITHAPURAM_DISTRICT", "PITHAPURAM_APSAC"],
+          "source_ids": [
+            "PITHAPURAM_DISTRICT",
+            "PITHAPURAM_APSAC"
+          ],
           "model_anchor": "Kukkuteswara_Ekasila_Nandi",
           "landing_anchor": "Landing_Kukkuteswara_Ekasila_Nandi",
           "artwork_description": "Study of the bull facing the Shiva sanctum. Its carving and installed dimensions remain approximate."
@@ -5202,7 +5350,11 @@
           "form": "sacred_symbol",
           "kind": "heritage",
           "evidence": "This stepped temple tank is associated with Gayasura’s feet in the site tradition. Pilgrims come for shraddha and other ancestral rites.",
-          "source_ids": ["PITHAPURAM_DISTRICT", "PITHAPURAM_TANK_PHOTO", "PITHAPURAM_LAYOUT"],
+          "source_ids": [
+            "PITHAPURAM_DISTRICT",
+            "PITHAPURAM_TANK_PHOTO",
+            "PITHAPURAM_LAYOUT"
+          ],
           "model_anchor": "PadaGaya_Ghat",
           "landing_anchor": "Landing_PadaGaya_Ghat"
         },
@@ -5213,7 +5365,10 @@
           "form": "sacred_symbol",
           "kind": "heritage",
           "evidence": "A roofed pavilion in the tank contains a painted reclining Gayasura with smaller figures above and behind him.",
-          "source_ids": ["PITHAPURAM_GAYASURA_PHOTO", "PITHAPURAM_LAYOUT"],
+          "source_ids": [
+            "PITHAPURAM_GAYASURA_PHOTO",
+            "PITHAPURAM_LAYOUT"
+          ],
           "model_anchor": "Gayasura_Pavilion",
           "landing_anchor": "Landing_Gayasura_Pavilion",
           "artwork_description": "Photo-based study of the reclining statue and its polychrome pavilion, viewed from the west ghat. The attendant statues and inscriptions remain incomplete."
@@ -5225,7 +5380,10 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "Photographs document the blue-grey gate tower, axial openings, gold relief figures and roof crest.",
-          "source_ids": ["PITHAPURAM_LAYOUT", "PITHAPURAM_GATE_PHOTO"],
+          "source_ids": [
+            "PITHAPURAM_LAYOUT",
+            "PITHAPURAM_GATE_PHOTO"
+          ],
           "model_anchor": "PadaGaya_Raja_Gopuram",
           "landing_anchor": "Landing_PadaGaya_Raja_Gopuram",
           "focus_height": true,
@@ -5348,7 +5506,9 @@
           "model_anchor": "Biraja_main",
           "landing_anchor": "Landing_main",
           "artwork_description": "Original 3D study of the photographed adornment with the Trust’s iconographic form underneath. The cloth arrangement is date-specific. The shape and finish of the covered original stone remain unverified.",
-          "label_height": 1.11
+          "label_height": 1.11,
+          "view_offset_y": 0.09,
+          "view_height": 3.3
         },
         {
           "id": "nabhigaya",
@@ -5474,8 +5634,11 @@
           "notes": "A relief identified with Mahamaya is recorded around the Bagalamukhi shrine.",
           "model_anchor": "Biraja_mahamaya",
           "landing_anchor": "Landing_mahamaya",
-          "artwork_description": "Sculptural study. Exact carving and approach placement remain approximate.",
-          "label_distance": 3.25
+          "artwork_description": "An interpretive carving study based on the field account. Exact gestures, attributes and details of the original work remain unverified.",
+          "label_distance": 3.25,
+          "tradition": "Shakta tradition • Goddess relief",
+          "view_height": 1.45,
+          "view_offset_y": -0.11
         },
         {
           "id": "mahakali",
@@ -5490,8 +5653,11 @@
           "notes": "A relief identified with Mahakali is recorded around the Bagalamukhi shrine.",
           "model_anchor": "Biraja_mahakali",
           "landing_anchor": "Landing_mahakali",
-          "artwork_description": "Sculptural study. Exact carving and approach placement remain approximate.",
-          "label_distance": 3.25
+          "artwork_description": "An interpretive carving study based on the field account. Exact gestures, attributes and details of the original work remain unverified.",
+          "label_distance": 3.25,
+          "tradition": "Shakta tradition • Goddess relief",
+          "view_height": 1.45,
+          "view_offset_y": -0.11
         },
         {
           "id": "kapalabhairava",
@@ -5506,8 +5672,11 @@
           "notes": "A Bhairava image is documented around the Bagalamukhi shrine.",
           "model_anchor": "Biraja_kapalabhairava",
           "landing_anchor": "Landing_kapalabhairava",
-          "artwork_description": "Sculptural study. Exact carving and approach placement remain approximate.",
-          "label_distance": 3.25
+          "artwork_description": "An interpretive carving study based on the field account. Exact gestures, attributes and details of the original work remain unverified.",
+          "label_distance": 3.25,
+          "tradition": "Shaiva tradition • Bhairava worship",
+          "view_height": 1.45,
+          "view_offset_y": -0.11
         },
         {
           "id": "ekapada_bhairavi",
@@ -5523,7 +5692,8 @@
           "model_anchor": "Biraja_ekapada_bhairavi",
           "landing_anchor": "Landing_ekapada_bhairavi",
           "artwork_description": "Photo-based relief study with a tall rectangular stele, one central leg, lower attendant reliefs and red sindoor. Fine carving and courtyard approach remain approximate.",
-          "label_distance": 3.25
+          "label_distance": 3.25,
+          "tradition": "Shakta tradition • Goddess relief"
         },
         {
           "id": "dvipad_kali",
@@ -5539,7 +5709,8 @@
           "model_anchor": "Biraja_dvipad_kali",
           "landing_anchor": "Landing_dvipad_kali",
           "artwork_description": "Photo-based relief study with a lower arched stele, bent legs and red sindoor on the shared plinth beside Bhairavi. Fine carving and courtyard approach remain approximate.",
-          "label_distance": 3.25
+          "label_distance": 3.25,
+          "tradition": "Shakta tradition • Goddess relief"
         },
         {
           "id": "simhadwara",
@@ -5691,6 +5862,8 @@
         },
         {
           "id": "mahavidya_door",
+          "framed_view": true,
+          "tradition": "Shakta tradition • Ten Mahavidyas",
           "label": "Bagalamukhi · Ten Mahavidya Door Panels",
           "deity": "",
           "form": "unknown",
@@ -5702,7 +5875,8 @@
           "notes": "Ten carved Mahavidya panels are recorded on the shrine’s wooden door. The model retains the two rows of panels with interpretive miniature reliefs.",
           "model_anchor": "Biraja_mahavidya_door",
           "landing_anchor": "Landing_mahavidya_door",
-          "label_distance": 3.25
+          "label_distance": 3.25,
+          "artwork_description": "An interpretive carving study based on the field account. Exact gestures, attributes and details of the original work remain unverified."
         },
         {
           "id": "bhikari_das_lintel",
@@ -5892,7 +6066,9 @@
           "model_anchor": "Harsiddhi_main",
           "landing_anchor": "Landing_main",
           "artwork_description": "Original relief study of the visible face and photographed adornment. The underlying installed form and minor elements are approximate.",
-          "label_height": 1.1
+          "label_height": 1.1,
+          "view_offset_y": 0.11,
+          "view_height": 3.24
         },
         {
           "id": "mahalakshmi",
@@ -6190,7 +6366,9 @@
           "landing_anchor": "Alopi_Cradle_Landing",
           "placement": null,
           "notes": "The covered cradle is the focus of Alopi Shankari worship. Devotees make offerings at the kund beneath it.",
-          "artwork_description": "Photo-led study of the cradle, suspended cloth, offering platform and protective rails."
+          "artwork_description": "Photo-led study of the cradle, suspended cloth, offering platform and protective rails.",
+          "view_offset_y": 0.28,
+          "view_height": 3.74
         },
         {
           "id": "shiva_image",
@@ -6321,7 +6499,8 @@
           "placement": null,
           "notes": "The sacred rock is worshipped in the Peetha tradition recalling Sati. The model shows a devotional contour study within the small sanctum.",
           "artwork_description": "Sindoor-covered shila study. The exact physical contour and its ornaments remain unverified.",
-          "landing_anchor": "Mangala_Darshan_Landing"
+          "landing_anchor": "Mangala_Darshan_Landing",
+          "tradition": "Shakta tradition • Sacred stone"
         },
         {
           "id": "kali",
@@ -6544,7 +6723,11 @@
           "model_anchor": "Pandua_Interpretation_Point",
           "landing_anchor": "Pandua_Interpretation_Landing",
           "placement": null,
-          "notes": "Interpretation viewpoint. No original murti or functioning temple is reconstructed."
+          "notes": "Interpretation viewpoint. No original murti or functioning temple is reconstructed.",
+          "framed_view": true,
+          "view_offset_y": 1.27,
+          "view_height": 9.2,
+          "tradition": "Pandua • Ancient shrine location unresolved"
         },
         {
           "id": "pandua_minar",
@@ -6560,7 +6743,11 @@
           "model_anchor": "Pandua_Minar",
           "landing_anchor": "Pandua_Minar_Landing",
           "placement": null,
-          "notes": "ASI records a present height of 127 feet and several possible historical purposes. View the broad battered base, four diminishing upper shafts, shallow fluting and repaired crown from the mosque side. The spiral stair remains inaccessible in the preview."
+          "notes": "ASI records a present height of 127 feet and several possible historical purposes. View the broad battered base, four diminishing upper shafts, shallow fluting and repaired crown from the mosque side. The spiral stair remains inaccessible in the preview.",
+          "framed_view": true,
+          "view_offset_y": 0.6,
+          "view_height": 35.0,
+          "tradition": "Historic minaret • Protected monument"
         },
         {
           "id": "bari_masjid",
@@ -6585,7 +6772,10 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "The ASI records a row of prayer niches in the west wall opposite the eastern openings.",
-          "source_ids": ["PANDUA_ASI_MOSQUE", "PANDUA_CARVINGS"],
+          "source_ids": [
+            "PANDUA_ASI_MOSQUE",
+            "PANDUA_CARVINGS"
+          ],
           "model_anchor": "Bari_Masjid_Central_Mihrab",
           "landing_anchor": "Bari_Masjid_Central_Mihrab_Landing",
           "placement": null,
@@ -6598,7 +6788,9 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "The ASI photographs the stepped pulpit beside the principal mihrab.",
-          "source_ids": ["PANDUA_ASI_MOSQUE"],
+          "source_ids": [
+            "PANDUA_ASI_MOSQUE"
+          ],
           "model_anchor": "Bari_Masjid_Mimbar",
           "landing_anchor": "Bari_Masjid_Mimbar_Landing",
           "placement": null,
@@ -6611,7 +6803,11 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "ASI records reused temple material, and the period survey describes stone columns with horizontal patterned bands.",
-          "source_ids": ["PANDUA_ASI_MOSQUE", "PANDUA_FIELD_SURVEY", "PANDUA_CARVINGS"],
+          "source_ids": [
+            "PANDUA_ASI_MOSQUE",
+            "PANDUA_FIELD_SURVEY",
+            "PANDUA_CARVINGS"
+          ],
           "model_anchor": "Bari_Masjid_Reused_Columns",
           "landing_anchor": "Bari_Masjid_Reused_Columns_Landing",
           "placement": null,
@@ -6666,8 +6862,23 @@
         },
         {
           "id": "LANKA_INTERIOR_WALK",
-          "title": "Shivashankari Sivananthan, first-hand account of the paired sanctuary and clockwise interior shrine sequence",
+          "title": "Shivashankari Sivananthan, eyewitness account of the interior sequence, rock paths and rear court",
           "url": "https://www.linkedin.com/pulse/call-koneswaram-shivashankari-sivananthan-uh4mc"
+        },
+        {
+          "id": "LANKA_CRADLE_TREE",
+          "title": "Linda De Volder, close field photograph of wooden offerings at Koneswaram, 2024",
+          "url": "https://www.flickr.com/photos/lindadevolder/53796473147"
+        },
+        {
+          "id": "LANKA_CRADLE_RAIL",
+          "title": "Anuradha Goyal, photographed cradles tied to the railing behind Koneswaram temple",
+          "url": "https://inditales.com/places-to-visit-in-trincomalee-sri-lanka/"
+        },
+        {
+          "id": "LANKA_PILLAR_2003",
+          "title": "TamilNet, 2003 festival photographs and report identifying an old pillar on Swami Rock",
+          "url": "https://www.tamilnet.com/art.html?artid=8669"
         },
         {
           "id": "LANKA_KOSHTA_ICON",
@@ -6752,10 +6963,16 @@
             "LANKA",
             "LANKA_INTERIOR_WALK"
           ],
-          "model_anchor": "Shankari_Tradition_Anchor",
+          "model_anchor": "Entrance_Lintel",
           "placement": null,
           "notes": "The historical shrine plan and installed form remain unresolved. A visitor account records a Shankari painting on a wall of the present hall. Its exact position and imagery await an identified photograph. Mathumai Amman has a separate entry.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shankari tradition • Original shrine unresolved",
+          "landing_anchor": "Spawn_Point",
+          "framed_view": true,
+          "view_offset_y": 2.95,
+          "view_height": 19.2,
+          "artwork_description": "The approach frames the present-day gateway. It does not identify a surviving Shankari image."
         },
         {
           "id": "koneswaram",
@@ -6828,7 +7045,8 @@
           "notes": "Dancing Ganesha starts the documented wall-niche sequence around the paired sanctuary. This wall figure is distinct from the separate Vinayagar shrine.",
           "artwork_description": "Four-armed dancing Ganesha study. The exact installed pose and wall position remain approximate.",
           "label_height": 0.52,
-          "label_distance": 4
+          "label_distance": 4,
+          "tradition": "Ganesha worship • Dancing Vinayagar"
         },
         {
           "id": "dakshinamurti",
@@ -6846,7 +7064,8 @@
           "notes": "Shiva as the seated teacher. The modeled south-facing niche includes the banyan canopy and listeners.",
           "artwork_description": "Iconographic study of the documented wall deity. Fine carving and placement remain approximate.",
           "label_height": 0.52,
-          "label_distance": 4
+          "label_distance": 4,
+          "tradition": "Shaiva tradition • Shiva as teacher"
         },
         {
           "id": "lingodbhava",
@@ -6864,7 +7083,8 @@
           "notes": "Shiva emerging from a column of fire. The modeled west-wall niche follows the usual Shaiva arrangement and the documented clockwise sequence.",
           "artwork_description": "Iconographic study. The installed sculpture and its measurements remain unverified.",
           "label_height": 0.52,
-          "label_distance": 4
+          "label_distance": 4,
+          "tradition": "Shaiva tradition • Shiva as a column of light"
         },
         {
           "id": "brahma",
@@ -6882,7 +7102,8 @@
           "notes": "Brahma follows Lingodbhava in the documented outer-wall sequence. Three faces are visible from the front of the rendered figure.",
           "artwork_description": "Iconographic study. The installed sculpture and precise niche placement remain unverified.",
           "label_height": 0.52,
-          "label_distance": 4
+          "label_distance": 4,
+          "tradition": "Brahma • Creator deity"
         },
         {
           "id": "durga_koshta",
@@ -6900,7 +7121,8 @@
           "notes": "Durga is the final named figure in the documented wall-niche sequence. The current hall visit records her in the central sanctuary wall.",
           "artwork_description": "The painted four-armed representation is an iconographic study. The installed sculpture’s finish and exact niche remain unverified.",
           "label_height": 0.52,
-          "label_distance": 4
+          "label_distance": 4,
+          "tradition": "Shakta tradition • Goddess relief"
         },
         {
           "id": "vinayagar",
@@ -6950,7 +7172,8 @@
           "notes": "The documented bronze Nataraja stop follows the small lingam. The study shows the lifted left foot, drum, flame and ring of fire.",
           "artwork_description": "The scene uses comparative Chola bronze iconography for the dancing figure. The installed casting remains unverified.",
           "label_height": 0.49,
-          "label_distance": 4.5
+          "label_distance": 4.5,
+          "tradition": "Shaiva tradition • Shiva as Lord of Dance"
         },
         {
           "id": "parvati_amman",
@@ -6983,7 +7206,8 @@
           "model_anchor": "Murugan_Anchor",
           "placement": null,
           "notes": "Murugan, Valli and Theivayanai are documented in the temple procession. This bay is provisional.",
-          "render_iconographic_study": true
+          "render_iconographic_study": true,
+          "tradition": "Kumara worship • Skanda"
         },
         {
           "id": "sandeswarar",
@@ -7001,7 +7225,8 @@
           "notes": "The visitor account records a small shrine to Sandeswarar. This study shows the seated attendant with joined hands and an axe by the left shoulder.",
           "artwork_description": "The comparative sculpture and compact model placement remain approximate.",
           "label_height": 0.49,
-          "label_distance": 4.5
+          "label_distance": 4.5,
+          "tradition": "Shaiva tradition • Devotee of Shiva"
         },
         {
           "id": "vasantha_mandapam",
@@ -7037,7 +7262,8 @@
           "notes": "The clockwise list concludes with Vairavar, the guardian. The model shows a four-armed Bhairava with a drum, trident and companion dog.",
           "artwork_description": "The comparative form and place along the hall remain approximate.",
           "label_height": 0.49,
-          "label_distance": 4.5
+          "label_distance": 4.5,
+          "tradition": "Shaiva tradition • Bhairava worship"
         },
         {
           "id": "sambandar",
@@ -7055,7 +7281,8 @@
           "notes": "Sambandar is one of the four Tamil Shaiva teachers recorded together in the long shrine left of the main entrance. This child-saint study shows the raised finger and cup.",
           "artwork_description": "The likeness follows comparative bronze iconography. The installed statue and its exact bay remain unverified.",
           "label_height": 0.46,
-          "label_distance": 4.2
+          "label_distance": 4.2,
+          "tradition": "Shaiva tradition • Tamil devotional saints"
         },
         {
           "id": "appar",
@@ -7073,7 +7300,8 @@
           "notes": "Appar, also called Tirunavukkarasar, is represented with joined hands and the long-handled tool associated with his service at Shiva temples.",
           "artwork_description": "The figure’s attribute follows comparative bronze iconography. The installed statue and its exact bay remain unverified.",
           "label_height": 0.46,
-          "label_distance": 4.2
+          "label_distance": 4.2,
+          "tradition": "Shaiva tradition • Tamil devotional saints"
         },
         {
           "id": "sundarar",
@@ -7091,7 +7319,8 @@
           "notes": "Sundarar is one of the Tevaram poet-saints. The study uses the ornate headdress seen in comparative bronzes of the young poet.",
           "artwork_description": "The installed sculpture, hand gesture and precise position remain unverified.",
           "label_height": 0.46,
-          "label_distance": 4.2
+          "label_distance": 4.2,
+          "tradition": "Shaiva tradition • Tamil devotional saints"
         },
         {
           "id": "manikkavasakar",
@@ -7109,7 +7338,8 @@
           "notes": "The author of the Tiruvacakam appears with a small palm-leaf manuscript and a teaching gesture in the bronze study.",
           "artwork_description": "The installed sculpture and exact gallery position remain unverified.",
           "label_height": 0.46,
-          "label_distance": 4.2
+          "label_distance": 4.2,
+          "tradition": "Shaiva tradition • Tamil devotional saints"
         },
         {
           "id": "seated_shiva",
@@ -7184,7 +7414,9 @@
           "form": "structure",
           "kind": "heritage",
           "evidence": "Photographed across Ravana’s Cleft; dimensions are approximate.",
-          "source_ids": ["LANKA_PHOTOS"],
+          "source_ids": [
+            "LANKA_PHOTOS"
+          ],
           "model_anchor": "Cleft_Pavilion_Anchor",
           "landing_anchor": "Landing_Cleft_Pavilion",
           "label_approach": 0.15,
@@ -7199,7 +7431,9 @@
           "form": "nandi",
           "kind": "subsidiary",
           "evidence": "Field photograph shows the painted sculpture. Its position on the path is approximate.",
-          "source_ids": ["LANKA_PHOTOS"],
+          "source_ids": [
+            "LANKA_PHOTOS"
+          ],
           "model_anchor": "Cleft_Nandi_Anchor",
           "landing_anchor": "Landing_Cleft_Nandi",
           "label_approach": 0.08,
@@ -7207,6 +7441,57 @@
           "placement": null,
           "artwork_description": "Reclining Nandi sculpted from a field photograph. The precise position and hidden surfaces are approximate.",
           "notes": "Nandi is Shiva’s bull. This study follows the photographed reclining figure with white paint, a green saddle cloth and marigold offerings."
+        },
+        {
+          "id": "rear_cradle_offerings",
+          "label": "Votive cradles · rear court",
+          "tradition": "Offerings made in prayer for children",
+          "deity": "",
+          "form": "votive_offering",
+          "kind": "heritage",
+          "evidence": "Field photographs show wooden cradles on branches and rear rails. The eyewitness account places the tree behind the hall.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK",
+            "LANKA_CRADLE_TREE",
+            "LANKA_CRADLE_RAIL"
+          ],
+          "model_anchor": "Koneswaram_Cradle_Offerings_Anchor",
+          "landing_anchor": "Landing_Koneswaram_Cradle_Offerings",
+          "view_height": 4.2,
+          "label_approach": 0.2,
+          "label_height": 0.31,
+          "placement": null,
+          "artwork_description": "Original geometry based on photographed slatted wooden cradles, with approximate court dimensions and tree shape.",
+          "notes": "Devotees praying for children tie miniature wooden cradles to branches and railings in the rear court."
+        },
+        {
+          "id": "koneswaram_old_pillar",
+          "label": "Surviving temple pillar · Swami Rock",
+          "deity": "",
+          "form": "architectural_fragment",
+          "kind": "heritage",
+          "evidence": "The 2003 festival report identifies an old pillar on Swami Rock; a later eyewitness places a pillar by the sacred tree.",
+          "source_ids": [
+            "LANKA_PILLAR_2003",
+            "LANKA_INTERIOR_WALK"
+          ],
+          "placement": null,
+          "location_unverified": true,
+          "notes": "The records establish that a pillar survives, but the available views do not establish its dimensions, carved faces or a precise position for a model."
+        },
+        {
+          "id": "koneswaram_rock_cave",
+          "label": "Rock cave · painted Shiva and inscriptions",
+          "deity": "Shiva",
+          "form": "stone_sculpture",
+          "kind": "heritage",
+          "evidence": "A visitor records a painted Shiva sculpture and inscriptions on the cave walls along a rock-cut path.",
+          "source_ids": [
+            "LANKA_INTERIOR_WALK"
+          ],
+          "placement": null,
+          "location_unverified": true,
+          "notes": "The account describes a tunnel and a descending stone stair. The sculpture, letterforms and exact position on the rock route need clear photographs or survey drawings."
         }
       ],
       "inventory_complete": false,
@@ -7424,7 +7709,8 @@
           "model_anchor": "Brahma_Anchor",
           "placement": null,
           "notes": "The exact bay and installed sculpture remain to be documented.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Brahma • Creator deity"
         },
         {
           "id": "virupaksha",
@@ -7453,7 +7739,8 @@
           "model_anchor": "Nataraja_Anchor",
           "placement": null,
           "notes": "The exact bay and installed sculpture remain to be documented.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shaiva tradition • Shiva as Lord of Dance"
         },
         {
           "id": "virabhadra",
@@ -7468,7 +7755,8 @@
           "model_anchor": "Virabhadra_Anchor",
           "placement": null,
           "notes": "The exact bay and installed sculpture remain to be documented.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shaiva tradition • Veerabhadra worship"
         },
         {
           "id": "vatuka_bhairava",
@@ -7483,7 +7771,8 @@
           "model_anchor": "Vatuka_Bhairava_Anchor",
           "placement": null,
           "notes": "The exact bay and installed sculpture remain to be documented.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shaiva tradition • Bhairava worship"
         },
         {
           "id": "dikpalakas",
@@ -7498,7 +7787,8 @@
           "model_anchor": "Dikpalakas_Anchor",
           "placement": null,
           "notes": "The exact bay and installed sculpture remain to be documented.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Temple guardians • Deities of the directions"
         },
         {
           "id": "saptamatrikas",
@@ -7528,7 +7818,8 @@
           "model_anchor": "Kumara_Group_Anchor",
           "placement": null,
           "notes": "The exact bay and installed sculpture remain to be documented.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Kumara worship • Skanda"
         },
         {
           "id": "mahishasuramardini",
@@ -7587,7 +7878,8 @@
           "model_anchor": "Dakshinamurti_Anchor",
           "placement": null,
           "notes": "The exact bay and installed sculpture remain to be documented.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shaiva tradition • Shiva as teacher"
         },
         {
           "id": "kala_bhairava",
@@ -7603,7 +7895,8 @@
           "landing_anchor": "Kala_Bhairava_Landing",
           "placement": null,
           "notes": "The northeast shrine now has the plain doorway and molded tower described by Rama Rao. Its exact dimensions and installed sculpture remain to be documented.",
-          "installed_image_unverified": true
+          "installed_image_unverified": true,
+          "tradition": "Shaiva tradition • Bhairava worship"
         },
         {
           "id": "nandi",
@@ -7641,7 +7934,10 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "Rama Rao documents a miniature replica on a low platform in the southwest inner court, with doorway guardians and seated Shiva on its tower.",
-          "source_ids": ["DRAK_RAMA_RAO", "DRAK_MINIATURE_PLATE"],
+          "source_ids": [
+            "DRAK_RAMA_RAO",
+            "DRAK_MINIATURE_PLATE"
+          ],
           "model_anchor": "Miniature_Bhimeswara_View",
           "landing_anchor": "Miniature_Bhimeswara_Landing",
           "artwork_description": "Stone profile and front relief studies based on the 1964 plate. Individual side carvings remain under review."
@@ -7653,7 +7949,9 @@
           "form": "linga",
           "kind": "subsidiary",
           "evidence": "Rama Rao records a tall linga in a niche of the northern half of the lower east porch.",
-          "source_ids": ["DRAK_RAMA_RAO"],
+          "source_ids": [
+            "DRAK_RAMA_RAO"
+          ],
           "model_anchor": "North_Porch_Linga_View",
           "landing_anchor": "North_Porch_Linga_Landing",
           "artwork_description": "Tall linga in the documented north porch section. Niche dimensions are approximate."
@@ -7665,7 +7963,9 @@
           "form": "linga",
           "kind": "subsidiary",
           "evidence": "Rama Rao records a Sahasralinga in a niche of the southern half of the lower east porch.",
-          "source_ids": ["DRAK_RAMA_RAO"],
+          "source_ids": [
+            "DRAK_RAMA_RAO"
+          ],
           "model_anchor": "South_Porch_Sahasralinga_View",
           "landing_anchor": "South_Porch_Sahasralinga_Landing",
           "artwork_description": "Representative miniature linga pattern. A close photograph is still needed for the installed carving."
@@ -7691,7 +7991,10 @@
           "form": "unknown",
           "kind": "heritage",
           "evidence": "South Indian Inscriptions IV, nos. 1295 and 1302, records two lamp gifts in Kulottunga I’s 37th regnal year. One text is Telugu and the other uses Sanskrit and Telugu.",
-          "source_ids": ["DRAK_LAMP_1295", "DRAK_LAMP_1302"],
+          "source_ids": [
+            "DRAK_LAMP_1295",
+            "DRAK_LAMP_1302"
+          ],
           "location_unverified": true,
           "notes": "The original wall faces and surviving letter forms still need to be matched to photographs."
         }
@@ -8115,7 +8418,10 @@
           "landing_anchor": "Landing_Sanctuary_Ruins",
           "placement": null,
           "notes": "Sacred tradition links Sharada with learning and Adi Shankaracharya’s ascent to the Sarvajna Peetha. The original worshipped form remains unverified.",
-          "tradition": "Sharada / Saraswati • Shakti Peetha and Sarvajna Peetha traditions"
+          "tradition": "Sharada / Saraswati • Shakti Peetha and Sarvajna Peetha traditions",
+          "framed_view": true,
+          "view_offset_y": 0.65,
+          "view_height": 7.0
         },
         {
           "id": "west_steps",

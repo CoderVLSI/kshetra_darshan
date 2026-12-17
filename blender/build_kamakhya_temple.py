@@ -7,6 +7,7 @@ from mathutils import Matrix, Vector
 
 from common_geometry import clear_scene
 from deity_detail import Sculpture
+from kamakhya_reliefs import standing_panel
 from present_day_sites import anchor, finish, material
 from surface_detail import add_stone_detail, prepare_scene
 
@@ -74,15 +75,80 @@ def dome(name,x,y,z,radius,height,tint,m,ribs=17):
     r=contour(1)
     rings.append((height,r,r))
     lathe(name+'_Polygonal_Shikhara',(x,y,z),rings,tint,16,rotation=math.pi/16)
+    if radius > 3:
+        # The central finial has two dark, moulded necks below a short gold tip.
+        # The red pennants in the aerial view rise from the smaller spires.
+        lathe(name+'_Twin_Neck',(x,y,z+height),
+              [(0,1.04,1.04),(.12,1.06,1.06),(.24,.93,.93),(.33,.74,.74),
+               (.48,.81,.81),(.65,.80,.80),(.98,.65,.65),(1.11,.41,.41),
+               (1.17,.47,.47),(1.24,.47,.47),(1.31,.53,.53),
+               (1.49,.55,.55),(1.67,.37,.37),(1.79,.22,.22)],tint,24)
+        lathe(name+'_Gilded_Peak',(x,y,z+height+1.74),
+              [(0,.23,.23),(.12,.26,.26),(.22,.17,.17),(.27,.21,.21),
+               (.41,.12,.12),(.49,.16,.16),(.55,.12,.12),
+               (.72,.091,.091),(.85,.013,.013)],m['gold'],20)
+        return
     lathe(name+'_Brass_Kalasha',(x,y,z+height),
           [(0,r*.99,r*.99),(.12*r,.93*r,.93*r),(.29*r,.63*r,.63*r),
            (.36*r,.79*r,.79*r),(.66*r,.87*r,.87*r),(.98*r,.44*r,.44*r),
            (1.09*r,.52*r,.52*r),(1.39*r,.29*r,.29*r),
            (1.48*r,.19*r,.19*r),(1.81*r,.055*r,.055*r)],m['gold'],16)
-    if radius>3:
-        rail(name+'_Flagpole',(x,y,z+height+r*1.60),(x,y,z+height+r*3.0),.024,m['gold'])
-        mesh(name+'_Pennant-renderonly',[(x,y,z+height+r*2.98),(x+.74,y+.25,z+height+r*2.74),
-                  (x+.045,y,z+height+r*2.33)],[(0,1,2),(0,2,1)],m['red'])
+
+
+def curved_roof(name, center, width, depth, rise, sweep, surface, bearing=0):
+    """Four pitched faces with curved eaves and rising hips."""
+    x, y, z = center
+    corners = [(math.cos(bearing)*u-math.sin(bearing)*v,math.sin(bearing)*u+math.cos(bearing)*v)
+               for u,v in [(-width/2,-depth/2),(width/2,-depth/2),
+                           (width/2,depth/2),(-width/2,depth/2)]]
+    vertices, faces = [], []
+    divisions = 14
+    for a,b in zip(corners,corners[1:]+corners[:1]):
+        offset = len(vertices)
+        for row in range(9):
+            t = row / 9
+            for k in range(divisions+1):
+                f = k / divisions
+                u = a[0] + (b[0]-a[0])*f
+                v = a[1] + (b[1]-a[1])*f
+                arch = sweep * 4*f*(1-f) * (1-t)
+                h = rise * (1-(1-t)**1.17) + arch
+                vertices.append((x+u*(1-t),y+v*(1-t),z+h))
+                if k and row:
+                    idx = len(vertices)-1
+                    faces.append((idx-divisions-2,idx-divisions-1,idx,idx-1))
+        apex = len(vertices)
+        vertices.append((x,y,z+rise))
+        for k in range(divisions):
+            last = offset + 8*(divisions+1) + k
+            faces.append((last,last+1,apex))
+        # Match the soffit to the curved edge, closing the void over the drum.
+        for k in range(divisions+1):
+            u,v,_ = vertices[offset+k]
+            last = len(vertices)
+            vertices.append((u,v,z-.055))
+            if k:
+                faces.append((last-1,last,offset+k,offset+k-1))
+    mesh(name,vertices,faces,surface)
+
+
+def subsidiary_spires(floor, m):
+    for i in range(16):
+        a = math.tau*i/16
+        x, y = 5.62*math.cos(a), 5.62*math.sin(a)
+        z = floor+3.87
+        for h, size, thickness in [(.29,1.05,.68),(.62,1.16,.15),(.76,1.24,.14)]:
+            body = block('Vimana_Spire_Drum',(x,y,z+h),(size,size,thickness),m['darkbrick'],.024)
+            body.rotation_euler.z = a
+        curved_roof('Vimana_Charchala', (x,y,z+.81),1.36,1.36,.89,.14,m['darkbrick'],a)
+        lathe('Vimana_Spire_Finial',(x,y,z+1.65),
+              [(0,.115,.115),(.18,.093,.093),(.22,.13,.13),(.38,.033,.033)],m['trim'],10)
+        rail('Angasikhara_Pennant_Pole-renderonly',(x,y,z+2.0),(x,y,z+2.91),.014,m['iron'])
+        pennant = [(x,y,z+2.90),(x+.32,y+.065,z+2.77),(x+.71,y+.16,z+2.53),
+                   (x+.29,y+.035,z+2.49),(x,y,z+2.47)]
+        faces = [(0,1,3,4),(1,2,3)]
+        mesh('Angasikhara_Votive_Pennant-renderonly',pennant,
+             faces+[tuple(reversed(f)) for f in faces],m['red'])
 
 
 def wall(name, a, b, floor, height, thickness, mat):
@@ -220,15 +286,16 @@ def chalanta(floor,m):
     paving('Chalanta_North_Antechamber',-12.35,-8.55,4.85,7.55,floor,m)
     for x in [-12.35,-8.55]:
         opening_wall('Chalanta_North_Antechamber_Wall',(x,4.85),(x,7.55),floor,3.05,.36,0,m)
-    block('Chalanta_North_Porch_Roof',(-10.44,6.18,floor+3.13),(4.05,3.00,.23),m['terra'],.025)
+    for side in (-1,1):
+        roof=block('Chalanta_North_Porch_Roof',(-10.44+side*1.04,6.22,floor+3.19),
+                   (2.30,3.26,.14),m['terra'],.025)
+        roof.rotation_euler.y=side*.37
     block('Chalanta_Shell_Support',((lo+hi)/2,0,floor+h),(hi-lo+.34,2*half+.35,.30),m['stone'],.023)
-    for level in [0,1]:
-        span=(9.32,9.49) if level==0 else (8.6,8.75)
-        z=floor+h+.15+level*.69
-        rings=[(0,.53,.53),(.12,.56,.56),(.42,.48,.49),(.88,.26,.30),(1.32,.035,.10)]
-        lathe('Chalanta_Two_Cottage_Roofs',(-10.38,0,z),
-              [(ht,span[0]*wx,span[1]*wy) for ht,wx,wy in rings],
-              m['terra_high'],4,rotation=math.pi/4)
+    block('Chalanta_Red_Drum',(-10.38,0,floor+h+.64),(6.98,6.98,1.02),m['terra'],.042)
+    curved_roof('Chalanta_Curved_Cottage_Roof',(-10.38,0,floor+h+1.08),
+                7.46,7.46,2.62,.42,m['terra_high'])
+    lathe('Chalanta_Finial',(-10.38,0,floor+h+3.64),
+          [(0,.145,.145),(.16,.13,.13),(.21,.18,.18),(.32,.10,.10),(.59,.016,.016)],m['gold'])
     for side in [-1,1]:
         rail('Stair_Stone_Border',(-9.20,side*1.27,floor+.095),(-3.3,side*1.27,floor-2.35),
              .10,m['stone'])
@@ -269,10 +336,7 @@ def vimana(floor,m):
     lathe('Vimana_Stone_Platform',(0,0,floor+3.69),
           [(0,6.48,6.48),(.21,6.48,6.48),(.46,5.58,5.58)],m['trim'],16)
     dome('Kamakhya_Main_Beehive',0,0,floor+4.1,5.52,7.62,m['darkbrick'],m,23)
-    for i in range(8):
-        a=math.tau*i/8
-        dome('Vimana_Angasikhara',5.45*math.cos(a),5.45*math.sin(a),floor+3.80,
-             .72,2.10,m['darkbrick'],m,8)
+    subsidiary_spires(floor,m)
 
     paving('Manobhava_Guha_Floor',-7.68,6.05,-5.33,5.33,cave,m,'rock')
     steps_x('Manobhava_Guha_Stone_Descent',-9.25,-3.32,0,2.42,floor,cave,m)
@@ -288,17 +352,21 @@ def spring_peetha(x,y,floor,m,seed,principal=False):
     s=Sculpture()
     s.materials.extend([m['rock'],m['water'],m['red'],m['gold']])
     scale=1 if principal else .51
-    sides,rows=48,14
+    sides,rows=96,31
     vertices=[]
     for row in range(rows):
         t=row/(rows-1)
         for i in range(sides):
             a=math.tau*i/sides
-            r=(.09+t*.96)*(1+.10*math.sin(a*5+.4)+.05*math.cos(a*9))
-            trough=.29+.17*math.sin(t*math.pi/2)
-            z=.15+trough*(1-math.exp(-t*t*9))-.34*t**8
-            z+= .037*math.sin(a*3+t*6) + .012*rng.uniform(-1,1)
-            vertices.append((r*math.cos(a)*1.22*scale,r*math.sin(a)*.83*scale,z*scale))
+            r=(.054+t*.999)*(1+.078*math.sin(a*5+.4)+.044*math.cos(a*9))
+            u=r*math.cos(a)
+            v=r*math.sin(a)
+            # The fissure follows a shallow meander between two sloping faces.
+            across = v + .043*math.sin(6*u) - .04*u
+            cleft = math.exp(-((across/.122)**2+(u/.57)**4))
+            z=.42+.069*math.sin(u*4+v)-.305*cleft-.402*t**6
+            z+=.028*math.sin(a*4+t*5)*t+.016*math.cos(29*u+7*v)+.007*rng.uniform(-1,1)
+            vertices.append((u*1.22*scale,v*.83*scale,z*scale))
     faces=[]
     for j in range(rows-1):
         faces.extend((j*sides+i,(j+1)*sides+i,(j+1)*sides+(i+1)%sides,j*sides+(i+1)%sides)
@@ -307,12 +375,34 @@ def spring_peetha(x,y,floor,m,seed,principal=False):
     s.vertices.extend(vertices)
     s.faces.extend(faces)
     s.face_materials.extend([0]*len(faces))
-    s.ellipsoid((0,0,.164*scale),(.40*scale,.221*scale,.041*scale),1,36,18)
-    for i in range(33 if principal else 13):
-        a=math.tau*i/(33 if principal else 13)
-        c=2 if i%4 else 3
-        s.ellipsoid((.69*scale*math.cos(a),.49*scale*math.sin(a),.471*scale),
-                    (.023,.030,.018),c,8,6)
+    s.ellipsoid((0,0,.22*scale),(.78*scale,.26*scale,.033*scale),1,64,22)
+    # Drape a red offering along the outer slope. Sample the carved surface
+    # directly so the silk and blossoms follow each stone's uneven contour.
+    cloth_rows = range(13,27)
+    cloth_sides = range(40,95)
+    for j in cloth_rows:
+        for i in cloth_sides:
+            u,v,z = vertices[j*sides+i]
+            s.vertices.append((u,v,z+scale*(.021+.012*math.sin(.91*i+.14*j))))
+            if j == cloth_rows.start or i == cloth_sides.start:
+                continue
+            k = len(s.vertices)-1
+            w = len(cloth_sides)
+            s.faces.append((k-w-1,k-1,k,k-w))
+            s.face_materials.append(3 if j in (15,25) else 2)
+    scarlet = s.material('Kamakhya_Hibiscus',(.62,.013,.021),0,.71)
+    pollen = s.material('Kamakhya_Pollen',(.96,.48,.045),0,.54)
+    for flower in range(25 if principal else 11):
+        i = rng.randrange(2,sides-1)
+        j = rng.randrange(15,24)
+        px,py,pz = vertices[j*sides+i]
+        pz += (.058 if i in cloth_sides else .031)*scale
+        size = rng.uniform(.031,.054)*scale
+        for k in range(5):
+            a = math.tau*k/5+flower
+            s.ellipsoid((px+size*.65*math.cos(a),py+size*.65*math.sin(a),pz),
+                        (.72*size,.72*size,.29*size),scarlet,9,5)
+        s.ellipsoid((px,py,pz+.36*size),(.21*size,.21*size,.4*size),pollen,8,5)
     name='Kamakhya' if principal else ('Matangi' if seed==2 else 'Kamala')
     s.finish(name+'_Sacred_Stone-renderonly',(x,y,floor))
     lathe(name+'_Stone_Approach_Block-colonly',(x,y,floor),
@@ -320,11 +410,21 @@ def spring_peetha(x,y,floor,m,seed,principal=False):
     for sy in [-1,1]:
         px,py=x-.55*scale,y+sy*.75*scale
         lathe(name+'_Brass_Offering_Lamp-renderonly',(px,py,floor),
-              [(0,.11,.11),(.08,.115,.115),(.16,.06,.06),(.45,.043,.043),
-               (.48,.11,.11),(.54,.14,.14)],m['gold'],16)
+              [(0,.124,.124),(.025,.128,.128),(.04,.107,.107),(.068,.102,.102),
+               (.075,.115,.115),(.10,.081,.081),(.14,.047,.047),(.175,.061,.061),
+               (.192,.046,.046),(.33,.028,.028),(.36,.059,.059),(.38,.036,.036),
+               (.421,.05,.05),(.47,.122,.122),(.492,.135,.135),(.512,.129,.129),
+               (.52,.152,.152),(.536,.147,.147),(.53,.128,.128)],m['gold'],40)
         lamp=Sculpture()
         lamp.materials.append(m['lamp'])
-        lamp.ellipsoid((0,0,.553),(.028,.023,.083),0,13,10)
+        lamp.materials.append(m['water'])
+        lamp.ellipsoid((0,0,.528),(.128,.128,.008),1,28,8)
+        def taper(v):
+            v.x *= 1-.65*v.z/.061
+            v.x += .019*(v.z/.061)**2
+            v.y *= 1-.65*v.z/.061
+            return v
+        lamp.ellipsoid((-.08,0,.589),(.022,.023,.061),0,18,14,taper)
         lamp.finish(name+'_Oil_Flame-renderonly',(px,py,floor))
 
 
@@ -383,19 +483,33 @@ def front_relieves(floor,m):
         carved_figure(id+'_Standing_Relief',(x-.17,y,floor+.42),form,m,1.15)
         point(id,(x-.24,y,floor+1.48),(x-2.15,y,floor+.055))
 
-    for y,side in [(-5.67,'South'),(5.67,'North')]:
-        x=1.61
-        for i in range(4):
-            px=x+i*.62-1.1
-            for dx in [-.25,.25]:
-                block('Vimana_Standing_Figure_Niche_Post',(px+dx,y,floor+1.93),
-                      (.10,.28,1.41),m['trim'],.019)
-            block('Vimana_Standing_Figure_Niche_Head',(px,y,floor+2.67),
-                  (.56,.28,.15),m['trim'],.024)
-            carved_figure('Vimana_Standing_Figure_Study',(px,y+math.copysign(.20,y),floor+1.27),
-                          'shiva' if i==1 else 'royal',m,.84,0 if y<0 else math.pi)
-        point('Vimana_'+side+'_Sculptures',(x,y+math.copysign(.24,y),floor+2.02),
-              (x,y+math.copysign(2.9,y),floor+.08))
+    # Place the reliefs outside the projected face of the masonry. The survey
+    # identifies corner groups, while the order of individual bays is approximate.
+    face = 5.85*math.cos(math.pi/8)+.62+1.02/2
+    offset = 2*5.85*math.sin(math.pi/8)*.33
+    for bearing, forms in [(0,('kubera','surya')), (45,('surya','isha')),
+                           (90,('surya','guardian')), (135,('guardian','guardian')),
+                           (225,('yakshini','isha')), (270,('surya','kubera')),
+                           (315,('isha','surya'))]:
+        a = math.radians(bearing)
+        normal = Vector((math.cos(a), math.sin(a)))
+        along = Vector((-normal.y, normal.x))
+        facing = a + math.pi/2
+        for sign,form in zip((-1,1),forms):
+            center = normal*(face+.042) + along*(sign*offset)
+            backing = block('Vimana_Niche_Shadow',(center.x,center.y,floor+2.012),
+                            (1.13,.073,1.98),m['rock'],.027)
+            backing.rotation_euler.z=facing
+            pos = center+normal*.039
+            standing_panel('Vimana_'+form,(pos.x,pos.y,floor+1.095),facing,form,m)
+        for i in range(-3,4):
+            pos = normal*(face+.055)+along*(i*.174)
+            flute = block('Vimana_Raha_Vertical_Band',(pos.x,pos.y,floor+2.058),
+                          (.132,.115 if i%2 else .184,2.06),m['trim'],.028)
+            flute.rotation_euler.z=facing
+    for sign,side in [(-1,'South'),(1,'North')]:
+        point('Vimana_'+side+'_Sculptures',(offset,sign*(face+.22),floor+2.06),
+              (offset,sign*9.05,floor+.08))
 
 
 def kund(name,x,y,w,d,m,shubhagya=False):

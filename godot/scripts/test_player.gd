@@ -70,6 +70,26 @@ func run() -> void:
 	check(not player.visual_mesh.visible and player.camera_arm.spring_length == 0, "first-person hides own mesh")
 	player.toggle_camera_perspective()
 	check(player.visual_mesh.visible and is_equal_approx(player.camera_arm.spring_length, player.default_arm_length), "third-person restores rear camera")
+	var walking_fov: float = player.camera.fov
+	var pitch: float = player.pitch_angle
+	player.view_shrine(Vector3(5, 1, -6), 2.64)
+	check(player.viewing_shrine and not player.visual_mesh.visible and player.camera.fov < walking_fov, "darshan frames an unobstructed image")
+	player.view_shrine(Vector3(5, 2, -5), 2.64)
+	for pressed in [true, false]:
+		var arrow := InputEventKey.new()
+		arrow.keycode = KEY_UP
+		arrow.pressed = pressed
+		Input.parse_input_event(arrow)
+		for frame in range(3): await physics_frame
+	check(not player.viewing_shrine and player.visual_mesh.visible and is_equal_approx(player.camera.fov, walking_fov) and is_equal_approx(player.pitch_angle, pitch), "Up arrow restores walking view after two darshans")
+	player.toggle_camera_perspective()
+	player.view_shrine(Vector3(5, 1, -6), 2.64)
+	player.leave_shrine_view()
+	check(player.is_first_person and not player.visual_mesh.visible and is_equal_approx(player.camera.fov, walking_fov), "darshan preserves first-person preference")
+	player.toggle_camera_perspective()
+	player.view_shrine(Vector3(5, 1, -6), 2.64)
+	player._on_seva_triggered("prayer", "", "")
+	check(player.visual_mesh.visible and not player.viewing_shrine and player.prayer_timer > 0, "prayer reveals the devotee")
 	print("PLAYER_TEST_RESULT ", failures.size(), " failures")
 	quit(0 if failures.is_empty() else 1)
 

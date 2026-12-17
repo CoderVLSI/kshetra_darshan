@@ -217,6 +217,32 @@ def build():
     gauri((0,4.0,floor+.60))
     for sx in [-1,1]:
         create_deepam('Mangala_Deepam',(sx*.66,3.04,floor+.04),gold,flame)
+    # Decorative facing and garlands are interpretive. Preserve the low shila.
+    detail=Sculpture()
+    detail.materials.extend([gold,steel,white,red,orange])
+    for side in (-1,1):
+        for dz in (.54,1.07):
+            detail.tube([(side*1.79,-27.83+i*.37,(i+1)*top/54+dz)
+                         for i in (0,53)],.044,1,12)
+        box('Stair_Head_Post',(side*1.79,-8.22,top+.55),(.16,.22,1.1),rock,.016)
+        for i in range(8):
+            cy=-.68+i*.77
+            box('Mangala_Mosaic_Join',(side*2.042,cy,floor+1.34),(.038,.028,1.61),orange)
+            for height in (.63,1.96):
+                detail.tube([(side*2.02,cy+u,floor+height+v)
+                             for u,v in ((0,.08),(.38,0),(0,-.08),(-.38,0),(0,.08))],.015,0)
+        for height in (.55,.72,1.87,2.06):
+            box('Mangala_Mosaic_Border',(side*2.024,y,floor+height),(.055,d-.35,.04),gold,.008)
+    for height,width,depth,mat in [(.07,1.86,1.34,white),(.16,1.73,1.25,red),
+                                   (.49,1.68,1.23,gold),(.56,1.78,1.29,white)]:
+        box('Stanapitha_Stepped_Edge',(0,4.01,floor+height),(width,depth,.074),mat,.014)
+    for i in range(-5,6):
+        detail.rosette((i*.142,3.408,floor+.324),.059,0,3)
+    for i in range(31):
+        a=math.pi*i/30
+        detail.rosette((.65*math.cos(a),3.49,floor+.655+.83*math.sin(a)),
+                       .051,4 if i%4 else 2,3,6)
+    detail.finish('Mangala_Shila_Floral_Torana_And_Rails-renderonly')
     anchor('Mangala_Darshan_Landing',(0,1.92,floor+.05))
     anchor('Sanctum_Lamp_Position',(0,2.79,floor+1.69))
     anchor('Mangala_Facade_Panels_Reference',(-1.61,front-.29,floor+1.22))

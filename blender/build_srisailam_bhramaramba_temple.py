@@ -10,6 +10,7 @@ from common_geometry import clear_scene, create_deepam
 from deity_detail import Sculpture, crown_band, garland, palette
 from present_day_sites import anchor, finish, material
 from surface_detail import add_stone_detail, prepare_scene
+from srisailam_prakara import east_rajagopura, inscribed_courses, siddha_panels
 
 
 def register(id, target, landing):
@@ -213,6 +214,10 @@ def gate(name,x,y,z,w,d,height,levels,m,finish_key,angle):
                 pillar(name+'_Door_Engaged_Pilaster',px+i*jamb*.24,y+dir_y*(d/2+.03),
                        z+.67,3.86,m,rich=True)
     box(name+'_Door_Ceiling',(x,y,z+5.47),(w+.30,d+.39,.50),m['granite'],.035)
+    if name == 'East_Rajagopura':
+        east_rajagopura((x,y,z+5.69),w,d,height,levels,m)
+        rotate_objects(before,origin,angle)
+        return
     bind=height/levels
     body=m[finish_key]
     dem=m['gopura_shadow'] if finish_key=='ochre' else m['cream_shadow']
@@ -507,12 +512,7 @@ def wall_block(name,center,length,axis,m):
     for z,w,h in [(.23,1.94,.23),(.78,1.68,.17),(3.72,1.53,.11),(4.63,1.67,.16),
                   (5.06,1.79,.24)]:
         box(name+'_Horizontal_Ledge',(x,y,z),dim(length,w,h),m['trim'],.021)
-    n=int(length/3.20)
-    step=length/max(1,n)
-    for i in range(n):
-        loc=(i+.5)*step-length/2
-        px,py=(x+loc,y) if axis=='x' else (x,y+loc)
-        box(name+'_Crowning_Merlon-renderonly',(px,py,5.31),dim(step*.62,.89,.36),m['wall'],.021)
+    inscribed_courses(name,center,length,axis,m)
 
 
 def prakara(m):
@@ -524,7 +524,7 @@ def prakara(m):
             mid=(start+end)/2
             wall_block(side+'_Prakara',(mid,offset) if axis=='x' else (offset,mid),end-start,axis,m)
     for name,x,y,w,d,h,n,style,a in [
-        ('East_Rajagopura',east,-13.9,20.2,9.3,20.5,7,'ochre',math.pi/2),
+        ('East_Rajagopura',east,-13.9,20.2,9.3,20.5,5,'ochre',math.pi/2),
         ('West_Brahmaraya_Gopura',west,-17.0,17.2,8.8,15.2,5,'cream',-math.pi/2),
         ('North_Shivaji_Gopura',1.0,north,15.0,8.5,22.3,7,'cream',math.pi),
         ('South_Harihara_Gopura',-18.6,south,14.8,8.3,16.7,5,'cream',0)]:
@@ -664,6 +664,7 @@ def build():
         box(name,(cx,cy,.023),(w,d,.050),m['lawn'],.022)
     prakara(m)
     southern_panel(m)
+    siddha_panels(m,register)
 
     for name,x,y,w,d in [('North_Sala_Mandapa',15,north_y,53,5.45),
                         ('South_Sala_Mandapa',8,south_y,64,5.60),

@@ -53,36 +53,24 @@ def jogulamba_study(position):
     s.ellipsoid((-.44, -.11, .147), (.112, .105, .081), dark, 24, 14)
     s.ellipsoid((.04, -.10, .119), (.41, .11, .074), dark, 32, 15)
     s.ellipsoid((0, .037, .435), (.56, .25, .305), blue, 52, 28)
-    for i in range(-8, 9):
-        theta = .16 * i
-        s.ellipsoid((.515 * math.sin(theta), -.23 * math.cos(theta), .38 + .04 * abs(theta)),
-                    (.038, .055, .174), blue if i % 5 else silver, 16, 10)
+    from south_alankara import pleats, portrait, necklace, mala, strand
+    pleats(s,.574,.272,.153,.669,blue,silver,p['red'])
     s.ellipsoid((0, .02, .72), (.29, .175, .27), p['red'], 40, 24)
     sash = [(-.34, -.139, .51), (-.12, -.168, .64), (.14, -.164, .78), (.35, -.107, .923)]
     s.tube(sash, .056, p['yellow'], 15)
     s.tube([(x, y - .041, z + .017) for x, y, z in sash], .025, gold, 11)
 
-    def face(v):
-        if v.y < 0:
-            v.y -= .033 * math.exp(-(v.x / .034) ** 2 - ((v.z + .011) / .055) ** 2)
-            v.y -= .011 * math.exp(-((abs(v.x) - .077) / .032) ** 2 - ((v.z + .039) / .040) ** 2)
-        return v
-
-    s.ellipsoid((0, -.052, 1.044), (.145, .106, .183), dark, 68, 42, face)
-    for side in (-1, 1):
-        x = side * .066
-        s.ellipsoid((x, -.143, 1.084), (.047, .021, .027), crest, 31, 15)
-        s.ellipsoid((x, -.161, 1.085), (.031, .010, .017), silver, 28, 14)
-        s.ellipsoid((x, -.169, 1.084), (.011, .006, .011), p['eye'], 20, 10)
-        s.tube([(x + j * .018, -.153, 1.114 + .013 * (1 - (j / 2) ** 2))
-                for j in range(-2, 3)], .008, crest, 8)
-        s.rosette((side * .139, -.102, 1.001), .022, gold, p['red'], 7)
-    s.ellipsoid((0, -.149, 1.147), (.049, .014, .026), p['yellow'], 32, 16)
-    s.ellipsoid((0, -.161, 1.142), (.016, .006, .019), p['red'], 22, 12)
-    s.ellipsoid((0, -.142, .982), (.057, .017, .033), dark, 30, 15)
-    s.ellipsoid((0, -.160, .953), (.029, .012, .043), p['red'], 24, 15)
-    s.rosette((.039, -.179, 1.007), .025, gold, petals=7)
-
+    portrait(s,p,1.044,-.052,.149,.174,.116,'jogu')
+    for side in (-1,1):
+        for k in range(4):
+            line = [(side*(.153+.032*k+.044*math.sin(t*math.pi)),
+                     -.152+.008*k,1.131+.377*t+.015*k) for t in [i/24 for i in range(25)]]
+            s.tube(line,.011,relief,8)
+            for v in line[::4]:
+                s.ellipsoid(v,(.016,.017,.017),crest,10,6)
+    for i in range(-10,11):
+        t=i/10
+        s.ellipsoid((.176*t,-.132+.011*t*t,1.217-.059*t*t),(.012,.012,.016),relief,12,7)
     # A wide fan of hair and metalwork wraps the forehead and both sides.
     def fan(v):
         v.x *= .73 + .27 * min(1, max(0, (v.z + .28) / .45))
@@ -142,13 +130,15 @@ def jogulamba_study(position):
     for side in (-1, 1):
         s.ellipsoid((side * .045, .026, 1.738), (.026, .023, .024), silver, 20, 12)
         s.ellipsoid((side * .65, .068, .998), (.055, .051, .11), silver, 24, 16)
-    for low, width, y in [(.755, .158, -.199), (.646, .205, -.213), (.545, .258, -.194)]:
-        s.tube([(-width, y + .044, .916), (-width * .61, y, low + .065),
-                (0, y - .012, low), (width * .61, y, low + .065),
-                (width, y + .044, .916)], .015, gold, 10)
-        s.rosette((0, y - .023, low), .047, gold, p['red'], 10)
-    garland(s, p, .446, 1.06, .64, -.323, 95)
-    garland(s, p, .483, 1.06, .67, -.296, 102)
+    for i in range(3):
+        necklace(s,p,.155+i*.041,.897,.762-.096*i,-.216-.041*i,gold)
+    for side in (-1,1):
+        for k in range(9):
+            s.rosette((side*.65,.062,.235+k*.08),.039,silver,None,7)
+        strand(s,lambda t:(side*(.348+.091*t),-.149-.156*t,1.337-.385*t),.046,12,
+               [p['red'],p['white'],p['yellow']],33)
+    mala(s,.395,1.094,.393,-.361,.049,[p['yellow'],p['white'],p['white'],p['red']],23)
+    mala(s,.498,1.162,.271,-.353,.06,[p['white'],p['white'],p['red'],p['yellow']],12)
     idol = s.finish('Deity_Jogulamba', position, 1.12)
     idol.rotation_euler.z = math.pi / 2
 

@@ -39,10 +39,19 @@ func run() -> void:
 			if not destination.available:
 				unavailable.append(destination.label)
 				continue
+			var identity = registry.get_node_or_null("ShrineIdentity_" + str(destination.id).validate_node_name())
+			check(identity != null and identity.has_node("ShrineLabel") and not destination.label.is_empty() and not destination.tradition.is_empty(), id + ": identity " + destination.id)
 			var success: bool = registry.teleport_to(destination.id)
 			check(success, id + ": teleport " + destination.label)
 			for frame in range(12):
 				await physics_frame
+			if destination.kind == "main":
+				check(not destination.deity.is_empty() and world.player.viewing_shrine, id + ": missing main darshan " + destination.id)
+			if world.player.viewing_shrine:
+				check(world.hud.shrine_caption.visible and world.hud.shrine_name.text == destination.label and not world.hud.shrine_tradition.text.is_empty(), id + ": caption " + destination.id)
+				check(not world.player.visual_mesh.visible, id + ": avatar blocks " + destination.id)
+			else:
+				check(not world.hud.shrine_caption.visible, id + ": previous caption visible at " + destination.id)
 			if not world.player.is_on_floor():
 				print("UNSETTLED ", id, " ", destination.label, " landing=", destination.position, " current=", world.player.global_position, " velocity=", world.player.velocity)
 			check(world.player.is_on_floor(), id + ": grounded at " + destination.label)

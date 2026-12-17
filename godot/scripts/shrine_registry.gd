@@ -33,9 +33,11 @@ func _process(delta: float) -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
 	var nearby: Array[Dictionary] = []
 	for identity in _identity_labels:
+		identity["group"].visible = false
+		if _player.viewing_shrine:
+			continue
 		var distance: float = _player.global_position.distance_to(identity["target"])
 		identity["distance"] = distance
-		identity["group"].visible = false
 		if camera and not camera.is_position_in_frustum(identity["group"].global_position):
 			continue
 		if distance < identity["label_distance"]:
@@ -109,7 +111,12 @@ func teleport_to(id: String) -> bool:
 			_player.look_at(target, Vector3.UP)
 		_player.rotation.x = 0.0
 		_player.rotation.z = 0.0
-		if destination.get("focus_height", false):
+		var sacred_image: bool = destination.kind in ["main", "subsidiary"] and not destination.deity.is_empty()
+		if destination.framed_view or (sacred_image and destination.form != "unknown") or destination.form in ["relief", "votive_offering"]:
+			_player.view_shrine(destination.target + Vector3.UP * destination.view_offset_y, destination.view_height)
+		else:
+			_player.leave_shrine_view()
+		if not _player.viewing_shrine and destination.get("focus_height", false):
 			_player.call("focus_destination_height", destination["target"])
 		_last_teleport_id = id
 		_label_tick = 0.0
@@ -245,6 +252,9 @@ func _populate() -> void:
 			"artwork_status": artwork,
 			"available": available,
 			"focus_height": bool(entry.get("focus_height", false)),
+			"view_height": float(entry.get("view_height", 2.64)),
+			"view_offset_y": float(entry.get("view_offset_y", 0.0)),
+			"framed_view": bool(entry.get("framed_view", false)),
 		}
 		_destinations.append(destination)
 		if status != "location_unverified":
@@ -625,7 +635,7 @@ func _tradition_context(entry: Dictionary) -> String:
 	var form := str(entry.get("form", "unknown"))
 	var role := "Main sanctuary" if entry.get("kind", "") == "main" else "In-complex shrine"
 	if entry.get("kind", "") == "heritage":
-		return "Historic site / tradition reference\nSee the documented monument identity and source notes."
+		return "Temple heritage"
 	var context: Dictionary = {
 		"devi": "Shakta tradition • Goddess worship",
 		"linga": "Shaiva tradition • Shiva linga",
@@ -638,6 +648,11 @@ func _tradition_context(entry: Dictionary) -> String:
 		"nandi": "Nandi • Shiva's sacred bull",
 		"navagraha": "Navagraha • Nine planetary deities",
 		"acharya": "Acharya tradition • Teacher shrine",
+		"shaiva": "Shaiva tradition • Devotion to Shiva",
+		"hanuman": "Hanuman worship • Devotion to Rama",
+		"murugan": "Murugan worship • Skanda",
+		"skanda": "Kumara worship • Skanda",
+		"dattatreya": "Datta tradition • Dattatreya worship",
 		"cradle": "Sacred cradle • Non-figurative worship",
 		"flame": "Sacred flame • Non-figurative worship",
 		"sacred_symbol": "Sacred form • See the sourced tradition notes",

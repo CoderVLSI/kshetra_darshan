@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+signal shrine_view_ended
+
 ## PlayerController
 ## Authentic Hindu devotee character with traditional dhoti, gold zari border,
 ## yajnopavita (sacred thread), saffron angavastram, and forehead tilak.
@@ -21,6 +23,9 @@ extends CharacterBody3D
 @onready var aarti_particles: CPUParticles3D = $AartiParticles
 
 var is_first_person: bool = false
+var viewing_shrine := false
+var walking_pitch := 0.0
+@onready var walking_fov: float = camera.fov
 var default_arm_length: float = 3.8
 var pitch_angle: float = 0.0
 
@@ -149,6 +154,7 @@ func _physics_process(delta: float) -> void:
 	
 	var controls_enabled = not _modal_is_open() and (GameManager.mobile_mode or Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED)
 	if controls_enabled and is_on_floor() and Input.is_action_just_pressed("jump") and pranam_timer <= 0.0:
+		leave_shrine_view()
 		velocity.y = jump_velocity
 		prayer_timer = 0.0
 	# Movement input
@@ -170,6 +176,7 @@ func _physics_process(delta: float) -> void:
 		input_dir = Vector2.ZERO
 	input_dir = input_dir.limit_length(1.0)
 	if input_dir.length_squared() > 0.01:
+		leave_shrine_view()
 		prayer_timer = 0.0
 
 	
@@ -350,20 +357,41 @@ func _set_view_pitch(value: float) -> void:
 		camera_arm.rotation.x = pitch_angle
 
 func toggle_camera_perspective() -> void:
+	if viewing_shrine:
+		is_first_person = false
+		leave_shrine_view()
+		return
 	is_first_person = not is_first_person
-	if camera_arm:
-		if is_first_person:
-			camera_arm.spring_length = 0.0
-			camera_arm.position = Vector3(0, 1.65, 0)
-			if visual_mesh:
-				visual_mesh.visible = false
-		else:
-			camera_arm.spring_length = default_arm_length
-			camera_arm.position = Vector3(0, 1.5, 0)
-			if visual_mesh:
-				visual_mesh.visible = true
+	_apply_camera_mode()
+
+func _apply_camera_mode() -> void:
+	var eye_level := is_first_person or viewing_shrine
+	camera_arm.spring_length = 0.0 if eye_level else default_arm_length
+	camera_arm.position.y = 1.65 if eye_level else 1.5
+	visual_mesh.visible = not eye_level
+
+func view_shrine(target: Vector3, view_height: float) -> void:
+	if not viewing_shrine:
+		walking_pitch = pitch_angle
+	viewing_shrine = true
+	_apply_camera_mode()
+	focus_destination_height(target)
+	# Frame a human-scale image from the authored landing without stepping
+	# through a doorway or moving the camera inside a sculpture.
+	var distance := camera_arm.global_position.distance_to(target)
+	camera.fov = clampf(rad_to_deg(2.0 * atan2(view_height * .5, distance)), 39.0, walking_fov)
+
+func leave_shrine_view() -> void:
+	if not viewing_shrine:
+		return
+	viewing_shrine = false
+	camera.fov = walking_fov
+	_set_view_pitch(walking_pitch)
+	_apply_camera_mode()
+	shrine_view_ended.emit()
 
 func _on_seva_triggered(action_name: String, _title: String, _msg: String) -> void:
+	leave_shrine_view()
 	match action_name:
 		"prayer":
 			prayer_timer = 3.5

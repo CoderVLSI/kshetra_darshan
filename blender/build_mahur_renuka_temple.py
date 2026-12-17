@@ -31,6 +31,11 @@ from deity_detail import renuka_face
 
 def export_temple_glb(filepath, apply_modifiers=True):
     """Export scene as GLB compatible with Blender 5.3."""
+    if globals().get('DEFER_GLB_EXPORT'):
+        return
+    from surface_detail import prepare_scene
+    bpy.context.view_layer.update()
+    prepare_scene()
     bpy.ops.export_scene.gltf(
         filepath=filepath,
         export_format='GLB',
@@ -241,6 +246,8 @@ def build_mahur_renuka():
     # Worship is from the Sabha Mandapa through the silver-clad doorway.
     create_platform("Renuka_Altar_Platform", (0,4.52,.5),
                     size=(1.82,.94,.25), mat=mat_hill_rock)
+    from west_sanctum_relief import renuka_relief
+    renuka_relief((0,4.28,.68))
     renuka_face("Deity_Renuka", (0,4.28,.68))
     marker("Renuka_Darshan_Landing", (0,.34,.55))
 

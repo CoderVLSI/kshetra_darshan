@@ -141,6 +141,7 @@ func _on_temple_changed(new_id: String) -> void:
 	load_temple(new_id)
 
 func load_temple(temple_id: String) -> void:
+	player.leave_shrine_view()
 	# Clear previous model
 	if model_instance != null and is_instance_valid(model_instance):
 		# Remove physics bodies immediately before placing the next model.
@@ -222,7 +223,30 @@ func load_temple(temple_id: String) -> void:
 	shrine_registry = load("res://scripts/shrine_registry.gd").new()
 	shrine_registry.name = "ShrineRegistry"
 	add_child(shrine_registry)
+	shrine_registry.destination_selected.connect(hud.show_destination)
+	shrine_registry.destination_selected.connect(_light_darshan)
 	shrine_registry.setup(temple_id, model_instance, player)
+
+func _light_darshan(destination: Dictionary) -> void:
+	if not player.viewing_shrine or destination.form == "unknown":
+		return
+	var fill := sanctum_lights.get_node_or_null("DarshanBounce") as OmniLight3D
+	if not fill:
+		fill = OmniLight3D.new()
+		fill.name = "DarshanBounce"
+		fill.light_color = Color(.99, .861, .712)
+		fill.light_specular = .30
+		fill.omni_range = 3.4
+		fill.omni_attenuation = 1.35
+		sanctum_lights.add_child(fill)
+		player.shrine_view_ended.connect(fill.hide)
+	# A side light brings out recessed carving and eye detail in dark bays.
+	var basis_view := player.global_basis
+	fill.global_position = destination.target + basis_view * Vector3(-.69, .72, 1.05)
+	fill.light_energy = .75 if destination.form in ["sacred_symbol", "linga"] else .46
+	if destination.form == "relief":
+		fill.light_energy = 1.15
+	fill.show()
 
 func generate_mesh_collisions(root: Node) -> void:
 	if root is MeshInstance3D:

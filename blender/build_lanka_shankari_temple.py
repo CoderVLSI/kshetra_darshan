@@ -15,6 +15,7 @@ from deity_detail import Sculpture, palette
 from koneswaram_bronzes import nayanmar_gallery, vasantha_mandapam
 from koneswaram_circuit import secondary_circuit
 from koneswaram_cliff import lookout
+from koneswaram_rear_court import rear_court
 from koneswaram_sanctuary import sanctuary
 from present_day_sites import anchor, box, cylinder, finish, linga, material
 
@@ -585,6 +586,7 @@ def build_koneswaram():
     altar_bay("Murugan",10.7,15.9,upper,rock,gold)
     create_hanging_bell("Ghanta",(-6.8,-4.1,upper+2.82),mat_brass=gold,scale=.78)
     anchor("Shankari_Tradition_Anchor",(-10.9,10.4,upper+1.15))
+    rear_court(upper, stone, stucco, red)
 
     # A visitor terrace follows the cleft, with the photographed display of
     # the standing prayer statue in its own screened enclosure.

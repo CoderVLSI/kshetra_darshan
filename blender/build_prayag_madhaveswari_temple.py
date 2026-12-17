@@ -180,6 +180,34 @@ def cradle(z, silver, steel, stone, plum, cloth, dark, rng):
         a, r = rng.random()*math.tau, rng.uniform(.56,1.66)
         s.ellipsoid((r*math.cos(a),.24+r*math.sin(a),.597),
                     (.017,.028,.009),p['yellow'] if i%2 else p['red'],8,6)
+    # Jagran sanctum view in research/2026-11-16/deity_assets. Strings of
+    # marigolds outline a rectangle, with a long suspended brocade cover inside.
+    silk=s.material('Alopi_Madder_Silk',(.51,.018,.032),.11,.37)
+    for i in range(-4,5):
+        x=i*.055
+        front=.054+.045*math.cos(i*2.14)
+        s.tube([(x,front,2.12),(x*.96,front-.01,2.46),
+                (x*.83,front+.01,2.78),(x*.34,.19,2.95)],.034,silk,10)
+        if i%2==0:
+            for h in (2.28,2.52,2.73):
+                s.rosette((x*(1-.24*(h-2.12)),front-.036,h),.029,p['gold'],silk,6)
+    frame=[(-1.38,-.80),(1.38,-.80),(1.38,1.28),(-1.38,1.28)]
+    for k,(x,y) in enumerate(frame):
+        u,v=frame[(k+1)%4]
+        s.tube([(x,y,.585),(x,y,3.68)],.019,p['silver'])
+        for j in range(45):
+            t=j/44
+            tint=p['orange'] if (j//3)%3 else p['yellow']
+            s.ellipsoid((x,y,.64+2.36*t),(.064,.066,.058),tint,9,6)
+            for row in (0,1):
+                s.ellipsoid((x+(u-x)*t,y+(v-y)*t,3.03-.19*math.sin(math.pi*t)-row*.073),
+                            (.070,.064,.063),tint if not row else p['orange'],9,6)
+        for j in range(1,8):
+            t=j/8
+            px,py=x+(u-x)*t,y+(v-y)*t
+            s.tube([(px,py,2.88),(px,py,3.72)],.006,p['gold'])
+            for h in range(5):
+                s.ellipsoid((px,py,3.06+h*.129),(.022,.022,.032),silk,8,5)
     s.finish('Alopi_Marigold_Offerings-renderonly',(0,0,z))
     # Stainless steel rail surrounds three sides of the open darshan approach.
     for px in [-1.96,1.96]:

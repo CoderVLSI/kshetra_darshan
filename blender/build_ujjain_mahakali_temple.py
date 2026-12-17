@@ -255,6 +255,8 @@ def yantra_mural(x,y,z,m):
 def sacred_mask(tag,x,y,z,scale,m,secondary=False):
     def p(d,l,h):
         return x+d*scale,y+l*scale,z+h*scale
+    from west_sanctum_relief import harsiddhi_relief
+    harsiddhi_relief(tag,(x,y,z),scale)
     face=m["sindoor"] if not secondary else m["sindoor_dark"]
     for name,pos,dims,material in (
         ("Face",p(.02,0,.01),(.22,.43,.49),face),
@@ -267,16 +269,11 @@ def sacred_mask(tag,x,y,z,scale,m,secondary=False):
     for side in (-1,1):
         yy=side*.185
         bulb(tag+"_Almond_Eye",p(.221,yy,.043),(.054*scale,.135*scale,.055*scale),m["ink"])
-        bulb(tag+"_White_Eye",p(.262,yy,.041),(.027*scale,.103*scale,.028*scale),m["parchment"])
-        bulb(tag+"_Pupil",p(.287,yy,.040),(.024*scale,.033*scale,.032*scale),m["ink"])
-        bulb(tag+"_Catchlight",p(.306,yy-.009,.053),(.009*scale,.011*scale,.010*scale),m["parchment"])
-        pts=[p(.219,side*(.078+k*.026),.126+.037*math.sin(k*math.pi/7)) for k in range(8)]
-        carving_line(tag+"_Arched_Brow",pts,.016*scale,m["ink"])
         bulb(tag+"_Ear_Ornament",p(.119,side*.468,.013),(.09*scale,.061*scale,.118*scale),m["silver"])
-    carving_line(tag+"_Upper_Lip",[p(.218,-.174,-.21),p(.257,-.055,-.202),p(.267,0,-.216),
-                                  p(.257,.055,-.201),p(.218,.167,-.207)],.026*scale,m["vermilion"])
-    carving_line(tag+"_Lower_Lip",[p(.219,-.139,-.228),p(.254,0,-.258),p(.218,.130,-.231)],.023*scale,m["vermilion"])
-    ring_points=[p(.277,-.088+.070*math.cos(j*math.tau/28),-.139+.067*math.sin(j*math.tau/28)) for j in range(29)]
+    carving_line(tag+"_Upper_Lip",[p(.263,-.174,-.21),p(.301,-.055,-.202),p(.299,0,-.216),
+                                  p(.301,.055,-.201),p(.263,.167,-.207)],.026*scale,m["vermilion"])
+    carving_line(tag+"_Lower_Lip",[p(.272,-.139,-.228),p(.308,0,-.258),p(.272,.130,-.231)],.023*scale,m["vermilion"])
+    ring_points=[p(.339,-.088+.070*math.cos(j*math.tau/28),-.139+.067*math.sin(j*math.tau/28)) for j in range(29)]
     carving_line(tag+"_Nose_Ring",ring_points,.015*scale,m["brass"])
     for row in range(3):
         for i in range(27):
@@ -648,6 +645,11 @@ def build():
             obj.matrix_world=orientation @ obj.matrix_world
     path=os.path.join(os.path.dirname(os.path.dirname(__file__)),"godot","assets","models",
                       "ujjain_mahakali_kshetra_full.glb")
+    if globals().get('DEFER_GLB_EXPORT'):
+        return
+    from surface_detail import prepare_scene
+    bpy.context.view_layer.update()
+    prepare_scene()
     bpy.ops.export_scene.gltf(filepath=path,export_format="GLB",export_apply=True,export_yup=True,
                               export_materials="EXPORT",export_cameras=False,export_lights=False)
     print("Exported Harsiddhi precinct",path,flush=True)

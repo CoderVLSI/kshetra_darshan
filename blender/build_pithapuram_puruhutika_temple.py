@@ -345,30 +345,42 @@ def create_puruhutika_deity(name, location, stone, gold, red):
     oval("Waist", 0, 0, .59, .24, .17, .22, silk)
     oval("Shoulders", 0, .008, .85, .27, .169, .22, stone)
     oval("SilkBodice", 0, -.082, .76, .237, .118, .24, red)
-    for index in range(-6, 7):
-        angle = index * .15
-        oval("PleatedBorder", .40 * math.sin(angle), -.23 * math.cos(angle), .36,
-             .033, .061, .146, gold if index % 3 == 0 else silk, angle * -.63)
-
-    oval("Hair", 0, .020, 1.145, .155, .123, .183, stone)
-    oval("Face", 0, -.055, 1.13, .118, .108, .139, stone)
-    oval("Cheeks", 0, -.094, 1.094, .109, .072, .064, stone)
-    oval("Chin", 0, -.091, 1.052, .073, .067, .060, stone)
-    oval("NoseBridge", 0, -.162, 1.124, .026, .046, .047, stone)
-    oval("NoseTip", 0, -.186, 1.105, .023, .026, .018, stone)
-    oval("Mouth", 0, -.151, 1.073, .044, .016, .006, red)
-    oval("Bindi", 0, -.151, 1.172, .011, .009, .015, red)
-    for side in (-1, 1):
-        oval("PaintedEye", side * .052, -.149, 1.139, .033, .010, .012, gold)
-        oval("Pupil", side * .053, -.157, 1.138, .013, .004, .010, stone)
-        oval("Brow", side * .052, -.144, 1.157, .035, .013, .006, stone, side * .14)
-        oval("Earring", side * .144, -.052, 1.08, .043, .034, .061, silver)
-    for index, radius in enumerate((.145, .149, .12, .107, .085, .062, .040)):
-        oval("KiritamTier", 0, -.015, 1.248 + index * .039,
-             radius, radius * .69, .035, silver)
-    for index in range(5):
-        oval("KiritamJewelledCrest", 0, -.111 + index * .009, 1.261 + index * .043,
-             .020, .015, .017, red if index % 2 == 0 else gold)
+    from deity_detail import Sculpture, palette
+    from south_alankara import pleats, portrait, crown, necklace, mala, strand, fabric
+    figure = Sculpture()
+    p = palette(figure)
+    violet = figure.material('Puruhutika_VioletBrocade',(.21,.044,.291),.17,.49)
+    rose = figure.material('Puruhutika_Rose',(.78,.145,.31),0,.64)
+    pearl = figure.material('Puruhutika_Pearl',(.81,.76,.61),.33,.31)
+    pleats(figure,.501,.314,.099,.602,violet,p['gold'],rose)
+    oval("Hair",0,.02,1.145,.155,.123,.183,stone)
+    portrait(figure,p,1.13,-.062,.132,.148,.114,'puru')
+    crown(figure,p,1.222,.15,.24,p['silver'])
+    for i in range(4):
+        necklace(figure,p,.17+i*.021,.992,.893-.092*i,-.217-.022*i,pearl if i%2 else p['gold'])
+    for side in (-1,1):
+        def shawl(u,v):
+            return (side*(.439+.137*v+.043*u),-.034-.028*math.cos(v*17)+.1*(1-u),
+                    1.469-.913*u-.05*v+.026*math.cos(12*v)*u)
+        fabric(figure,36,28,shawl,lambda i,j: p['gold'] if j in (2,4,31,33,35) or i%7==0
+               else violet if j>30 else rose)
+        for i in range(2):
+            strand(figure,lambda t:(side*(.062+.35*t),.015,
+                   1.458-.105*i-.155*math.sin(t*math.pi*.82)),.017,37,[pearl],3)
+    mala(figure,.264,1.078,.515,-.309,.044,[p['white'],pearl],11)
+    mala(figure,.365,1.146,.412,-.381,.048,[rose,p['red'],p['white'],p['white']],76)
+    for k in range(4):
+        mala(figure,.433,.507+.038*k,.171+.063*k,-.417+.015*k,.043,
+             [p['yellow'] if k==3 else p['white']],k+8)
+    for band in range(3):
+        rx=.525+.018*band
+        rz=.697+.018*band
+        rim=[(rx*math.cos(math.pi*i/80),.205,.83+rz*math.sin(math.pi*i/80)) for i in range(81)]
+        figure.tube([(rx,.205,.156)]+rim+[(-rx,.205,.156)],.018,p['gold'],10)
+        if band==1:
+            for x1,y1,z1 in rim[::4]:
+                figure.rosette((x1,y1-.023,z1),.042,p['gold'],None,7)
+    parts.append(figure.finish('Puruhutika_Festival_Alankara',location))
 
     # The image faces south. Its right side is at negative X in the front view.
     for side in (-1, 1):
@@ -390,18 +402,6 @@ def create_puruhutika_deity(name, location, stone, gold, red):
     oval("KamalaCenter", .45, -.109, 1.203, .024, .015, .026, gold)
     oval("MadhuPatraBase", .32, -.268, .636, .071, .049, .020, gold)
     oval("MadhuPatraDish", .32, -.268, .652, .078, .056, .015, silver)
-
-    bead_arc("ChestNecklace", (0, -.189, .94), .16, .34, silver, .017, 34, math.pi, 2 * math.pi)
-    for band in range(3):
-        bead_arc("SilverPrabhavali", (0, .205 + band * .013, .83), .525 + band * .018,
-                 .697 + band * .018, silver, .026, 52, 0, math.pi)
-    for side in (-1, 1):
-        limb("PrabhavaliColumn", (side * .55, .204, .21), (side * .55, .204, .83), .036, silver)
-    bead_arc("FlowerGarland", (0, -.055, .96), .485, .61, jasmine, .033, 62, math.pi, 2 * math.pi)
-    for i in range(10):
-        angle = math.pi + i * math.pi / 9
-        oval("PinkGarlandAccent", .48 * math.cos(angle), -.082, .96 + .61 * math.sin(angle),
-             .034, .026, .031, pink)
 
     bpy.ops.object.select_all(action='DESELECT')
     for part in parts:

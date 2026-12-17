@@ -295,6 +295,8 @@ def biraja_darshan(x,y,z,m):
         faces=[(i,i+1,i+1+stride,i+stride) for i in range(rows*stride) if (i+1)%stride]
         return add_mesh("Cloth_Biraja_"+name,vertices,faces,material,True)
 
+    from west_sanctum_relief import biraja_relief
+    biraja_relief((x,y,z))
     gold=m["brass"]
     silver=m["darshan_silver"]
     black=m["darshan_black"]
@@ -568,6 +570,7 @@ def isanesvara(x,y,m):
 
 
 def bagalamukhi(x,y,m):
+    from west_sanctum_relief import bagala_panel
     top=.69
     floor("Bagalamukhi_Stair_Platform",x-2.68,x+3.52,y-2.70,y+2.70,top,m["dark"],top)
     steps("Bagalamukhi_Treads",x+4.89,y,0,top,5,.274,3.45,m["stone"])
@@ -588,14 +591,15 @@ def bagalamukhi(x,y,m):
             yy=y+side*.89
             z=top+.31+panel*.40
             box("Mahavidya_Carved_Door_Panel",(x+2.23,yy,z),(.12,.31,.33),m["wood"],.016)
-            bulb("Mahavidya_Panel_Figure",(x+2.30,yy,z+.02),(.035,.074,.123),m["ochre"])
-            bulb("Mahavidya_Panel_Head",(x+2.33,yy,z+.094),(.035,.038,.042),m["ochre"])
+            bagala_panel((x+2.261,yy,z-.123),"Mahavidya_Panel_Figure",panel+(5 if side>0 else 0),True)
     landmark("bagalamukhi",(x+2.72,y,2.46),(x+8.45,y,0))
     landmark("mahavidya_door",(x+2.30,y+.91,2.08),(x+3.15,y,.69))
     # The installed mūrti is concealed in the visit photographs. Leave that
     # identity distinct from the adjacent documented relief studies.
     for offset,key in ((-2.02,"mahamaya"),(-.73,"mahakali"),(1.31,"kapalabhairava")):
-        relief("Bagalamukhi_Wall_"+key,x-2.52,y+offset,.94,m["dark"],m,shape="seated",face=-1)
+        name="Bagalamukhi_Wall_"+key
+        box(name+"_Stone",(x-2.52,y+offset,1.30),(.18,.76,.95),m["dark"],.046)
+        bagala_panel((x-2.52,y+offset,.94),name+"_Carved",("mahamaya","mahakali","kapalabhairava").index(key))
         landmark(key,(x-2.68,y+offset,1.46),(x-3.86,y+offset,0))
 
 
@@ -1215,6 +1219,11 @@ def build():
             obj.matrix_world=true_north @ obj.matrix_world
     path=os.path.join(os.path.dirname(os.path.dirname(__file__)),"godot","assets","models",
                       "jajpur_biraja_kshetra_full.glb")
+    if globals().get('DEFER_GLB_EXPORT'):
+        return
+    from surface_detail import prepare_scene
+    bpy.context.view_layer.update()
+    prepare_scene()
     bpy.ops.export_scene.gltf(filepath=path,export_format="GLB",export_apply=True,
                               export_yup=True,export_materials="EXPORT",
                               export_cameras=False,export_lights=False)

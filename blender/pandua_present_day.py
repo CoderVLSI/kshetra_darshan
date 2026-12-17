@@ -205,6 +205,20 @@ def mosque(brick, light_brick, stone, worn, grass):
                  14:3.96,15:4.25,16:4.31,17:4.23,18:4.19,19:3.89,20:3.5}
     front_detail = Sculpture()
     front_detail.materials.append(light_brick)
+    # ASI Kolkata's elevated plate shows an uneven broken crest. The
+    # individual surviving bricks and arch joints are a masonry study.
+    fired=material('Pandua_Fired_Clay',(.36,.103,.054))
+    front_detail.materials.extend([brick,fired])
+    erosion=random.Random(1308)
+
+    def exposed_brick(profile, tint, thickness, back=-.02):
+        first=len(front_detail.vertices)
+        for offset in (back,thickness):
+            front_detail.vertices.extend([(EAST+.44+offset,py,pz) for py,pz in profile])
+        for indices in [(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)]:
+            front_detail.faces.append(tuple(first+j for j in indices))
+            front_detail.face_materials.append(tint)
+
     for i in range(21):
         y = (i-10)*PITCH
         if i in survivors:
@@ -213,12 +227,28 @@ def mosque(brick, light_brick, stone, worn, grass):
             arch('Bari_Masjid_East_Ruined_Arcade',EAST,y,2.40,.88,spring,rise,(top,top-.12),brick)
             box('Bari_Masjid_East_Arcade_Jamb',(EAST,y+PITCH*.50,top/2),(.88,.91,top),brick,.035)
             arch_ribbon(front_detail,(EAST+.457,y),2.49,spring,rise+.09,.036,0)
+            for j in range(26):
+                wedge=[]
+                for outer,k in [(0,j+.05),(0,j+.95),(1,j+.95),(1,j+.05)]:
+                    t=k/13-1
+                    wedge.append((y+t*(1.25+.195*outer),
+                                  spring+(rise+.105+.19*outer)*(1-abs(t)**1.32)**.66))
+                exposed_brick(wedge,erosion.choice([0,1,2,2]),erosion.uniform(.046,.076))
+            for j in range(12):
+                u=y-PITCH/2+j*PITCH/12
+                h=top-.12*j/12
+                for row in range(erosion.randrange(4)):
+                    b=h+.095*row
+                    exposed_brick([(u,b-.02),(u+.26,b-.025),(u+.26,b+.085),(u,b+.09)],
+                                  erosion.randrange(3),erosion.uniform(.02,.064),back=-.83)
         elif i in [2,4,10,13]:
             box('Bari_Masjid_East_Broken_Pier',(EAST,y+1.53,.62),(.82,.87,1.24),brick,.094)
         if i in (0,5,14):
             box('Bari_Masjid_East_Arcade_End',(EAST,y-PITCH*.50,survivors[i]/2),
                 (.88,.92,survivors[i]),brick,.035)
-    front_detail.finish('Bari_Masjid_East_Arcade_OrnamentDetail')
+    arcade=front_detail.finish('Bari_Masjid_East_Arcade_OrnamentDetail')
+    for face in arcade.data.polygons:
+        face.use_smooth=False
     for sign in [-1,1]:
         y = sign*(LENGTH/2-.42)
         before = set(bpy.context.scene.objects)

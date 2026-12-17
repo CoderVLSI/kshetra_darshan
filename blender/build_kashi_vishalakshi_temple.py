@@ -150,42 +150,89 @@ def figure(name, position, form, scale=1, relief=False):
     return s.finish(name,position,scale)
 
 
+def floral_loop(s, rng, points, radius, colors):
+    """Set tight clusters of individual blossoms on a continuous garland core."""
+    s.tube(points, radius*.77, colors[0], 10)
+    for i, (x,y,z) in enumerate(points):
+        color = colors[(i//6) % len(colors)]
+        for petal in range(5):
+            angle = petal*math.tau/5 + i*.77
+            r = radius*rng.uniform(.45,.77)
+            s.ellipsoid((x+r*math.cos(angle),y-.45*radius+rng.uniform(-.011,.011),
+                         z+r*math.sin(angle)), (radius*.51,radius*.53,radius*.48), color, 7, 4)
+
+
 def decorated_darshan(position):
+    # VKM's Thati survey, printed page 65. The cloth and flowers cover the body.
     s = Sculpture()
     p = palette(s)
-    s.ellipsoid((0,.022,.75),(.281,.131,.479),p['red'],40,28)
-    s.ellipsoid((0,-.069,1.176),(.138,.106,.118),p['black'],42,26)
-    # The flower-covered mantle continues to the platform in the field photo.
-    for fold in range(13):
-        t=(fold-6)/6
-        s.tube([(t*.19,-.041,.81),(t*.225,-.101,.48),(t*.29,-.173,.19),
-                (t*.36,-.277,.044)],.044,p['red'],12)
-        s.tube([(t*.29,-.208,.19),(t*.36,-.316,.049)],
-               .007,p['gold'] if fold%3==0 else p['orange'],8)
-    for side in [-1,1]:
-        s.ellipsoid((side*.054,-.164,1.195),(.046,.015,.028),p['eye'],24,12)
-        s.ellipsoid((side*.054,-.178,1.195),(.018,.009,.018),p['black'],20,10)
-        s.tube([(side*.082,-.163,1.24),(side*.059,-.172,1.250),(side*.026,-.165,1.234)],
-               .013,p['orange'],10)
-    s.ellipsoid((0,-.175,1.242),(.014,.014,.016),p['red'])
-    for i in range(5):
-        z=1.276+i*.066
-        s.ellipsoid((0,-.002,z),(.148-i*.017,.095-i*.009,.058),p['red'] if i%2==0 else p['white'],30,14)
-        for n in range(12):
-            a=n*math.tau/12
-            s.ellipsoid((.134*math.cos(a)*(1-i*.095),-.008+.082*math.sin(a),z),
-                        (.029,.028,.025),p['red'] if i%2==0 else p['white'],9,7)
-    for j in range(5):
-        garland(s,p,.212+j*.036,1.22-j*.031,.40+j*.064,-.15+j*.006,56)
-    for side in [-1,1]:
-        for i in range(15):
-            a=i/14
-            s.ellipsoid((side*(.31-.14*a),-.11,.90-a*.50),
-                        (.045,.037,.081),p['green'],16,10)
+    rng = random.Random(865)
+    rose = s.material("Vishalakshi_Damask_Roses",(.42,.005,.078),0,.81)
+    ruby = s.material("Vishalakshi_Silk_Pleats",(.28,.009,.033),.09,.49)
+    leaf = s.material("Vishalakshi_Leaf_Offerings",(.063,.198,.043),0,.76)
+    brocade = s.material("Vishalakshi_Brocade",(.61,.29,.081),.57,.38)
+    s.ellipsoid((0,.01,.74),(.303,.189,.484),ruby,40,28)
+    # A broad drape spreads down the dais, with gold-threaded, scalloped hem.
+    for i in range(15):
+        t = (i-7)/7
+        y = -.39 + .035*math.cos(i*1.9)
+        fold = [(t*.16,-.082,.88),(t*.243,-.153,.50),(t*.31,-.216,.26),
+                (t*.375,y,.11),(t*.455,y-.18,.049)]
+        s.tube(fold,.050,ruby if i%3 else p['red'],10)
+        s.tube([(t*.375,y-.007,.157),(t*.455,y-.18,.097)],.009,brocade,7)
+        for k in range(4):
+            s.ellipsoid((t*(.375+k*.02), y-.05*k, .166-k*.018),(.009,.008,.008),brocade,7,4)
+
+    # The photographed black face has a broad ochre mark across its brow,
+    # horizontally elongated eyes, a central bindi and a small projecting nose.
+    def profile(v):
+        if v.y < 0:
+            v.x *= 1.0 + min(0,v.z)*1.65
+            v.y -= .018*math.exp(-((v.x/.021)**2 + ((v.z+.013)/.052)**2))
+        return v
+    s.ellipsoid((0,-.09,1.174),(.126,.106,.121),p['black'],64,44,profile)
+    s.ellipsoid((0,-.189,1.154),(.018,.022,.018),p['black'],18,10)
+    for side in (-1,1):
+        lid = []
+        for i in range(17):
+            t = i/16
+            x = side*(.014+.085*t)
+            y = -.203+.035*t*t
+            z = 1.189+.006*t
+            bulge = math.sin(math.pi*t)**.72
+            lid.append((x,y,z+.018*bulge))
+            s.ellipsoid((x,y,z),(.006,.006,.003+.013*bulge),p['eye'],9,6)
+        s.tube(lid,.0038,p['black'],7)
+        s.ellipsoid((side*.054,-.202,1.191),(.012,.007,.013),p['black'],14,10)
+        s.ellipsoid((side*.051,-.209,1.196),(.003,.002,.003),p['eye'],8,5)
+        s.tube([(side*.091,-.144,1.225),(side*.057,-.175,1.237),
+                (side*.026,-.181,1.231),(0,-.18,1.226)],.018,brocade,10)
+    s.ellipsoid((0,-.20,1.224),(.009,.005,.014),p['red'])
+    s.tube([(-.022,-.19,1.131),(0,-.196,1.127),(.022,-.19,1.131)],.004,ruby)
+    for row in range(4):
+        r = [.142,.132,.11,.086][row]
+        z = 1.293+row*.075
+        flowers = [(r*math.cos(a),-.071+r*.74*math.sin(a),z+.006*math.sin(6*a))
+                   for a in (n*math.tau/40 for n in range(41))]
+        floral_loop(s,rng,flowers,.042,[rose] if row%2==0 else [p['white']])
+    # Staggering the loops leaves a clear aperture for the painted eyes.
+    for x_radius, top, drop, y, size, colors in [
+        (.391,1.33,1.105,-.176,.068,[rose]),
+        (.341,1.375,1.03,-.224,.047,[leaf]),
+        (.302,1.39,.814,-.245,.067,[p['white'],p['white'],rose]),
+        (.239,1.365,.645,-.285,.065,[p['white'],rose,p['white'],p['white']]),
+    ]:
+        points = [(x_radius*math.sin(a)*(.85+.15*math.cos(a)),y+.11*(1-math.cos(a)),
+                   top-drop*math.cos(a)) for a in (-math.pi/2+i*math.pi/80 for i in range(81))]
+        floral_loop(s,rng,points,size,colors)
     for row in range(3):
-        s.tube([(.19*math.cos(a),-.20,.99+(.29+row*.043)*math.sin(a))
-                for a in [math.pi+i*math.pi/32 for i in range(33)]],.010,p['gold'],9)
-        add_lotus(s,0,-.215,.69-row*.024,.062,p['gold'],p['red'])
+        chain = [((.161+row*.014)*math.sin(a),-.261+.071*abs(math.sin(a)),
+                  1.14-(.206+row*.042)*math.cos(a))
+                 for a in (-math.pi/2+i*math.pi/40 for i in range(41))]
+        s.tube(chain,.006,p['gold'],8)
+        for bead in chain[::2]:
+            s.ellipsoid(bead,(.010,.011,.012),brocade,8,5)
+    s.rosette((0,-.277,.866),.048,p['gold'],rose,10)
     s.finish('Vishalakshi_Clothed_Darshan-renderonly',position)
 
 
@@ -297,8 +344,8 @@ def gateway_superstructure(m):
 
 def silver_frame(x,y,z,width,height,m):
     silver=m['silver']
-    box('Darshan_Silver_Engraved_Backplate',(x,y+.20,z+height*.47),
-        (width*.91,.11,height*.91),silver,.045)
+    box('Darshan_Silver_Engraved_Backplate',(x,y+.20,z+height*.355),
+        (width*.91,.11,height*.71),silver,.045)
     for side in [-1,1]:
         px=x+side*width*.46
         box('Darshan_Marble_Column_Plinth',(px,y-.093,z+.095),(.21,.23,.19),m['plaster'],.025)
@@ -307,6 +354,33 @@ def silver_frame(x,y,z,width,height,m):
             cylinder('Darshan_Post_Stamped_Band',(px,y-.075,z+height*ring),.121,.048,silver)
     s=Sculpture()
     p=palette(s)
+    pewter = s.material("Vishalakshi_Stamped_Silver",(.43,.405,.39),.64,.43)
+    s.ellipsoid((x,y+.187,z+height*.69),(width*.461,.10,height*.29),pewter,48,24)
+    # Fluted barrel, leaf scrolls and bosses under the arch on the field plate.
+    for side in (-1,1):
+        for band in range(5):
+            px = x+side*width*.46
+            pz = z+height*(.49+band*.039)
+            for i in range(13):
+                a = math.pi*i/12
+                s.ellipsoid((px+.103*math.cos(a),y-.075-.103*math.sin(a),pz),
+                            (.017,.017,.022),pewter,8,5)
+        for row in range(4):
+            cx = x+side*width*.33
+            cz = z+height*(.42+row*.107)
+            spiral = []
+            for i in range(37):
+                a = i*math.pi/15
+                r = width*(.065-.00155*i)
+                spiral.append((cx+side*r*math.cos(a),y+.116,cz+r*math.sin(a)))
+            s.tube(spiral,width*.008,pewter,8)
+            s.rosette((cx,y+.105,cz),width*.029,p['silver'],pewter,8)
+    for i in range(17):
+        a = math.pi*i/16
+        s.tube([(x+width*.44*math.cos(a),y+.079,z+height*(.66+.255*math.sin(a))),
+                (x+width*.405*math.cos(a),y+.051,z+height*(.69+.286*math.sin(a))),
+                (x+width*.32*math.cos(a),y+.12,z+height*(.725+.294*math.sin(a)))],
+               width*.013,pewter,9)
     for i in range(4):
         pts=[(x+width*(.43+i*.020)*math.cos(a),y-.100-i*.014,z+height*(.66+(.28+i*.028)*math.sin(a)))
              for a in [math.pi*j/52 for j in range(53)]]
@@ -463,17 +537,26 @@ def build():
 
     box('Vishalakshi_Marble_Darshan_Dais',(0,9.88,.435),(3.52,1.24,.43),m['plaster'],.034)
     box('Vishalakshi_Dais_Red_Textile',(0,9.83,.664),(3.30,1.23,.07),m['red'],.026)
-    silver_frame(.29,9.79,.65,2.01,2.33,m)
+    silver_frame(.29,9.79,.65,1.81,2.08,m)
     decorated_darshan((.27,9.63,.65))
     silver_frame(-.98,10.0,.67,.77,1.37,m)
     figure('Adi_Vishalakshi_Study-renderonly',(-.99,9.87,.72),'devi',.72)
     for side in [-1,1]:
         fabrics=[m['leaf'],m['blue'],m['gold'],m['red']]
-        x=side*1.21
-        for i in range(5):
-            box('Darshan_Folded_Offering_Textile-renderonly',(x,9.30,.715+i*.049),
-                (.48+.036*rng.random(),.46,.052),fabrics[(i+side)%4],.022)
-    anchor('Deity_Vishalakshi',(.27,9.58,1.85))
+        x=.27+side*.83
+        for i in range(7):
+            fabric = fabrics[(i+side)%4]
+            if i == 6:
+                fabric = m['indigo'] if side < 0 else m['gold']
+            px = x+rng.uniform(-.041,.041)
+            pz = .735+i*.059
+            roll = box('Darshan_Folded_Offering_Textile-renderonly',(px,9.37,pz),
+                       (.58+.036*rng.random(),.42,.067),fabric,.025)
+            roll.rotation_euler.z = rng.uniform(-.11,.11)
+            edge = box('Darshan_Sari_Woven_Selvedge-renderonly',(px,9.37,pz+.003),
+                       (.485,.427,.013),m['gold'],.004)
+            edge.rotation_euler.z = roll.rotation_euler.z
+    anchor('Deity_Vishalakshi',(.27,9.58,1.66))
     anchor('Vishalakshi_Darshan_Landing',(.27,7.62,.277))
     anchor('Adi_Vishalakshi_Anchor',(-.99,9.84,1.46))
     anchor('Adi_Vishalakshi_Landing',(-.53,8.19,.277))

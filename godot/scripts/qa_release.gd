@@ -37,7 +37,7 @@ func run() -> void:
 	check(player.arm_joints.size() == 2, "Articulated player must ship in the pack")
 	check(world.shrine_registry.is_ready, "Release shrine registry must populate")
 	var srisailam_destinations: Array = world.shrine_registry.get_destinations()
-	check(srisailam_destinations.size() == 45, "Release shrine catalogue must populate all 45 Srisailam destinations")
+	check(srisailam_destinations.size() == 47, "Release shrine catalogue must populate all 47 Srisailam destinations")
 	for destination in srisailam_destinations:
 		check(destination.available, "Release destination must have a landing: " + str(destination.id))
 		check(destination.placement_status == "existing_model_anchor", "Srisailam destinations must have authored anchors: " + str(destination.id))
@@ -55,11 +55,12 @@ func run() -> void:
 			"unverified": ["jupesvara", "mrityunjayesvara"]},
 		{"id": "ujjain_mahakali", "destinations": 16, "label": "Harsiddhi"},
 		{"id": "alampur_jogulamba", "destinations": 9, "label": "Jogulamba"},
-		{"id": "lanka_shankari", "destinations": 27, "label": "Koneswaram"},
+		{"id": "lanka_shankari", "destinations": 30, "label": "Koneswaram",
+			"unverified": ["koneswaram_old_pillar", "koneswaram_rock_cave"]},
 		{"id": "mahur_renuka", "destinations": 4, "label": "Mahur"},
 		{"id": "pradyumna_shrinkhala", "destinations": 6, "label": "Pandua"},
 		{"id": "kanchipuram_kamakshi", "destinations": 22, "label": "Kanchi",
-			"unverified": ["ninran_irundan_kidanthan", "kamakoti_peetham_records"]},
+			"unverified": ["kamakoti_peetham_records"]},
 		{"id": "draksharama_manikyamba", "destinations": 28, "label": "Draksharamam",
 			"unverified": ["kulottunga_lamp_inscriptions"]},
 		{"id": "pithapuram_puruhutika", "destinations": 9, "label": "Pada Gaya"}

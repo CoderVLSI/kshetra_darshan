@@ -6,13 +6,14 @@ import bpy
 from common_geometry import clear_scene, create_deepam, create_shikhara
 from common_materials import create_granite_stone
 from deity_detail import Sculpture, crown_band, garland, palette
+from kanchi_inner_images import arupa_lakshmi, tank_vishnu, vishnu
 from kanchi_precinct import boundary, build_tank, cube, framed_portal, hall, orient_scene, pillar, point
 from kanchi_vasantha import build_vasantha
 from present_day_sites import anchor, cylinder, finish, linga, material, sphere
 from surface_detail import prepare_scene
 
 
-def setup_murti(s, p, height, seated, face_form='human'):
+def setup_murti(s, p, height, seated):
     dark=p['black']
     torso=height*.55
     face=height*.82
@@ -28,14 +29,8 @@ def setup_murti(s, p, height, seated, face_form='human'):
         s.ellipsoid((side*.044*height,-.093*height,face+.021*height),
                     (.028*height,.012*height,.012*height),p['gold'],16,10)
         s.rosette((side*.101*height,-.071*height,face-.039*height),.031*height,p['gold'],p['red'])
-    if face_form=='boar':
-        s.ellipsoid((.042*height,-.114*height,face-.027*height),(.077*height,.114*height,.063*height),dark)
-        for side in [-1,1]:
-            s.ellipsoid((side*.076*height,-.030*height,face+.087*height),
-                        (.035*height,.032*height,.049*height),dark)
-    else:
-        s.ellipsoid((0,-.103*height,face),(.021*height,.027*height,.033*height),dark)
-        s.ellipsoid((0,-.107*height,face-.049*height),(.033*height,.011*height,.009*height),dark)
+    s.ellipsoid((0,-.103*height,face),(.021*height,.027*height,.033*height),dark)
+    s.ellipsoid((0,-.107*height,face-.049*height),(.033*height,.011*height,.009*height),dark)
     crown_band(s,p,height*.19,face+.09*height,-.071*height,4)
     for row in range(4):
         length=(.091+row*.026)*height
@@ -91,19 +86,14 @@ def kamakshi(position):
     s.finish('Deity_Kamakshi',position)['has_authored_ornaments']=True
 
 
-def companion(name, position, angle, height, seated=False, form='human'):
+def companion(name, position, angle, height, seated=False):
     s=Sculpture(); p=palette(s)
-    setup_murti(s,p,height,seated,form)
+    setup_murti(s,p,height,seated)
     for side in [-1,1]:
-        for i in range(2 if form=='boar' else 1):
-            hand=(side*height*(.16+i*.075),-.09*height,height*(.43+i*.29))
-            s.tube([(side*.141*height,.01,height*.64),(side*.23*height,-.03,height*(.44+i*.19)),hand],
-                   height*.033,p['black'],13)
-            s.ellipsoid(hand,(.041*height,.037*height,.059*height),p['black'])
-    if name.startswith('Kalvar'):
-        for side in [-1,1]:
-            x=side*height*.21
-            s.rosette((x,-.08,height*.74),.052*height,p['gold'],p['red'])
+        hand=(side*height*.16,-.09*height,height*.43)
+        s.tube([(side*.141*height,.01,height*.64),(side*.23*height,-.03,height*.44),hand],
+               height*.033,p['black'],13)
+        s.ellipsoid(hand,(.041*height,.037*height,.059*height),p['black'])
     if name.startswith('Ardhanari'):
         for i in range(4):
             s.rosette((-.091,-.098,.41+i*.11),.044,p['gold'],p['red'])
@@ -160,7 +150,8 @@ def shrine(name, x, y, angle, stone, floor=.15, approach=2.15):
         cube(name+'_Niche_Jamb',(side*.99,0,floor+1.38),(.24,1.14,2.76),stone,.038)
     cube(name+'_Niche_Canopy',(0,0,floor+2.85),(2.32,1.30,.19),stone,.043)
     cube(name+'_Pedestal',(0,.08,floor+.19),(1.37,.83,.38),stone,.034)
-    anchor(name+'_Anchor',(0,.02,floor+.11))
+    target_height = {'Arupa_Lakshmi':.99, 'Kalvar_Perumal':1.18}.get(name,.11)
+    anchor(name+'_Anchor',(0,.02,floor+target_height))
     anchor(name+'_Landing',(0,-approach,floor+.02))
     bpy.context.view_layer.update()
     for obj in set(bpy.context.scene.objects)-before:
@@ -180,9 +171,9 @@ def front_mandapa():
     grass=material('Kanchi_Garden',(.19,.27,.09))
     leaves=material('Kanchi_Garden_Trees',(.10,.19,.068))
     bark=material('Kanchi_Garden_Bark',(.21,.135,.072))
-    red=material('Kanchi_Kumkum',(.48,.036,.019))
     wick=material('Kanchi_OilLampFlame',(.98,.54,.16),emission=2.4)
     build_tank(charcoal,pavement,water)
+    tank_vishnu(charcoal,cream,gold)
     boundary(charcoal,cream,gold)
     build_vasantha(charcoal,pavement,coping)
     for name,bounds,z,columns in [
@@ -265,19 +256,16 @@ def front_mandapa():
             model=linga('Kanchi_Kashi_Viswanathar_Linga',tuple(transform@Vector((0,.08,z+.38))),.85,charcoal)
             model.rotation_euler.z=angle
         elif name=='Arupa_Lakshmi':
-            # Anjana Lakshmi receives kumkum. Preserve a low sacred surface and
-            # offerings while leaving the unknown anatomy unrepresented.
-            for i in range(5):
-                sphere('Arupa_Lakshmi_Vermilion_Offering',tuple(transform@Vector(((i-2)*.12,-.19,z+.40))),
-                       (.072,.081,.023),red,16)
-            sphere('Arupa_Lakshmi_Sacred_Relief_Study',tuple(transform@Vector((0,.14,z+.84))),
-                   (.19,.25,.50),red,24)
+            arupa_lakshmi(tuple(transform@Vector((0,.08,z+.38))),angle)
+        elif name=='Kalvar_Perumal':
+            pillar('Kalvar_Perumal_Carved_Pillar',x,y+.24,z+.38,2.39,stone,.40)
+            vishnu('Kalvar_Perumal_Four_Arm_Study',(x,y-.053,z+.38),angle,'standing')
         elif name=='Adi_Shankara':
             adi_shankara(tuple(transform@Vector((0,.10,z+.38))),angle,charcoal)
         else:
             companion(name+'_Iconographic_Study',tuple(transform@Vector((0,.10,z+.38))),
                       angle,1.19 if name=='Ayyappan' else 1.51,
-                      name=='Ayyappan','boar' if name=='Kalvar_Perumal' else 'human')
+                      name=='Ayyappan')
     # A whole architectural destination for the pillared comparison views.
     for name,px,py,z,offset in [('Shukrawara_Mandapam',1018,1158,1.1,4.1),
                                 ('Navaratri_Mandapam',460,450,1.1,4.1)]:

@@ -39,6 +39,9 @@ var selected_shrine: String = ""
 var map_marker_positions: Dictionary = {}
 var narration_player: AudioStreamPlayer
 var narration_button: Button
+var shrine_caption: PanelContainer
+var shrine_name: Label
+var shrine_tradition: Label
 
 func _ready() -> void:
 	_apply_theme()
@@ -251,6 +254,48 @@ func _setup_hud() -> void:
 	if minimap_panel != null:
 		minimap_panel.hide()
 	_setup_shrine_map()
+	_setup_shrine_caption()
+
+func _setup_shrine_caption() -> void:
+	shrine_caption = PanelContainer.new()
+	shrine_caption.name = "ShrineCaption"
+	shrine_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shrine_caption.position = Vector2(16, 56)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(.04, .08, .075, .89)
+	style.border_color = GOLD
+	style.border_width_left = 3
+	style.set_corner_radius_all(5)
+	style.set_content_margin_all(12)
+	shrine_caption.add_theme_stylebox_override("panel", style)
+	var lines := VBoxContainer.new()
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shrine_name = _label("", 20, GOLD)
+	shrine_tradition = _label("", 14, TEXT)
+	for line in [shrine_name, shrine_tradition]:
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lines.add_child(line)
+	shrine_caption.add_child(lines)
+	add_child(shrine_caption)
+	move_child(shrine_caption, 0)
+	shrine_caption.hide()
+	find_parent("TempleWorld").get_node("Player").shrine_view_ended.connect(shrine_caption.hide)
+
+func show_destination(destination: Dictionary) -> void:
+	if not find_parent("TempleWorld").get_node("Player").viewing_shrine:
+		show_toast(destination.label, destination.tradition.rsplit("\n", true, 1)[-1], 3.5)
+		return
+	if toast_panel:
+		toast_panel.hide()
+		toast_timer = 0.0
+	shrine_name.text = destination.label
+	shrine_tradition.text = destination.tradition.replace("Main sanctuary\n", "").replace("In-complex shrine\n", "")
+	var width := clampf(size.x * .235, 190, 302)
+	shrine_name.custom_minimum_size.x = width
+	shrine_tradition.custom_minimum_size.x = width
+	shrine_caption.show()
+	shrine_caption.reset_size.call_deferred()
 
 func _setup_button_multi(paths: Array, callback: Callable) -> void:
 	var btn = _get_ui_node(paths)
@@ -887,12 +932,7 @@ func _teleport_to_shrine(shrine_id: String) -> void:
 	var world = find_parent("TempleWorld")
 	var registry = world.get("shrine_registry") if world else null
 	if registry and registry.teleport_to(shrine_id):
-		var label = "Shrine"
-		for destination in shrine_destinations:
-			if str(destination.get("id", "")) == shrine_id:
-				label = str(destination.get("label", "Shrine"))
 		_close_shrine_map()
-		show_toast(label, "Arrived at the shrine entrance.", 2.4)
 	else:
 		shrine_selected_label.text = "A safe entrance arrival could not be found. Please approach this shrine on foot."
 
