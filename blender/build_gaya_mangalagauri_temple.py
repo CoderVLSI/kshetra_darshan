@@ -54,6 +54,29 @@ def hill(top, dirt, rock, court, stairs):
         mesh.update()
         obj=bpy.data.objects.new(name,mesh)
         bpy.context.collection.objects.link(obj)
+    # The ascent cuts into the shoulder of the hill. Blend the two edges
+    # into the existing side skirts without covering the walk surface.
+    for side in (-1,1):
+        verts,quads=[],[]
+        for row in range(31):
+            t=row/30
+            for col in range(16):
+                u=col/15
+                y=-7.85-(20.17*(1-u)+13.15*u)*t
+                x=side*((1-u)*1.73+u*(9.65+t*(18.35 if side<0 else 16.35)))
+                z=(top-.16)*(1-t)**(1+.24*u)-.28*t
+                z+=math.sin(t*math.pi)*(.8*u*math.sin(x*.59+y*.26)+
+                                      .47*math.sin(u*math.pi)*math.cos(x*2+y*.93))
+                verts.append((x,y,z))
+                k=len(verts)-1
+                if row and col:
+                    face=(k-17,k-1,k,k-16)
+                    quads.append(face if side>0 else face[::-1])
+        data=bpy.data.meshes.new('Bhasmakut_East_Face')
+        data.from_pydata(verts,[],quads)
+        data.materials.append(rock)
+        data.update()
+        bpy.context.collection.objects.link(bpy.data.objects.new('Terrain_Bhasmakut_East_Slope',data))
     for i in range(54):
         z=(i+1)*top/54
         y=-27.83+i*.37
@@ -78,10 +101,19 @@ def hill(top, dirt, rock, court, stairs):
 
 
 def canopy_range(name,x,y,z,width,depth,orange,tile,steel):
+    truss=Sculpture()
+    truss.materials.append(steel)
     box(name+'_Outer_Wall',(x,y+depth/2-.10,z+1.58),(width,.20,3.16),orange,.027)
-    for col in range(5):
-        px=x+(col-2)*(width-1.25)/4
+    offsets=([-8.7,-4.22,-1.59,1.05,3.65,6.03,8.7] if name.startswith('West')
+             else [-9.3,-3.3,0,3.3,9.3])
+    for offset in offsets:
+        px=x+offset
         box(name+'_Canopy_Pillar',(px,y-depth/2+.26,z+1.81),(.17,.18,3.62),steel,.012)
+        truss.tube([(px,y-depth/2+.26,z+3.08),(px,y+depth/2-.11,z+3.08)],.041,0)
+        for j in range(9):
+            truss.tube([(px,y-depth/2+.26+(depth-.37)*k/9,z+3.08+.60*(k%2))
+                        for k in (j,j+1)],.026,0)
+    truss.finish(name+'_Steel_Web-renderonly')
     for off in [-1,1]:
         box(name+'_Roof_Edge',(x,y+off*(depth/2-.12),z+3.68),(width+.32,.17,.22),steel,.022)
     box(name+'_Corrugated_Roof',(x,y,z+3.73),(width+.31,depth+.25,.13),tile,.012)
@@ -150,6 +182,29 @@ def deity_study(name,x,y,z,form):
             s.ellipsoid((.14,-.14,.12),(.20,.113,.108),basalt,24,14)
             for side in [-1,1]:
                 s.tube([(.14+side*.13,-.16,.16),(.14+side*.22,-.17,.22),(.14+side*.26,-.15,.265)],.019,p['gold'])
+    # Ground previously suspended figures and give the comparative studies
+    # modeled feet, faces, headdresses and pleats, independent of the shila.
+    for side in (-1,1):
+        s.ellipsoid((side*.082,-.052,.083),(.077,.117,.083),basalt)
+        s.ellipsoid((side*.136,-.02,1.009),(.042,.028,.068),basalt)
+        s.ellipsoid((side*.145,-.047,.944),(.024,.016,.037),p['gold'])
+        s.ellipsoid((side*.053,-.124,1.041),(.037,.013,.016),p['white'])
+        s.ellipsoid((side*.053,-.136,1.041),(.011,.008,.012),p['black'])
+        s.tube([(side*x,-.128,z) for x,z in ((.014,1.073),(.056,1.084),(.093,1.067))],
+               .008,p['gold'])
+    s.ellipsoid((0,-.125,1.009),(.021,.022,.038),basalt)
+    s.ellipsoid((0,-.121,1.092),(.012,.008,.018),p['red'])
+    s.ellipsoid((0,-.118,.949),(.043,.013,.012),p['red'])
+    for row in range(3):
+        radius=.141-row*.018
+        s.tube([(radius*math.cos(a*.19635),radius*math.sin(a*.19635),1.137+.047*row)
+                for a in range(33)],.015,p['gold'])
+    s.rosette((0,-.146,1.193),.045,p['gold'],p['red'])
+    for j in range(-5,6):
+        s.tube([(j*.029,-.119,.545),(j*.033,-.131,.39),(j*.036,-.092,.235+.006*j*j)],
+               .023,p['red'] if j%3 else p['orange'])
+    for i in range(11):
+        s.ellipsoid(((i-5)*.033,-.149,.546),(.019,.017,.022),p['gold'],10,6)
     garland(s,p,.208,.87,.36,-.15,31)
     s.finish(name,(x,y,z))
 
@@ -198,21 +253,37 @@ def build():
             box('Front_Marble_Panel_StoneJoint',(side*(column+.30),front-.247,floor+1.32),(.029,.019,1.56),rock,.006)
     box('Sanctum_East_Door_Lintel',(0,front,floor+2.13),(door,.41,.22),red,.021)
     box('Sanctum_Cornice',(0,y,floor+2.27),(w+.42,d+.30,.24),red,.031)
-    for index,ry in enumerate([.05,3.88]):
-        roof('Sanctum_Twin_Hipped_Roof',0,ry,floor+2.38,w+.46,3.94,1.68 if index==0 else 1.32,fabric)
-        cylinder('Sanctum_Roof_Cloth_Finial',(0,ry,floor+(4.24 if index==0 else 3.85)),.21,.44,fabric)
+    # Keep the first eave close to the marble facade and meet over the
+    # middle partition. Each textile follows its own four hips.
     adorn=Sculpture()
     p=palette(adorn)
-    for ry,rise in [(.05,1.68),(3.88,1.32)]:
-        for row in range(5):
-            t=.04+row*.162
-            z=floor+2.39+rise*t
-            depth=1.98*(1-.75*t)
-            width=(w+.39)*(1-t)/2
-            for side in [-1,1]:
-                adorn.tube([(width*math.cos(math.pi*i/44),ry+side*depth,
-                             z) for i in range(45)],.012,p['gold'],6)
+    for ry,rise in [(.34,1.68),(3.95,1.32)]:
+        roof('Sanctum_Twin_Hipped_Roof',0,ry,floor+2.38,w+.46,3.62,rise,fabric)
+        adorn.ellipsoid((0,ry,floor+2.38+rise+.16),(.187,.235,.238),p['red'])
+        for side in [-1,1]:
+            def face(u,t):
+                return (u*2.555*(1-t),ry+side*1.81*(1-.75*t),floor+2.415+rise*t)
+            for row in (.028,.065,.715,.8):
+                adorn.tube([face(i/25,row) for i in range(-25,26)],.021,p['gold'])
+            for j in range(-16,17):
+                adorn.tube([face(j/16,i/12) for i in range(13)],.014,p['gold' if j%4 else 'red'])
+                adorn.tube([(side*2.555*(1-t),ry+j/16*1.81*(1-.75*t),floor+2.414+rise*t)
+                            for t in (0,.25,.5,.75,1)],.014,p['gold' if j%4 else 'red'])
+            for radius in (.34,.40,.50):
+                adorn.tube([face(radius*math.cos(i*math.pi/32),.396+.56*radius*math.sin(i*math.pi/32))
+                            for i in range(65)],.028,p['red' if radius==.4 else 'gold'])
+            for j in range(17):
+                adorn.rosette(face((j-8)/8,.09),.065,p['yellow'],p['red'],6)
+        for i in range(3):
+            adorn.tube([(.19*math.sin(a*math.pi/16),ry+(i-1)*.102,
+                         floor+2.54+rise+.24*math.cos(a*math.pi/16)) for a in range(33)],.013,p['gold'])
     adorn.finish('Roof_Cloth_OrnamentDetail')
+    for side in (-1,1):
+        for i in range(10):
+            box('Mangala_Flank_Masonry_Seam',(side*2.36,-1.20+.742*i,floor+1.37),
+                (.027,.049,1.63),rock)
+        box('Mangala_Flank_Midrail',(side*2.36,y,floor+1.37),(.036,d,.086),rock)
+        box('Mangala_Marble_Reveal',(side*.686,front-.19,floor+1.01),(.058,.066,2.01),rock,.01)
     box('Stanapitha_Pedestal',(0,4.01,floor+.30),(1.62,1.18,.59),rock,.039)
     gauri((0,4.0,floor+.60))
     for sx in [-1,1]:
@@ -252,7 +323,7 @@ def build():
     for side in [-1,1]:
         before=set(bpy.context.scene.objects)
         canopy_range('Side_Processional_Shelter',0,0,top,19.9,2.70,orange,shade,steel)
-        move=Matrix.Translation((side*8.10,3.4,0))@Matrix.Rotation(side*math.pi/2,4,'Z')
+        move=Matrix.Translation((side*8.10,3.4,0))@Matrix.Rotation(-side*math.pi/2,4,'Z')
         bpy.context.view_layer.update()
         for obj in set(bpy.context.scene.objects)-before:
             obj.matrix_world=move@obj.matrix_world
@@ -299,9 +370,9 @@ def build():
 
     for i in range(42):
         sx,sy=rng.uniform(-43,40),rng.uniform(-7,30)
-        if abs(sx)<12:
+        if abs(sx)<32 and sy<38:
             continue
-        sphere('Terrain_Bhasmakut_Scrub',(sx,sy,1.05),(1.01,1.25,1.26),olive,14)
+        sphere('Terrain_Bhasmakut_Scrub',(sx,sy,.51),(1.01,1.25,1.26),olive,14)
     rotation=Matrix.Rotation(math.pi/2,4,'Z')
     bpy.context.view_layer.update()
     for obj in bpy.context.scene.objects:

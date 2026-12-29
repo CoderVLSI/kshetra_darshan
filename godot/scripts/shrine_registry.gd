@@ -61,6 +61,17 @@ func _process(delta: float) -> void:
 			var length := font.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title.font_size).x
 			var width_factor := minf(length + 24.0, float(title.width)) * .0014
 			var half_size := Vector2(width_factor, .043) * viewport_size.y
+			title.position = Vector3.ZERO
+			# Lift the name clear of the devotee's head and shoulders without
+			# changing the shrine's world anchor, map pin or depth testing.
+			if _player.visual_mesh.visible:
+				var head: Vector3 = _player.global_position + Vector3.UP * 1.92
+				if not camera.is_position_behind(head):
+					var top := camera.unproject_position(head)
+					if absf(screen.x - top.x) < half_size.x + .065 * viewport_size.y and screen.y > top.y - half_size.y:
+						var depth := -camera.to_local(group.global_position).z
+						screen.y = maxf(half_size.y, top.y - half_size.y - viewport_size.y * .02)
+						title.global_position = camera.project_position(screen, depth)
 			var footprint := Rect2(screen - half_size, half_size * 2.0)
 			if occupied.any(func(area: Rect2) -> bool: return area.intersects(footprint)):
 				continue
@@ -233,6 +244,8 @@ func _populate() -> void:
 					var floor := _floor_at(authored.global_position, authored.global_position.y)
 					if _landing_clear(floor):
 						landing = floor
+					else:
+						landing = _near_authored_landing(target, authored.global_position)
 		if not landing.is_finite() and status != "location_unverified":
 				landing = _find_landing(target, target.y - 1.0)
 		var available: bool = landing.is_finite()
@@ -264,6 +277,7 @@ func _populate() -> void:
 			marker.name = "Landing_" + destination["id"].validate_node_name()
 			add_child(marker)
 			marker.global_position = landing
+	_label_tick = 0.0
 	is_ready = true
 	registry_ready.emit()
 
@@ -406,6 +420,29 @@ func _landing_clear(feet: Vector3) -> bool:
 	query.collision_mask = 1
 	query.exclude = [_player.get_rid()]
 	return _space.intersect_shape(query, 1).is_empty()
+
+# A column can overlap the authored landing. Search in front of the image
+# before falling back to the world-axis ring search, which can face a jamb.
+func _near_authored_landing(target: Vector3, authored: Vector3) -> Vector3:
+	var axis := (authored - target) * Vector3(1, 0, 1)
+	var distance := axis.length()
+	if distance < 1.2:
+		return Vector3.INF
+	var outward := axis / distance
+	var across := outward.cross(Vector3.UP)
+	for lateral in [0.0, .38, -.38, .7, -.7]:
+		for depth in [0.0, -.36, .36, -.66, .66]:
+			if distance + depth < 1.2:
+				continue
+			var spot := authored + outward * float(depth) + across * float(lateral)
+			var floor := _floor_at(spot, authored.y)
+			if absf(floor.y - authored.y) > .28 or not _landing_clear(floor):
+				continue
+			var eye := floor + Vector3.UP * 1.55
+			var ray := PhysicsRayQueryParameters3D.create(eye, eye.lerp(target, .82), 1, [_player.get_rid()])
+			if _space.intersect_ray(ray).is_empty():
+				return floor
+	return Vector3.INF
 
 func _find_landing(target: Vector3, floor_hint: float) -> Vector3:
 	var best := Vector3(INF, INF, INF)
@@ -664,6 +701,8 @@ func _add_destination_label(entry: Dictionary, destination: Dictionary) -> void:
 	# One consistent label for imported sculptures, added shrines and reference
 	# sites. Stage it toward the safe approach so walls do not hide the name.
 	var group := Node3D.new()
+	# Keep all labels hidden until the first camera-aware visibility pass.
+	group.visible = false
 	group.name = "ShrineIdentity_" + str(destination["id"]).validate_node_name()
 	group.set_meta("catalog_id", destination["id"])
 	group.set_meta("tradition", _tradition_context(entry))
@@ -678,7 +717,7 @@ func _add_destination_label(entry: Dictionary, destination: Dictionary) -> void:
 	var title := _label_3d(str(destination["label"]), 28, Color(1.0, .9, .64))
 	title.name = "ShrineLabel"
 	title.fixed_size = true
-	title.pixel_size = .002
+	title.pixel_size = .00165
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.width = 560
 	title.outline_size = 10

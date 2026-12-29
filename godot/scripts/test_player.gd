@@ -72,6 +72,10 @@ func run() -> void:
 	check(player.visual_mesh.visible and is_equal_approx(player.camera_arm.spring_length, player.default_arm_length), "third-person restores rear camera")
 	var walking_fov: float = player.camera.fov
 	var pitch: float = player.pitch_angle
+	player.view_shrine(player.camera_arm.global_position - Vector3(0, 0, 2.3), 2.64)
+	check(player.shrine_fill.visible and not player.aarti_light.visible, "close-up fill is independent of aarti")
+	player.leave_shrine_view()
+	check(not player.shrine_fill.visible, "walking has no close-up light")
 	player.view_shrine(Vector3(5, 1, -6), 2.64)
 	check(player.viewing_shrine and not player.visual_mesh.visible and player.camera.fov < walking_fov, "darshan frames an unobstructed image")
 	player.view_shrine(Vector3(5, 2, -5), 2.64)

@@ -97,6 +97,19 @@ def animal(name, position, color, form, scale=1, trim=None, rotation=0.0):
                 s.tube([(sx*.102,-.155,.274),(sx*.107,-.258,.073)],.056,col,10)
         s.ellipsoid((0,-.36,.315),(.084,.051,.055),col)
         if form=='lion':
+            # The reclining sentinels have a scalloped mane, a short muzzle
+            # and two forepaws projecting over the corbel.
+            for sx in [-1,1]:
+                s.ellipsoid((sx*.037,-.402,.32),(.041,.023,.027),col,16,9)
+                s.ellipsoid((sx*.042,-.378,.373),(.011,.007,.010),p['eye'],12,7)
+                for toe in [-1,0,1]:
+                    s.ellipsoid((sx*.112+.031*toe,-.410,.04),(.019,.036,.024),col,12,7)
+            s.ellipsoid((0,-.428,.345),(.027,.015,.016),contrast,16,9)
+            for strand in range(26):
+                a=strand*math.tau/26
+                s.tube([(r*math.cos(a+twist),v,.363+r*math.sin(a+twist))
+                        for r,twist,v in [(.099,0,-.331),(.139,.08,-.308),(.156,.13,-.266),
+                                          (.188,.07,-.205)]],.015,col if strand%3 else contrast,9)
             s.tube([(-.056,-.402,.30),(0,-.418,.286),(.056,-.402,.30)],.009,p['black'],8)
             for i in range(17):
                 a = i*math.tau/17
@@ -145,9 +158,63 @@ def figure(name, position, form, scale=1, relief=False):
                     (.225+side*.065,-.026,1.119)],.01,p['silver'],8)
     if form=='acharya':
         s.tube([(-.226,-.04,.097),(-.226,-.04,1.03)],.013,p['gold'],10)
+    if form not in ['attendant','seated'] or relief:
+        chisel_details(s,p,skin_color,form,relief)
     if not relief:
         garland(s,p,.137,.786,.245,-.102,31)
     return s.finish(name,position,scale)
+
+
+def chisel_details(s,p,tone,form,relief):
+    """Fine carving scaled to the local nimbus and face of each sculpture."""
+    gilt=p['gold'] if not relief else tone
+    for side in (-1,1):
+        for j in range(2):
+            s.tube([(side*(.016+.047*t),-.104,.961+.012*math.sin(t*math.pi)+j*.013)
+                    for t in (0,.2,.4,.6,.8,1)],.0036,tone if not j else gilt,8)
+        s.ellipsoid((side*.04,-.107,.954),(.010,.004,.009),p['black'],12,8)
+        if form!='ganesha':
+            s.ellipsoid((side*.102,-.029,.923),(.018,.019,.039),tone,14,9)
+            s.rosette((side*.109,-.048,.885),.021,gilt,p['red'] if not relief else None)
+        else:
+            s.tube([(side*.069,-.102,.899),(side*.084,-.153,.872),
+                    (side*.079,-.165,.85 if side>0 else .871)],.012,p['white'],10)
+        for row in range(3):
+            s.tube([(side*.158+.042*math.cos(a),-.065+.043*math.sin(a),.554+.012*row)
+                    for a in [i*math.tau/14 for i in range(15)]],.005,gilt,7)
+        for finger in range(4):
+            u=side*(.126+.011*finger)
+            s.tube([(u,-.093,.535),(u,-.106,.503),(u-.006*side,-.101,.486+.004*abs(1-finger))],
+                   .0064,tone,8)
+    if form!='ganesha':
+        for j in range(2):
+            s.tube([(x,-.101+.007*abs(x)/.034,.887+j*.007+.003*math.cos(x*103))
+                    for x in [-.034,-.021,-.01,0,.01,.021,.034]],.0052,tone,9)
+    for j in range(3):
+        for i in range(21):
+            a=math.pi*i/20
+            s.ellipsoid((.123*math.cos(a),-.098-.016*math.sin(a),
+                         .807-(.090+.045*j)*math.sin(a)),(.009,.009,.011),gilt,8,5)
+    if form=='acharya':
+        for j in range(3):
+            s.tube([(-.052,-.087,.991+j*.009),(0,-.092,.99+j*.009),
+                    (.052,-.087,.991+j*.009)],.003,p['white'],8)
+        for i in range(21):
+            t=i/20
+            s.ellipsoid((.143-.26*t,-.128,.785-.331*t),(.011,.011,.011),p['black'],9,6)
+    else:
+        for j in range(5):
+            r=.109-j*.012
+            s.tube([(r*math.cos(i*math.tau/32),r*math.sin(i*math.tau/32),
+                     1.033+.025*j) for i in range(33)],.012,gilt,8)
+        s.rosette((0,-.11,1.047),.032,gilt,p['red'] if not relief else None)
+        s.ellipsoid((0,-.102,.989),(.009,.006,.017),p['red'] if not relief else tone,12,7)
+    if form=='ganesha':
+        s.ellipsoid((0,-.078,.638),(.158,.093,.144),tone,28,18)
+    if form in ('ganesha','acharya'):
+        for row in range(6):
+            s.tube([(.169*t,-.145+.047*t*t,.196+.029*row+.031*t*t)
+                    for t in [i*.125 for i in range(-8,9)]],.012,p['orange'] if form=='acharya' else gilt,8)
 
 
 def floral_loop(s, rng, points, radius, colors):
@@ -263,6 +330,35 @@ def portal(facade_y,m):
         s.materials.append(surf)
     gold_i,red_i,leaf_i,light_i,white_i,blue_i=range(6)
     front=facade_y-.253
+    # Painted foliage, pendent buds and recessed mouldings in the lane photo.
+    rose=s.material('Kashi_Rose_Madder',(.49,.048,.103),.03,.57)
+    for side in [-1,1]:
+        for j in range(5):
+            x=side*(.375+j*.162)
+            z=3.629+.048*math.sin(1.5*j)
+            stem=[(x,front-.057,z-.11),(x+side*.082,front-.08,z),(x+side*.119,front-.065,z+.116)]
+            s.tube(stem,.048,leaf_i,13)
+            for i in range(3):
+                u=(i+1)/5
+                s.tube([(x+side*u*.17,front-.123,z-.089+.225*u),
+                        (x+side*(u*.17+.046),front-.114,z-.070+.225*u)],.005,light_i,7)
+            s.tube([(px,front-.128,pz) for px,py,pz in stem],.006,light_i,9)
+        for i in range(8):
+            s.rosette((side*1.277,front-.110,2.631+.157*i),.067,leaf_i,rose,6)
+        for row in range(4):
+            z=.62+.258*row
+            s.rosette((side*1.10,facade_y-.343,z),.093,blue_i,gold_i)
+        for t in (.46,.92):
+            z=2.96+.54*(1-t)**1.1
+            for j in range(3):
+                s.ellipsoid((side*t,front-.137,z+.109*(j-1)),(.073-j*.009,.044,.074),rose,16,10)
+            s.rosette((side*t,front-.182,z),.068,gold_i,red_i,4)
+    for k in range(19):
+        s.rosette((-.009+(k-9)*.14,front-.111,3.863),.056,leaf_i,rose,6)
+        s.ellipsoid(((k-9)*.139,front-.203,4.02),(.051,.044,.056),gold_i,10,7)
+    for k in range(3):
+        s.tube([(-1.366,front-.12,3.943+k*.041),(1.366,front-.12,3.943+k*.041)],.015,
+               rose if k%2==0 else gold_i,8)
     for radius in range(5):
         points=[]
         for i in range(65):
@@ -528,7 +624,8 @@ def build():
     shiva_stop('Pradakshina_Back',.86,12.52,0,-1,m,landing=(1.96,11.47))
     for id,x,y,form in [('Ganapati',-4.16,10.06,'ganesha'),('Shankaracharya',-1.19,12.53,'acharya')]:
         box(id+'_Pedestal',(x,y,.39),(.81,.72,.34),m['stone_light'],.022)
-        figure(id+'_Study-renderonly',(x,y-.08,.56),form,.75)
+        study=figure(id+'_Study-renderonly',(x,y-.08,.56),form,.75)
+        study.rotation_euler.z = math.radians(78 if form=='ganesha' else -35)
         anchor(id+'_Anchor',(x,y,1.16))
         if form=='ganesha':
             anchor(id+'_Landing',(x+1.17,y-.36,.275))

@@ -6,7 +6,7 @@ import random
 import bpy
 from mathutils import Vector
 
-from common_geometry import clear_scene, create_deepam, create_hanging_bell, create_pillar, create_tree
+from common_geometry import clear_scene, create_deepam, create_hanging_bell, create_pillar
 from common_materials import (
     create_brass_metal, create_flame_emission, create_granite_stone,
     create_green_foliage, create_sandstone, create_tree_bark,
@@ -71,16 +71,47 @@ def swami_rock(stone, surface, ocean, leaves, bark):
         rock = box("Offshore_Rock_" + str(index + 1), (x,y,z), (w,d,h), stone, .45)
         rock.rotation_euler.z = math.radians(index * 21)
     bpy.context.view_layer.update()
-    for i in range(68):
-        x, y = rng.uniform(-60,44), rng.uniform(-85,63)
-        if ((-25 < x < 25 and -43 < y < 35)
-                or (-40 < x < -8 and -81 < y < -28)
-                or (22 < x and -48 < y < 20)):
+    headland_groves(cliff,leaves,bark)
+
+
+def headland_groves(cliff,leaves,bark):
+    """The satellite view shows a wooded western flank and a clear cliff walk."""
+    rng=random.Random(825)
+    grove=Sculpture()
+    grove.materials.extend([bark,leaves])
+    for i,c in enumerate([(.049,.105,.035),(.096,.161,.045),(.141,.223,.052),
+                          (.065,.178,.069),(.181,.262,.069)]):
+        grove.material('Headland_Foliage_'+str(i),c,0,.91)
+    roots=[]
+    for i in range(830):
+        x,y=rng.uniform(-58,40),rng.uniform(-77,60)
+        # Keep the southwest pilgrim path and the rear votive court clear.
+        if (-26<x<26 and -36<y<28) or (x>20 and y<18):
             continue
-        hit, position, normal, _ = cliff.ray_cast(Vector((x,y,8)), Vector((0,0,-1)))
-        if hit and normal.z > .65:
-            create_tree("Swami_Rock_Tropical_Canopy_" + str(i), position,
-                        height=rng.uniform(3.3,6.5), mat_trunk=bark, mat_leaves=leaves)
+        if y<-30 and abs(x+19-.577*(y+54))<6.3:
+            continue
+        if any((x-a)**2+(y-b)**2<23 for a,b in roots):
+            continue
+        hit,loc,n,_=cliff.ray_cast(Vector((x,y,8)),Vector((0,0,-1)))
+        if not hit or n.z<.75:
+            continue
+        roots.append((x,y))
+        h=rng.uniform(4.6,9.6)
+        r=rng.uniform(2.9,4.5)
+        fork=(x+rng.uniform(-.42,.42),y+.18,h*.48)
+        grove.tube([(x,y,-.12),(x+.16,y-.11,h*.21),fork],.207,0,8)
+        for j in range(7):
+            a=j*math.tau/7+rng.uniform(-.31,.31)
+            d=rng.uniform(.32,.78)*r
+            u,v=x+math.cos(a)*d,y+math.sin(a)*d
+            z=h-rng.uniform(.16,.74)*d
+            grove.tube([fork,((u+x)/2,(v+y)/2,z*.79),(u,v,z)],.084,0,6)
+            shade=rng.choice([1,2,3,4,5,6])
+            for step in range(3):
+                width=r*rng.uniform(.31,.56)
+                grove.ellipsoid((u+rng.uniform(-.76,.76),v+rng.uniform(-.89,.89),z+step*.32),
+                                (width,width*.89,width*.78),shade if step<2 else rng.choice([3,4,5,6]),7,5)
+    grove.finish('Swami_Rock_Shore_Groves-renderonly')
 
 
 def balustrade(name, points, floor, stone, green):
@@ -134,6 +165,18 @@ def gateway_tower(x, y, floor, stucco, indigo, green, red, gold):
             relief.ellipsoid((local_x,-.043,.607),(.063,.050,.063),paint[2])
             relief.ellipsoid((local_x,-.027,.668),(.043,.038,.058),paint[0])
             relief.ellipsoid((local_x,-.043,.324),(.138,.083,.052),figure)
+            for side in (-1,1):
+                relief.ellipsoid((local_x+side*.024,-.091,.617),(.013,.006,.005),paint[1],9,5)
+                relief.ellipsoid((local_x+side*.065,-.062,.581),(.012,.017,.021),paint[0],9,6)
+                relief.tube([(local_x+side*.17,-.06,.267),(local_x+side*.215,-.086,.326),
+                             (local_x+side*.223,-.046,.537),(local_x+side*.191,-.055,.6)],
+                            .019,paint[1],7)
+            for row in range(3):
+                relief.ellipsoid((local_x,-.041,.661+row*.021),
+                                 (.066-.011*row,.052-.008*row,.013),paint[0],13,7)
+                relief.tube([(local_x+.073*math.cos(a),-.099,.564-(.036+row*.028)*math.sin(a))
+                             for a in [math.pi*j/10 for j in range(11)]],.007,paint[0],6)
+            relief.rosette((local_x,-.065,.238),.042,paint[1],paint[0],6)
         relief.finish("Gopuram_Tala_Relief_Study",(x,y-depth/2-.026,floor+height))
     barrel=box("Gopuram_Crown",(x,y,floor+6.58),(2.58,1.68,.35),stucco,.15)
     for dx in [-.87,0,.87]:
@@ -555,6 +598,17 @@ def build_koneswaram():
     for y in [1.4,13.7]:
         cover=box("Koneswaram_Main_Sheet_Roof",(-.35,y,upper+3.95),(41.25,12.55,.24),silver)
         cover.rotation_euler.x=.049 if y<8 else -.049
+    # Cover the narrow open joint visible between the two long roof pitches.
+    box("Koneswaram_Ridge_Cap",(-.35,7.55,upper+4.386),(41.38,.51,.12),silver,.049)
+    seams=Sculpture()
+    seams.materials.extend([silver,indigo,red])
+    for i in range(68):
+        x=-20.75+.61*i
+        seams.tube([(x,-4.79,upper+3.78),(x,7.55,upper+4.387),
+                    (x,19.91,upper+3.78)],.033,0,7)
+    for h in (3.41,3.53,3.76):
+        seams.tube([(-21,-5.065,upper+h),(20.26,-5.065,upper+h)],.045,1 if h==3.53 else 2,9)
+    seams.finish("Koneswaram_Roof_Standing_Seams-renderonly")
     box("Koneswaram_Roof_Fascia",(-.35,-4.91,upper+3.64),(41.4,.23,.33),red)
     for index,offset in enumerate([-19,-12,1,7,12,18]):
         box("Koneswaram_Painted_Facade_Panel",(offset,-4.9,upper+.69),

@@ -51,6 +51,7 @@ def wall(name, a, b, base, height, width, palette, seed, decay=0):
     angle = math.atan2(direction.y, direction.x)
     rows = max(1, round(height / .49))
     course = height / rows
+    chips,facets=[],[]
     for row in range(rows):
         columns = max(1, round(length / (1.48 if row % 2 else 1.75)))
         cuts = [0] + [length * i / columns + rng.uniform(-.26, .26)
@@ -67,6 +68,28 @@ def wall(name, a, b, base, height, width, palette, seed, decay=0):
                 vertex.co += Vector((rng.uniform(-.018,.018),rng.uniform(-.025,.025),
                                      rng.uniform(-.026,.026)))
             obj.rotation_euler.z = angle + rng.uniform(-.013,.013)
+            # Face-bedded splinters sit across some of the eroded joints.
+            # Keep them in one mesh per wall, clear of physical collisions.
+            if decay and rng.random()<.82:
+                for side in (-1,1):
+                    for layer in range(rng.randint(1,3)):
+                        cx=rng.uniform(-.17,.17)*(end-start)
+                        span=rng.uniform(.18,.39)*(end-start)
+                        z=base+row*course+.084+.143*layer
+                        idx=len(chips)
+                        for off in (.432,.53):
+                            for u,v in [(-1,-.04),(-.72,-.078),(.84,-.054),(1,.012),(.65,.065),(-.8,.08)]:
+                                along=cx+u*span+rng.uniform(-.026,.026)
+                                across=side*(off*width+rng.uniform(-.022,.025))
+                                chips.append((x+along*direction.x-across*direction.y,
+                                              y+along*direction.y+across*direction.x,z+v+rng.uniform(-.021,.021)))
+                        for i in range(6):
+                            a0,b0=idx+i,idx+(i+1)%6
+                            ring=(a0,b0,b0+6,a0+6)
+                            facets.append(ring if side<0 else ring[::-1])
+                        facets.append(tuple(range(idx+6,idx+12))[::-side])
+    if chips:
+        mesh(name+'_Spalled_Facing-renderonly',chips,facets,palette[seed%len(palette)])
 
 
 def ornament(name, center, normal, outline, depth, surface):
@@ -109,12 +132,28 @@ def terrace(soil, grass, palette):
     polygon = [(WEST,GATE_Y-3),(-14,-11),(-10,SOUTH),(EAST,SOUTH),(EAST,NORTH),(WEST,NORTH)]
     lower = [(-26,-9),(-23,-20),(-11,-22),(28,-21),(35,27),(-26,29)]
     bottom = [(-35,-13),(-30,-30),(-9,-32),(36,-32),(48,38),(-39,41)]
-    vertices = [(x,y,COURT-.04) for x,y in polygon]
-    vertices += [(x,y,COURT-h) for (x,y), h in zip(lower,[10,12,13,10,3,6])]
-    vertices += [(x,y,-.11) for x,y in bottom]
-    faces = [(i+6, (i+1)%6+6, (i+1)%6, i) for i in range(6)]
-    faces += [(i+12,(i+1)%6+12,(i+1)%6+6,i+6) for i in range(6)]
-    mesh('Terrain_Madhumati_Bank', vertices, faces, soil)
+    vertices,faces=[],[]
+    for row in range(21):
+        t=row/20
+        for i in range(6):
+            def point(j):
+                a=Vector((*polygon[j],COURT-.04))
+                b=Vector((*lower[j],COURT-[10,12,13,10,3,6][j]))
+                c=Vector((*bottom[j],-.11))
+                return a.lerp(b,2*t) if t<.5 else b.lerp(c,2*t-1)
+            for j in range(23):
+                x,y,z=point(i).lerp(point((i+1)%6),j/23)
+                ripples=.61*math.sin(.91*x+y)+.34*math.cos(.54*x-1.7*y)+.23*math.cos(3*x+y)
+                vertices.append((x,y,z+math.sin(math.pi*t)*ripples))
+    n=6*23
+    for k in range(20*n):
+        q=k+1 if (k+1)%n else k+1-n
+        faces.extend([(k+n,q+n,q),(q,k,k+n)])
+    bank=mesh('Terrain_Madhumati_Bank', vertices, faces, soil)
+    for mat in palette[:2]:
+        bank.data.materials.append(mat)
+    for face in bank.data.polygons:
+        face.material_index=(1+face.index%2) if face.normal.z<.47 else 0
     mesh('Ground_Court_Surface', [(x,y,COURT) for x,y in polygon], [tuple(range(6))], grass)
     box('Ground_Valley', (0, 0, -.20), (178,137,.4), grass)
     wall('Northern_Retaining_Face', (WEST, NORTH-.3),(EAST,NORTH-.3),
@@ -125,6 +164,22 @@ def terrace(soil, grass, palette):
 
 def approach(palette, trim, shadow):
     stair('Approach_Step', STAIR_START, STAIR_END, GATE_Y, 3.0, 0, COURT, 63, palette)
+    # Fill below the steps and side walls, blending into the bank. Previously
+    # the ascent was a suspended strip in the oblique view.
+    vertices,faces=[],[]
+    for i in range(41):
+        t=i/40
+        x=STAIR_START+(WEST-STAIR_START)*t
+        z=min(COURT,(x-STAIR_START)*COURT/(STAIR_END-STAIR_START))-.08
+        for j in range(-12,13):
+            u=max(0,(abs(j)-3)/9)
+            y=GATE_Y+j*1.11
+            h=z*(1-u**1.2)+math.sin(math.pi*u)*(.46*math.sin(x*.87+y)+.32*math.cos(x-y))-.1*u
+            k=len(vertices)
+            vertices.append((x,y,h))
+            if i and j>-12:
+                faces.append((k-26,k-1,k,k-25))
+    mesh('Terrain_Sharada_Western_Spur',vertices,faces,palette[1])
     box('West_Entrance_Podium', ((STAIR_END+WEST)/2,GATE_Y,COURT-.21),
         (WEST-STAIR_END+.24,6,.42), trim, .04)
     for side in (-1,1):

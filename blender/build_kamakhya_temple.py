@@ -428,6 +428,65 @@ def spring_peetha(x,y,floor,m,seed,principal=False):
         lamp.finish(name+'_Oil_Flame-renderonly',(px,py,floor))
 
 
+def chalanta_offerings(s, devi):
+    # Williams, A Visit to Kamakhya, pp. 12–17. The flower covering is
+    # attested. The two casts underneath are deliberately comparative.
+    sin, cos, pi = math.sin, math.cos, math.pi
+    saffron = s.material("Chalanta marigold", (.92,.32,.016), 0,.76)
+    ink = s.material("Chalanta dark enamel", (.025,.012,.009), .12,.41)
+    bronze = s.material("Chalanta cast bronze", (.33,.12,.038), .64,.32)
+    def bead(x,y,z,r,t):
+        s.ellipsoid((x,y,z),(r,r*.82,r),t,9,6)
+    def arc(rx,rz,y,z,span=pi):
+        return [(rx*cos(span*j/32),y,z+rz*sin(span*j/32)) for j in range(33)]
+
+    # Stepped seat, chased arch and beaded edge.
+    for z,r,t in ((.03,.42,bronze),(.059,.438,2),(.092,.401,3),(.125,.386,2)):
+        s.ellipsoid((0,0,z),(r,r*.75,.035),t,40,8)
+    for r,t,w in ((.493,bronze,.035),(.472,2,.015),(.511,2,.011)):
+        s.tube([(-r,.18,.10),*reversed(arc(r,.61+r-.49,.18,.855)),(r,.18,.10)],w,t,12)
+    for j in range(33):
+        a=pi*j/32
+        bead(.493*cos(a),.147,.855+.61*sin(a),.016,2)
+    for side in [-1,1]:
+        for j in range(6):
+            s.rosette((side*.493,.141,.198+j*.116),.047,2,3)
+        # Eyelids, eyebrows, ears and articulated ear pendants.
+        s.tube([(side*.018,-.119,1.065),(side*.045,-.126,1.078),
+                (side*.076,-.099,1.067)],.006,ink)
+        bead(.046*side,-.128,1.046,.009,ink)
+        s.ellipsoid((.123*side,-.044,1.018),(.025,.023,.051),2)
+        s.rosette((.127*side,-.068,.984),.032,2,3)
+        bead(.127*side,-.077,.937,.018,4)
+    s.ellipsoid((0,-.128,1.025),(.015,.019,.036),2)
+    s.tube([(-.033,-.121,.984),(0,-.128,.978),(.033,-.121,.984)],.006,bronze)
+    bead(0,-.119,1.091,.012,3)
+    for j in range(5):
+        r=.135-.017*j
+        z=1.123+j*.042
+        s.ellipsoid((0,.003,z),(r,r,.033),bronze if j%2 else 2,28,9)
+        for k in range(11-j):
+            a=pi*k/(10-j)
+            bead(r*cos(a),-r*sin(a),z,.011,2)
+    s.rosette((0,-.133,1.161),.046,2,3)
+    bead(0,0,1.339,.029,2)
+    # Layered garlands and loose offerings. Vary petal depth to avoid a
+    # repeating flat texture across both figures.
+    for layer in range(4):
+        for j in range(21+layer*3):
+            a=pi*j/(20+layer*3)
+            x=(.16+.05*layer)*cos(a)
+            z=.871-.026*layer-(.21+.086*layer)*sin(a)
+            y=-.149-.028*layer-.021*sin(11*a)
+            tone=(3 if devi else 4, saffron,4,3)[layer]
+            s.rosette((x,y,z),.039+layer*.004,tone if j%7 else 2,saffron,6)
+    for j in range(45):
+        a=j*2.4
+        x=.371*cos(a)
+        y=-.111-.215*abs(sin(a))
+        s.rosette((x,y,.137+.10*(j%5)/5),.048,[3,saffron,4][j%3],saffron,6)
+
+
 def carved_figure(name,position,form,m,scale=1,facing=-math.pi/2):
     # Original iconographic studies where photos do not resolve the form.
     s=Sculpture()
@@ -467,10 +526,7 @@ def carved_figure(name,position,form,m,scale=1,facing=-math.pi/2):
                     (.064,-.091,z+.025),(.097,.012,z)],.012,1,8)
         s.ellipsoid((0,-.11,1.092),(.018,.010,.017),1,12,8)
     if form in ['kameshwari','kameshwara']:
-        for i in range(24):
-            a=math.pi+math.pi*i/23
-            s.ellipsoid((.17*math.cos(a),-.112,.83+.30*math.sin(a)),
-                        (.019,.017,.022),3 if i%6<3 else 4,9,6)
+        chalanta_offerings(s,form=='kameshwari')
     ob=s.finish(name+'-renderonly',position,scale)
     ob.rotation_euler.z=facing
 
@@ -718,27 +774,16 @@ def build():
     altar('Entrance_Ganesh',-43.36,3.29,.046,m,'ganesha',.88)
     block('Chalanta_Simhasana',(-12.95,-2.71,floor+.28),(1.17,2.24,.56),m['stone'],.036)
     for name,y,form in [('Kameshwari',-2.10,'kameshwari'),('Kameshwara',-3.22,'kameshwara')]:
-        carved_figure(name+'_Processional_Study',(-13.05,y,floor+.57),form,m,.79,math.pi)
+        carved_figure(name+'_Processional_Study',(-13.05,y,floor+.57),form,m,.79,math.pi/2)
         point(name,(-13.04,y,floor+1.21),(-11.68,y+.21,floor+.058))
     altar('Batuk_Bhairava',-12.33,2.45,floor,m,'batuk')
     altar('Pancharatna_Manasa',-21.68,-2.45,floor,m,'manasa',.72)
     altar('Pancharatna_Chamunda',-21.68,2.30,floor,m,'chamunda',.81)
     front_relieves(floor,m)
     courtyard_bhairavi(m)
-    for sy in [-1,1]:
-        x=-2.90
-        y=sy*7.24
-        block('Chamunda_Exterior_Granite_Slab',(x,y,.87),(1.39,.29,1.63),m['stone'],.035)
-        carved_figure('Chamunda_Courtyard_Relief',(x,y+sy*.18,.20),'chamunda',m,.93,
-                      math.pi if sy>0 else 0)
-        point('Chamunda_Courtyard_North' if sy==1 else 'Chamunda_Courtyard_South',
-              (x,y+sy*.22,1.02),(x,y+sy*1.86,.121))
-    # The locations and summaries identify the recorded inscriptions.
-    # Cut and worn surfaces are modeled without fabricated letter forms.
-    block('Koch_Reconstruction_Tablet',(-10.92,-4.53,1.77),(1.24,.15,.76),m['rock'],.024)
-    point('Koch_Reconstruction',(-10.92,-4.44,1.77),(-10.92,-2.98,floor+.06))
-    block('Natmandir_Ahom_Dedication_Tablet',(-30.0,3.79,1.51),(1.18,.14,.73),m['rock'],.021)
-    point('Ahom_Dedication',(-30.0,3.72,1.51),(-30.0,2.16,floor+.06))
+    # Survey fig. 80 belongs to Kedareswara, outside this compound.
+    from kamakhya_mandapa import install
+    install(m,floor,block,mesh,point)
 
     foliage(m)
     anchor('Spawn_Point',(-53.1,.01,.126))

@@ -1,7 +1,7 @@
 extends SceneTree
 
 # Integration route probe: the actual TempleWorld and PlayerController, imported
-# temple collision meshes, spawn orientation, and 150 physics frames of forward
+# temple collision meshes, spawn orientation, and at least 150 physics frames of forward
 # movement. This checks the arrival route, not every shrine or a surveyed plan.
 var results: Array[Dictionary] = []
 
@@ -51,7 +51,9 @@ func run() -> void:
 		var collisions: Dictionary = {}
 		var trace: Array[Dictionary] = [{"frame": 0, "position": vector_values(start)}]
 		Input.action_press("move_forward")
-		for frame in range(150):
+		# Cross the whole Kanchi gateway, including both ends of its jambs.
+		var cross_gate: bool = id == "kanchipuram_kamakshi"
+		for frame in range(405 if cross_gate else 150):
 			await physics_frame
 			minimum_height = minf(minimum_height, player.global_position.y)
 			max_drop = maxf(max_drop, start.y - player.global_position.y)
@@ -66,6 +68,8 @@ func run() -> void:
 		var finish := player.global_position
 		var distance: float = Vector2(finish.x-start.x, finish.z-start.z).length()
 		var passed: bool = distance > 4.0 and max_drop < 5.0
+		if cross_gate:
+			passed = passed and maximum_progress > 22.0 and collisions.is_empty() and player.is_on_floor()
 		if not passed:
 			failed += 1
 		var result: Dictionary = {"temple": id, "passed": passed, "horizontal_distance_m": distance, "maximum_forward_progress_m": maximum_progress, "max_drop_m": max_drop, "start": vector_values(start), "finish": vector_values(finish), "is_on_floor_at_finish": player.is_on_floor(), "blocking_collisions": collisions, "forward_rays_at_finish": forward_obstacles(player), "trace": trace}
@@ -78,7 +82,7 @@ func run() -> void:
 	var out := ProjectSettings.globalize_path("res://../output/review/route_qa.json")
 	DirAccess.make_dir_recursive_absolute(out.get_base_dir())
 	var report := FileAccess.open(out, FileAccess.WRITE)
-	report.store_string(JSON.stringify({"scope": "150-frame arrival-route probe, not full temple navigation certification", "temples": results.size(), "failures": failed, "results": results}, "\t"))
+	report.store_string(JSON.stringify({"scope": "Arrival routes, 150 frames or 405 at Kanchi", "temples": results.size(), "failures": failed, "results": results}, "\t"))
 	report.close()
 	print("QA_ROUTES_COMPLETE ", results.size()-failed, "/", results.size(), " pass; report ", out)
 	OS.delay_msec(80)

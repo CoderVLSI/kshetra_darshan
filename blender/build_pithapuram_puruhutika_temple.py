@@ -26,6 +26,7 @@ from common_geometry import (
     create_nandi, export_glb
 )
 from pithapuram_subshrines import build_subshrines
+from deity_detail import Sculpture
 
 
 def export_temple_glb(filepath, apply_modifiers=True):
@@ -296,8 +297,60 @@ def create_pada_gaya_tank(paving, stone, water, colors):
             oval("AttendantBangle", (.71, offset_y + side * .23, 1.94), (.083, .077, .033), yellow)
     for yaw in (-1, 1):
         oval("BrahmaSideHead", (.78, .28 + yaw * .14, 2.11), (.10, .095, .128), gold)
-    create_platform("Gayasura_InscribedPlaqueStone", (x - 1.418, y + .45, -.20),
-                    (.05, .76, .50), stone)
+    # The ghat photograph has a broad dark plaque flanked by two much
+    # smaller plates, just under the lip of the pedestal. Leave text blank.
+    for offset,width,z,height in ((.45,1.00,-.285,.595),(1.27,.33,.041,.202),(-.34,.33,.041,.202)):
+        create_platform("Gayasura_InscribedPlaqueStone", (x - 1.418,y+offset,z),
+                        (.05,width,height),stone)
+    detail=Sculpture()
+    detail.materials.extend([pink,yellow,blue,green,red,cream,gold,stone])
+    def strip(points,r,m):
+        detail.tube(points,r,m,8)
+    def bead(a,b,z,r,m):
+        detail.ellipsoid((a,b,z),(r,r,r),m,12,7)
+    # Visible hand resting on the yellow cloth, with red fingertips.
+    for i in range(5):
+        z=.855+.055*i
+        end=-.637+.046*abs(i-2)
+        strip([(-.521,-.113,z),(-.538,-.31,z+.008),(-.495,end,z-.008)],.029,6)
+        bead(-.496,end,z-.008,.031,4)
+        bead(-.533,-.328,z,.032,3)
+    # Three rear figures. Their faces and dress are schematic. The
+    # photograph resolves a long trident on the viewer's right.
+    for offset in (1.62,.28,-1.86):
+        for side in (-1,1):
+            bead(.628,offset+side*.042,2.132,.012,7)
+            bead(.711,offset+side*.113,2.084,.026,1)
+            strip([(.77,offset+side*.125,1.883),(.72,offset+side*.211,1.719),
+                   (.65,offset+side*.241,2.048)],.036,6)
+            bead(.65,offset+side*.241,2.048,.048,6)
+        for k in range(3):
+            r=.126-.027*k
+            detail.ellipsoid((.761,offset,2.282+.054*k),(r,r,.043),6,15,8)
+        for k in range(2):
+            strip([(.616,offset+.146*math.cos(i*math.pi/16),
+                    1.896-(.116+.049*k)*math.sin(i*math.pi/16)) for i in range(17)],.012,1)
+    strip([(.619,-1.61,1.302),(.619,-1.61,2.611)],.013,6)
+    for side in (-1,1):
+        strip([(.619,-1.61,2.385),(.619,-1.61+side*.104,2.456),
+               (.619,-1.61+side*.086,2.566)],.013,6)
+    # Pink scallop band and painted foliage on both west-facing pillars.
+    for j in range(13):
+        cy=(j-6)*.448
+        strip([(-1.65,cy+.218*math.cos(i*math.pi/20),
+                3.223-.144*math.sin(i*math.pi/20)) for i in range(21)],.029,0)
+        bead(-1.655,cy,3.162,.046,6)
+    for cy in (-2.63,2.63):
+        for j in range(5):
+            for side in (-1,1):
+                strip([(-1.408,cy+side*.091*math.sin(math.pi*i/12),
+                        1.154+.243*j+.019*i) for i in range(13)],.011,3)
+            bead(-1.423,cy,1.256+.243*j,.025,1)
+        for j in range(8):
+            a=math.tau*j/8
+            bead(-1.501,cy+.116*math.cos(a),2.718+.116*math.sin(a),.054,1)
+        bead(-1.508,cy,2.718,.074,4)
+    detail.finish("Gayasura_Pavilion_OrnamentDetail",(x,y,0))
     reference_point("PadaGaya_Ghat", (1.8, -.1, -.3))
     reference_point("Landing_PadaGaya_Ghat", (-1.0, -.1, 0))
     reference_point("Gayasura_Pavilion", (x, y, 1.24))
@@ -602,7 +655,8 @@ def build_pithapuram_puruhutika():
     # Export GLB
     output_path = os.path.join(os.path.dirname(SCRIPT_DIR), "godot", "assets", "models", "pithapuram_puruhutika_kshetra_full.glb")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
-    export_temple_glb(output_path)
+    if not globals().get('DEFER_GLB_EXPORT',False):
+        export_temple_glb(output_path)
     print("Pithapuram Puruhutika build complete!")
 
 

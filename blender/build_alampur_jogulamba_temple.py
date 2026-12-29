@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common_geometry import clear_scene, create_deepam, create_pillar, create_tree
 from common_materials import create_brass_metal, create_flame_emission, create_sandstone, create_water
 from deity_detail import Sculpture, garland, palette
+from south_resident_images import alampur_residents
 from present_day_sites import anchor, box, cylinder, finish, material, sphere
 
 
@@ -221,6 +222,12 @@ def build_temple(stone, roof_stone, trim, brass, flame):
                                (0, d/2, .83*scale, .22), (0, -d/2, .83*scale, .22)]:
             box('Rekha_Vimana_Ratha', (-29.74 + dx, dy, z + .014), (sx, sy, .44), roof_stone, .078)
     sphere('Rekha_Amalaka', (-29.74, 0, 8.61), (1.06, 1.06, .48), roof_stone, 40)
+    # The court photograph shows vertical fluting under the metal finial.
+    for i in range(24):
+        a=math.tau*i/24
+        rib=sphere('Rekha_Amalaka_Rib',(-29.74+.915*math.cos(a),.915*math.sin(a),8.615),
+                   (.208,.137,.47),roof_stone,14)
+        rib.rotation_euler.z=a
     sphere('Rekha_Kalasha', (-29.74, 0, 9.16), (.143, .143, .31), brass, 24)
     box('Jogulamba_Stone_Seat', (-30.95, 0, .87), (1.45, 1.69, .42), trim, .045)
     jogulamba_study((-30.74, 0, 1.08))
@@ -242,10 +249,13 @@ def build_temple(stone, roof_stone, trim, brass, flame):
         box(name + '_Stone_Bay', (x, y + sign * .35, 1.34), (width, .21, 1.30), stone, .027)
         box(name + '_Sill', (x, y, .80), (width + .20, .78, .27), trim, .028)
         target = anchor(name + '_Hall_Anchor', (x, y, .947))
+        if name in ('Chandi','Mundi','Veenapani_Veerabhadra','Saptamatrikas'):
+            target.location.z += .34 if name == 'Saptamatrikas' else .53
         if name == 'Vighneswara':
             target.rotation_euler.z = math.pi if sign < 0 else 0
         anchor(name + '_Landing', (x, y - sign * 1.84, .72))
     build_resident_studies()
+    alampur_residents()
 
 
 def build_pool(stone, paving, rail, water):
@@ -288,6 +298,31 @@ def build_gateway(stone, colors, brass):
             box('East_Gopuram_Stone_Frame', (x+face*2.35, y + side*1.73, 1.83),
                 (.25, .32, 3.66), stone, .04)
     box('East_Gopuram_Lintel', (x, y, 3.64), (4.91, 8.35, .48), stone, .064)
+    red=material('East_Gopuram_Red_Enamel',(.253,.044,.025))
+    box('East_Gopuram_Red_Fascia',(x+2.5,y,3.675),(.14,8.49,.56),red,.022)
+    # Om and trident from the close frontal photograph. The flanking
+    # Telugu inscriptions need a clearer record before transcription.
+    for i in range(12):
+        box('East_Gopuram_Emblem_Crest',(x+2.50,y,3.977+i*.055),
+            (.14,1.47-i*.107,.063),red,.009)
+    emblem=Sculpture()
+    ivory=emblem.material('Alampur_White_Enamel',(.89,.85,.73),0,.55)
+    def stroke(points,r=.034):
+        emblem.tube([(x+2.589,y+u,v) for u,v in points],r,ivory,10)
+    stroke([(-.385,3.844),(-.305,3.926),(-.209,3.95),(-.112,3.911),
+            (-.09,3.828),(-.134,3.757),(-.226,3.726),(-.117,3.69),
+            (-.082,3.596),(-.147,3.512),(-.264,3.518),(-.361,3.59),(-.404,3.67)],.049)
+    stroke([(-.185,3.708),(-.042,3.717),(.041,3.803),(.126,3.879),
+            (.246,3.881),(.314,3.776),(.322,3.632),(.268,3.551),(.164,3.546),
+            (.087,3.624),(.071,3.709)],.045)
+    stroke([(-.169,4.012),(-.095,4.053),(.02,4.061),(.143,4.037),(.205,3.994)],.021)
+    stroke([(0,3.47),(0,4.493)],.019)
+    for side in (-1,1):
+        stroke([(0,4.285),(side*.149,4.287),(side*.188,4.34),
+                (side*.131,4.472)],.024)
+        stroke([(0,4.157),(side*.202,4.092),(side*.202,4.222),(0,4.157)],.02)
+    emblem.ellipsoid((x+2.59,y,4.466),(.034,.045,.083),ivory)
+    emblem.finish('East_Gopuram_Om_Trident_OrnamentDetail')
     decor = Sculpture()
     niche_colors = [decor.material('Gopuram_Detail_Muted_'+str(i), color, 0, .76)
                     for i, color in enumerate(((.24,.40,.46),(.38,.44,.28),(.51,.30,.33),(.52,.41,.22)))]
@@ -301,6 +336,17 @@ def build_gateway(stone, colors, brass):
             center = side * (w + gap) / 4
             box('East_Gopuram_Tala', (x, y+center, z+sz*.46),
                 (d, (w-gap)/2, sz*.93), colors[level % 4], .052)
+            # A projecting central pavilion flanks each dark axial opening.
+            proj_y=y+side*(gap/2+.41*ratio)
+            box('East_Gopuram_Projected_Bay',(x+d/2+.105,proj_y,z+.49*sz),
+                (.22,.83*ratio,.86*sz),colors[(level+2)%4],.015)
+            for j in range(3):
+                box('East_Gopuram_Stepped_Cap',(x+d/2+.115,proj_y,z+sz*(.76+j*.053)),
+                    (.36+.048*j,(.87+j*.125)*ratio,.067),colors[(level+3)%4],.009)
+            for j in range(6):
+                decor.tube([(x+d/2+.238,proj_y+.28*ratio*math.sin(math.pi*k/12),
+                             z+sz*(.16+.088*j+.09*math.cos(math.pi*k/12)))
+                            for k in range(13)],.018,niche_colors[(level+2)%4])
             for face in (-1, 1):
                 end_x = x + face * (d/2+.025)
                 for n, fraction in enumerate((.24,.47,.77)):
@@ -384,7 +430,8 @@ def build_alampur_jogulamba():
     build_gateway(gate_stone, gate_colors, brass)
     anchor('Spawn_Point', (43.4, 0, .06))
     anchor('Arrival_Facing', (-16.0, .0, 1.0))
-    finish('alampur_jogulamba')
+    if not globals().get('DEFER_GLB_EXPORT',False):
+        finish('alampur_jogulamba')
 
 
 if __name__ == '__main__':

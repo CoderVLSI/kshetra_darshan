@@ -95,11 +95,52 @@ def companion(name, position, angle, height, seated=False):
                height*.033,p['black'],13)
         s.ellipsoid(hand,(.041*height,.037*height,.059*height),p['black'])
     if name.startswith('Ardhanari'):
-        for i in range(4):
-            s.rosette((-.091,-.098,.41+i*.11),.044,p['gold'],p['red'])
+        # A single body with the Shakti half on the figure's own left.
+        for i in range(12):
+            u=i/11
+            s.tube([(.206*u,-.085,.77),(.16*u,-.104,.571),
+                    (.026+.220*u,-.122,.133)],.015,p['gold' if i in (0,11) else 'red'])
+        for i in range(6):
+            s.tube([(-.032,.052,1.428),(-.165,.061,1.41-.041*i),
+                    (-.211,.08,1.33-.046*i)],.017,p['black'])
+        s.tube([(.205,-.071,1.002),(.097,-.161,.877),
+                (.008,-.178,.784)],.025,p['red'])
+    if name.startswith('Ayyappan'):
+        # Join the seated thighs to the torso and the stone seat.
+        s.ellipsoid((0,0,.328),(.243,.139,.216),p['red'])
+        s.ellipsoid((0,.004,.052),(.447,.231,.065),p['black'])
+        for side in (-1,1):
+            s.tube([(side*.122,-.02,.343),(side*.29,-.074,.271),
+                    (side*.045,-.197,.196)],.071,p['black'],12)
+            s.ellipsoid((side*.034,-.193,.197),(.105,.049,.047),p['black'])
     garland(s,p,height*.19,height*.63,height*.37,-.119*height,31)
     obj=s.finish(name,position)
     obj.rotation_euler.z=angle
+
+
+def shasta_family(transform,angle,base):
+    # CEC lists Poorna and Pushkala alongside Shasta. The text gives no
+    # left/right assignment, so the paired studies have no side-specific names.
+    companion('Ayyappan_Iconographic_Study',tuple(transform@Vector((0,.1,base))),angle,1.19,True)
+    for side in (-1,1):
+        s=Sculpture()
+        p=palette(s)
+        setup_murti(s,p,1.0,False)
+        for i in range(18):
+            a=math.tau*i/18
+            s.tube([(.119*math.cos(a),.022+.085*math.sin(a),.492),
+                    (.135*math.cos(a),.013+.093*math.sin(a),.282),
+                    (.171*math.cos(a),.106*math.sin(a),.081)],.027,
+                   p['gold' if i==13 else 'red'],7)
+        for sign in (-1,1):
+            hand=(sign*.151,-.123,.445)
+            s.tube([(sign*.13,.015,.636),(sign*.198,-.01,.491),hand],.031,p['black'])
+            s.ellipsoid(hand,(.031,.029,.046),p['black'])
+            s.ellipsoid((sign*.159,-.104,.453),(.036,.031,.012),p['gold'])
+        garland(s,p,.139,.641,.297,-.142,21)
+        obj=s.finish('Shasta_Poorna_Pushkala_Companion_Study',
+                     tuple(transform@Vector((side*.625,.071,base))),.91)
+        obj.rotation_euler.z=angle-side*.13
 
 
 def adi_shankara(position, angle, base):
@@ -149,8 +190,9 @@ def shrine(name, x, y, angle, stone, floor=.15, approach=2.15):
     for side in [-1,1]:
         cube(name+'_Niche_Jamb',(side*.99,0,floor+1.38),(.24,1.14,2.76),stone,.038)
     cube(name+'_Niche_Canopy',(0,0,floor+2.85),(2.32,1.30,.19),stone,.043)
-    cube(name+'_Pedestal',(0,.08,floor+.19),(1.37,.83,.38),stone,.034)
-    target_height = {'Arupa_Lakshmi':.99, 'Kalvar_Perumal':1.18}.get(name,.11)
+    cube(name+'_Pedestal',(0,.08,floor+.19),(1.76 if name=='Ayyappan' else 1.37,.83,.38),stone,.034)
+    target_height = {'Arupa_Lakshmi':.99, 'Kalvar_Perumal':1.18,
+                     'Ayyappan':1.01, 'Ardhanari':1.17}.get(name,.11)
     anchor(name+'_Anchor',(0,.02,floor+target_height))
     anchor(name+'_Landing',(0,-approach,floor+.02))
     bpy.context.view_layer.update()
@@ -218,8 +260,6 @@ def front_mandapa():
         x,y=point(px,py)
         create_shikhara('Golden_Kamakshi_Vimana' if mat==gold else 'Kamakshi_Subsidiary_Vimana',
                         (x,y,5.61),w,h,4,mat,'dravidian')
-    anchor('Spawn_Point',(12.35,-45.0,.065))
-    anchor('Arrival_Facing',(13.65,-27.0,.065))
     anchor('Kamakshi_Darshan_Landing',(0,1.67,.30))
     anchor('Sanctum_Lamp_Position',(0,2.8,2.76))
     # Ritual apparatus has a dedicated footprint before the installed image.
@@ -262,10 +302,10 @@ def front_mandapa():
             vishnu('Kalvar_Perumal_Four_Arm_Study',(x,y-.053,z+.38),angle,'standing')
         elif name=='Adi_Shankara':
             adi_shankara(tuple(transform@Vector((0,.10,z+.38))),angle,charcoal)
+        elif name=='Ayyappan':
+            shasta_family(transform,angle,z+.38)
         else:
-            companion(name+'_Iconographic_Study',tuple(transform@Vector((0,.10,z+.38))),
-                      angle,1.19 if name=='Ayyappan' else 1.51,
-                      name=='Ayyappan')
+            companion(name+'_Iconographic_Study',tuple(transform@Vector((0,.10,z+.38))),angle,1.51)
     # A whole architectural destination for the pillared comparison views.
     for name,px,py,z,offset in [('Shukrawara_Mandapam',1018,1158,1.1,4.1),
                                 ('Navaratri_Mandapam',460,450,1.1,4.1)]:

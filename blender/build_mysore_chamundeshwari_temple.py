@@ -271,11 +271,39 @@ def nandi(position):
     s.ellipsoid((0,.03,.55),(.21,.26,.22),black)
     s.ellipsoid((0,.245,.44),(.165,.243,.228),black)
     s.ellipsoid((0,.465,.40),(.149,.156,.112),black)
+    relief=s.material('Chamundi_Nandi_CarvedBands',(.062,.055,.05),0,.40)
     for side in [-1,1]:
         s.ellipsoid((side*.17,.11,.136),(.136,.263,.101),black)
         s.ellipsoid((side*.176,.31,.582),(.133,.085,.066),black)
-        s.tube([(side*.103,.349,.575),(side*.142,.319,.675),(side*.122,.305,.756)],.025,p['gold'])
-    s.tube([(-.166,.288,.58),(-.111,.41,.336),(0,.432,.292),(.11,.41,.336),(.16,.288,.58)],.025,p['gold'])
+        s.tube([(side*.103,.349,.575),(side*.142,.319,.675),(side*.122,.305,.756)],.032,black)
+        s.ellipsoid((side*.117,.399,.515),(.027,.021,.027),relief)
+        s.ellipsoid((side*.122,.416,.519),(.013,.009,.012),black)
+        s.ellipsoid((side*.069,.609,.419),(.023,.011,.015),relief)
+        s.ellipsoid((side*.251,-.39,.169),(.105,.183,.141),black)
+        s.ellipsoid((side*.279,-.223,.09),(.064,.098,.06),relief)
+        s.ellipsoid((side*.252,.001,.084),(.079,.131,.053),black)
+        for z in (.622,.649):
+            s.ellipsoid((side*.126,.329,z),(.044,.043,.014),relief,18,8)
+        s.tube([(side*.159,.155,.63),(side*.281,-.018,.456),
+                (side*.294,-.266,.414),(side*.185,-.48,.484)],.016,relief)
+        for j in range(10):
+            s.ellipsoid((side*.289,-.026-j*.026,.423-.047*math.sin(j*.33)),
+                        (.014,.015,.032),relief,12,7)
+    # Gallery 512B shows the carved chains, bell row and pendant integrated
+    # with the dark surface, including the bands at the base of each horn.
+    for k in range(3):
+        points=[]
+        for i in range(33):
+            a=math.pi*i/32
+            points.append(((.195+.023*k)*math.cos(a),.136+.304*math.sin(a)-.014*k,
+                           .545-.036*k-(.195+.048*k)*math.sin(a)))
+        s.tube(points,.012,relief)
+        for x,y,z in points[1::2]:
+            s.ellipsoid((x,y,z-.012),(.018,.019,.022),relief,12,8)
+            if k==1:
+                s.ellipsoid((x,y,z-.035),(.023,.023,.012),relief,12,7)
+    s.ellipsoid((0,.416,.157),(.056,.049,.07),relief)
+    s.ellipsoid((0,.423,.103),(.083,.072,.029),relief)
     return s.finish('Chamundi_Small_Nandi_Study',position)
 
 
@@ -362,6 +390,16 @@ def build():
     anchor('Spawn_Point',(0,-40.35,.055))
     for side in [-1,1]:
         box('East_Frontage',(side*12.78,-29.47,1.6),(10.91,.73,3.2),sand,.04)
+        # District view of the low shaded range under a pierced parapet.
+        box('Frontage_Shade_Roof',(side*12.78,-30.21,3.22),(11.42,2.39,.22),cream,.024)
+        box('Frontage_Shadow_Band',(side*12.78,-31.35,3.05),(11.39,.13,.19),granite,.018)
+        for i in range(6):
+            column('East_Frontage_Post',side*(7.54+i*2.079),-31.02,0,3.10,.29,sand)
+        for i in range(15):
+            x=side*(7.59+i*.742)
+            box('East_Frontage_Finial_Base',(x,-31.16,3.394),(.54,.31,.14),cream,.017)
+            sphere('East_Frontage_Finial',(x,-31.16,3.573),(.143,.143,.177),cream,12)
+            sphere('East_Frontage_Finial_Tip',(x,-31.16,3.78),(.062,.062,.083),cream,10)
         box('Prakara_Long_Wall',(side*18,0,1.60),(.63,61,3.2),sand,.035)
         for y in range(-27,32,4):
             box('Prakara_Buttress',(side*17.61,y,1.60),(.52,.56,3.20),ochre,.026)
@@ -518,4 +556,5 @@ def build():
 
 if __name__ == '__main__':
     build()
-    finish('mysore_chamundeshwari')
+    if not globals().get('DEFER_GLB_EXPORT',False):
+        finish('mysore_chamundeshwari')

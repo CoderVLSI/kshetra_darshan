@@ -49,6 +49,8 @@ func run() -> void:
 	world.free()
 	await process_frame
 	for site in [
+		{"id": "kamakhya", "destinations": 24, "label": "Kamakhya"},
+		{"id": "kashi_vishalakshi", "destinations": 11, "label": "Kashi"},
 		{"id": "madurai_meenakshi", "destinations": 59, "label": "Madurai"},
 		{"id": "kolhapur_mahalakshmi", "destinations": 64, "label": "Kolhapur"},
 		{"id": "jajpur_biraja", "destinations": 32, "label": "Biraja",
@@ -85,6 +87,23 @@ func run() -> void:
 			check(destination.available, "%s destination needs a landing: %s" % [site.label, destination.id])
 			check(destination.placement_status == "existing_model_anchor",
 				"%s destination needs an authored shrine anchor: %s" % [site.label, destination.id])
+		if site.id == "kamakhya":
+			var model := temple.get_node("TempleModelHolder") as Node3D
+			check(model.find_child("Chamunda_Courtyard_North_Anchor", true, false) == null, "Kedareswara panels must stay outside the main precinct")
+			for stone in ["Koch_Reconstruction", "Ahom_Dedication"]:
+				check(model.find_child(stone + "_Epigraphic_Strokes*", true, false) is MeshInstance3D, "Missing inscription study " + stone)
+			for visit in ["kameshwari", "kameshwara", "tara_gateway", "tara_shelter", "lakshmi_mandapa", "saraswati_mandapa", "saraswati_bhoga", "sadasiva_bhoga", "koch_inscription", "ahom_inscription"]:
+				check(temple.shrine_registry.teleport_to(visit) and temple.player.viewing_shrine, "Kamakhya relief or inscription view missing " + visit)
+		if site.id == "kolhapur_mahalakshmi":
+			var model := temple.get_node("TempleModelHolder") as Node3D
+			for bay in ["bharata", "mahakali", "gajalakshmi", "vitthal_rakhmai", "nagmandir", "dashavatara", "rama_panchayatana", "niranjan_samadhi"]:
+				check(model.find_child("RenderOnly_Kolhapur_Study_" + bay, true, false) is MeshInstance3D, "Missing named Kolhapur bay " + bay)
+			check(temple.shrine_registry.teleport_to("bharata"), "Bharata landing missing")
+			var bharata := model.find_child("Kolhapur_bharata", true, false) as Node3D
+			var mahakali := model.find_child("Kolhapur_mahakali", true, false) as Node3D
+			check(bharata != null and mahakali != null and
+				temple.player.global_position.distance_to(mahakali.global_position) < bharata.global_position.distance_to(mahakali.global_position),
+				"Bharata must be viewed from inside the Mahakali hall")
 		if site.id == "ujjain_mahakali":
 			check(temple.shrine_registry.teleport_to("sri_yantra"), "Harsiddhi Sri Yantra must be a map destination")
 			check(temple.player.pitch_angle > .30, "The camera must look up at Harsiddhi's Sri Yantra")
@@ -118,6 +137,18 @@ func run() -> void:
 					"Missing Pada Gaya sculpture " + artwork)
 		if site.id == "draksharama_manikyamba":
 			var model := temple.get_node("TempleModelHolder") as Node3D
+			# A safe teleport can still look along a row of figures edge-on.
+			for bay in ["Vatuka_Bhairava", "Kumara_Group", "Saptamatrikas"]:
+				var center := model.find_child(bay + "_Anchor", true, false) as Node3D
+				var front := model.find_child(bay + "_Gallery_Landing", true, false) as Node3D
+				check(center != null and front != null, "Missing gallery marks for " + bay)
+				if not center or not front:
+					continue
+				check(temple.shrine_registry.teleport_to(bay.to_lower()) and temple.player.viewing_shrine,
+					"Missing gallery view for " + bay)
+				var axis := (front.global_position - center.global_position) * Vector3(1, 0, 1)
+				var actual: Vector3 = (temple.player.global_position - center.global_position) * Vector3(1, 0, 1)
+				check(axis.normalized().dot(actual.normalized()) > .9, "Sideways gallery view for " + bay)
 			for node in ["Sankaranarayana_Intertwined_Trunks", "Sankaranarayana_Vishnu_Study",
 					"Sankaranarayana_Naga_Reliefs_OrnamentDetail", "Sankaranarayana_Shiva_Linga"]:
 				check(model.find_child(node, true, false) != null, "Missing Sankaranarayana object " + node)

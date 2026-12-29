@@ -161,6 +161,12 @@ def boundary(base_wall, light, gold):
         width,depth,height,tiers=(18.5,10.1,21.5,7) if name=='East' else (12.8,7.45,15.4,5)
         gate_x=a[0]+sum((g[i]-a[i])*axis[i] for i in range(2))*axis[0]
         gate_y=a[1]+sum((g[i]-a[i])*axis[i] for i in range(2))*axis[1]
+        if name == 'East':
+            # Align both the visitor and the spring arm to the projected gate
+            # centre. The opening is narrower than the stucco facade.
+            for mark, distance in [('Spawn_Point', -16), ('Arrival_Facing', 14)]:
+                anchor(mark, (gate_x + axis[1]*distance,
+                              gate_y - axis[0]*distance, .065))
         edge_a=(gate_x-axis[0]*width*.47,gate_y-axis[1]*width*.47)
         edge_b=(gate_x+axis[0]*width*.47,gate_y+axis[1]*width*.47)
         for u,v in [(a,edge_a),(edge_b,b)]:

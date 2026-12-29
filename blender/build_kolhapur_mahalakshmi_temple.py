@@ -453,7 +453,9 @@ def inner(m):
     niche("umashankar",-24.6,3.5,.44,(0,-1),(-24.6,1.0,.44),m)
     niche("jay",-10.7,2.38,.44,(0,-1),(-11.9,1,.44),m)
     niche("vijay",-10.7,-2.38,.44,(0,1),(-11.9,-1,.44),m)
-    niche("bharata",-14.6,10.4,.46,(0,-1),(-13.7,7.80,.44),m)
+    # Both the south-wall niche and visitor belong inside the hall.
+    # The previous outside view looked through the solid wall beside the door.
+    niche("bharata",-14.6,10.4,.46,(0,1),(-14.6,12.15,.44),m)
     niche("shatrughna",-13.3,18.3,.24,(0,1),(-13.3,20.9,0),m)
     niche("yantra",-13.9,12.9,.45,(1,0),(-11,12.6,.44),m)
     niche("surya",-15.2,8.08,.34,(-1,0),(-17.3,8.08,0),m)
@@ -630,6 +632,8 @@ def build():
     slab("Ground_Main",-79,32,-34,47,-.35,0,m["paving"])
     inner(m)
     surrounding_precinct(m)
+    from kolhapur_precinct_images import install_studies
+    install_studies()
     roofed_context(m)
     anchor("Spawn_Point",(-65.7,0,0))
     anchor("Arrival_Facing",(-49,0,0))

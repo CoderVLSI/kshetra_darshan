@@ -65,12 +65,46 @@ def tower(brick, surki, dark):
     bands = [(6.30,7.35,7.20,12.48), (13.06,5.74,5.31,24.64),
              (25.10,3.98,3.64,30.71), (31.14,2.31,2.01,36.19)]
     for i,(start,bottom,top,end) in enumerate(bands):
+        if i:
+            previous=bands[i-1]
+            # Close the gap between the ledge and the next setback.
+            tower_surface('Pandua_Minar_Shoulder',[(previous[3]+.41,previous[2]-.02),
+                          (start+.015,bottom+.075)],0,surki)
         tower_surface(f'Pandua_Minar_Shaft_{i+1}', [(start,bottom),(end,top)],
                       (.065,.06,.047,.012)[i], surki)
         tower_surface(f'Pandua_Minar_Cornice_{i+1}',
                       [(end-.22,top+.02),(end-.12,top+.17),(end+.03,top+.23),
                        (end+.17,top+.23),(end+.18,top+.10),(end+.37,top+.09),
                        (end+.45,top-.01)], 0, surki)
+    # Short overlapping patches of exposed coursing on the battered skirt.
+    # Follow its change in slope and leave sections of visible underlayer.
+    clay=material('Pandua_Spalled_Fired_Brick',(.41,.18,.105))
+    mortar=material('Pandua_Weathered_Lime_Joint',(.34,.229,.155))
+    rng=random.Random(401)
+    verts,faces,colors=[],[],[]
+    for row in range(23):
+        n=round(2*math.pi*(8.99-.061*row)/.53)
+        for k in range(n):
+            angle=math.tau*(k+.5*(row%2))/n
+            if math.sin(angle*9+row*.21)+.72*math.cos(13*angle-row*.32)<-.18:
+                continue
+            idx=len(verts)
+            offset=rng.uniform(.013,.049)
+            for thickness in (-.044,offset):
+                for u,v in [(0,0),(.967,0),(.967,.91),(0,.91)]:
+                    z=2.25+(row+v)*.163
+                    a=angle+u*math.tau/n
+                    r=(9.10-(z-2.24)*.22 if z<=3.15 else 8.90-(z-3.15)*.523)+thickness
+                    verts.append((TOWER_X+r*math.cos(a),TOWER_Y+r*math.sin(a),z))
+            tint=rng.choice([0,0,1,1,2])
+            for indices in [(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]:
+                faces.append(tuple(idx+j for j in indices))
+                colors.append(tint)
+    skirt=solid('Pandua_Minar_Weathered_Skirt-renderonly',verts,faces,brick)
+    skirt.data.materials.append(clay)
+    skirt.data.materials.append(mortar)
+    for face,index in zip(skirt.data.polygons,colors):
+        face.material_index=index
     tower_surface('Pandua_Minar_Restored_Crown',
                   [(36.47,1.82),(36.81,1.74),(37.04,1.42),(37.21,1.16),
                    (37.40,1.09),(37.75,.82),(37.98,.52),(38.33,.36),(38.71,.25)],0,surki)
@@ -178,8 +212,41 @@ def column(x,y,h,stone):
     cylinder('Bari_Masjid_Reused_Basalt_Plinth',(x,y,FLOOR+.075),.29,.15,stone)
     cylinder('Bari_Masjid_Reused_Basalt_Shaft',(x,y,FLOOR+h/2),.22,h,stone,vertices=8)
     if h > 1.0:
-        for z,r,d in [(h*.19,.245,.085),(h*.67,.243,.105),(h*.85,.29,.15),(h,.39,.19)]:
+        for z,r,d in [(h*.19,.245,.085),(h*.67,.243,.105),(h*.85,.29,.15),(h-.09,.32,.095)]:
             cylinder('Bari_Masjid_Reused_Basalt_Band',(x,y,FLOOR+z),r,d,stone,vertices=12)
+        box('Bari_Masjid_Square_Abacus',(x,y,FLOOR+h+.02),(.75,.75,.17),stone,.028)
+
+
+def broken_springing(brick,weathered):
+    # Horizontal, corbelled remnants just above the transverse arches,
+    # particularly visible in ASI Kolkata's second and third plates.
+    rng=random.Random(121)
+    verts,faces,tints=[],[],[]
+    for sign in (-1,1):
+        for pier in range(4):
+            x=MOSQUE_X+(pier-1.5)*3.76
+            for course in range(14):
+                count=3+course//2
+                for j in range(count):
+                    if course>9 and rng.random()<.19*(course-9):
+                        continue
+                    cx=x+(j-(count-1)/2)*.304
+                    if abs(cx-MOSQUE_X)>5.93:
+                        continue
+                    low=3.21+course*.116
+                    projection=.41+max(0,course-5)*.04+rng.uniform(.016,.056)
+                    base=len(verts)
+                    for z in (low,low+.107):
+                        for u,d in [(-.148,.27),(.148,.27),(.148,projection),(-.148,projection)]:
+                            verts.append((cx+u,3.68+sign*d,z+rng.uniform(-.006,.006)))
+                    tint=int(rng.random()<.44)
+                    for face in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]:
+                        faces.append(tuple(base+k for k in face[::sign]))
+                        tints.append(tint)
+    obj=solid('Bari_Masjid_Ragged_Corbels-renderonly',verts,faces,brick)
+    obj.data.materials.append(weathered)
+    for face,index in zip(obj.data.polygons,tints):
+        face.material_index=index
 
 
 def mosque(brick, light_brick, stone, worn, grass):
@@ -289,6 +356,7 @@ def mosque(brick, light_brick, stone, worn, grass):
                             (.73,.42,.42),worn,.05)
                 piece.rotation_euler.z = rng.uniform(-.8,.8)
     niche_details(brick, light_brick)
+    broken_springing(brick,light_brick)
     mimbar(stone, worn)
     anchor('BariMasjid_Ruins',(EAST,0,2.20))
     anchor('BariMasjid_Ruins_Landing',(EAST+7.9,0,.045))

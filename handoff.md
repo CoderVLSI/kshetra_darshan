@@ -1,6 +1,8 @@
 # Kshetra Darshan handoff
 
-Updated 15 December 2026. All eighteen traditional scenes have new Blender exports. This remains an interpretive preview. It lacks a complete measured survey and many installed images and inscriptions still need authentication.
+All eighteen traditional scenes have new Blender exports. This remains an interpretive preview. It lacks a complete measured survey and many installed images and inscriptions still need authentication.
+
+The latest evidence and limitations are in `research/2026-12-17/`. The pass adds 31 separately modeled Kolhapur studies and a Draksharama gallery. Kamakhya now has six additional reliefs, two processional close-ups and separate displays for the published Koch text and surviving strokes of the Ahom record. Two detached panels attributed to a different temple have been removed from Kamakhya. The gallery arrangements, exact wall positions and comparative deity figures remain provisional.
 
 Selecting an image, relief or dedicated viewpoint on the map opens an eye-level view with the name and tradition in the upper left. Movement, jumping, prayer and other rituals restore the walking camera. V returns to third person. The character no longer obscures the image when arriving from the map. Manual first-person walking is preserved when leaving by movement.
 
@@ -24,7 +26,18 @@ Kanchi’s Vasantha Mandapam follows the restoration plan’s separate terrace, 
 
 Mahur uses the district’s five-by-four-foot dimensions and photograph for the Renuka mask. The map lands visitors at the Sabha Mandapa outside the silver-clad doorway. The heritage panel credits the separate Ekaveerika tradition documented by National Sanskrit University. Mahur’s exact roof geometry, installed subsidiary images and original doorway lettering still require better references.
 
-Current status is a playable procedural preview with 21 scenes and 425 mapped destinations, with six additional searchable records whose positions remain unverified. Ujjain has 16 named stops including the painted Sri Yantra, the twin deepastambhas, Karkoteshwar, the sunken Shakti Peeth and the covered baoli. Jajpur has 30 mapped stops including the east lion gate, Girija’s sanctuary, Nabhi Gaya, the recessed Ishaneshwara shrine, Bagalamukhi’s doorway and the two Deva Sabha halls. Kolhapur has 64 named destinations spanning the western timber hall, the three sanctums, the upper Matulinga shrine, the four gates and the named court bays. Madurai has 59 named stops. Its twin east-facing sanctuaries, inner prakaras, Golden Lily Tank, northeastern Thousand Pillar Hall and separate approach halls follow the archival plans and aerial imagery. Jwalamukhi has 18 named stops across the flame chamber and terraces. Sharada Peeth has eight stops around its roofless sanctuary and enclosure. Kamakhya has 20 stops in its main compound, and Srisailam has 47. The files under `research/2026-11-16/` record the earlier audit, and `godot/data/reference_notes.json` contains the sources and limits for current scenes.
+Current status is a playable procedural preview with 21 scenes and 429 mapped destinations, with six additional searchable records whose positions remain unverified. Ujjain has 16 named stops including the painted Sri Yantra, the twin deepastambhas, Karkoteshwar, the sunken Shakti Peeth and the covered baoli. Jajpur has 30 mapped stops including the east lion gate, Girija’s sanctuary, Nabhi Gaya, the recessed Ishaneshwara shrine, Bagalamukhi’s doorway and the two Deva Sabha halls. Kolhapur has 64 named destinations spanning the western timber hall, the three sanctums, the upper Matulinga shrine, the four gates and the named court bays. Madurai has 59 named stops. Its twin east-facing sanctuaries, inner prakaras, Golden Lily Tank, northeastern Thousand Pillar Hall and separate approach halls follow the archival plans and aerial imagery. Jwalamukhi has 18 named stops across the flame chamber and terraces. Sharada Peeth has eight stops around its roofless sanctuary and enclosure. Kamakhya has 24 stops in its main compound, and Srisailam has 47. The files under `research/2026-11-16/` record the earlier audit, and `godot/data/reference_notes.json` contains the sources and limits for current scenes.
+
+The Kanchi spawn and viewing axis now derive from the projected east gateway center in the restoration plan. The longer Kanchi route probe covers the approach and the full passage. The Bharata viewing position is inside Kolhapur’s Mahakali hall. Draksharama uses a search near its authored landing when a column obstructs the intended position. Shrine names wait for the camera visibility pass and move above the player when needed. Close-up lighting switches off on returning to the walking view.
+
+## Visual review
+
+From the repository root, use the Godot 4.7.1 executable on your PATH. The first command requires graphics output and captures the arrival, overhead view and selected map stops in each traditional scene. The second builds a local gallery with evidence links and limitations. Open `output/review/temple-review.html` alongside the PNG files.
+
+```powershell
+godot --audio-driver Dummy --path godot --rendering-method gl_compatibility --fixed-fps 60 --script (Resolve-Path research/2026-12-17/capture.gd).Path
+python research/2026-12-17/gallery.py
+```
 
 ## Run
 

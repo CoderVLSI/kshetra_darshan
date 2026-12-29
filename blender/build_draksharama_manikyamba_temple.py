@@ -9,6 +9,8 @@ from common_geometry import clear_scene, create_gopuram, create_mandapa, create_
 from common_materials import create_gold_metal, create_granite_stone, create_white_marble
 from deity_detail import Sculpture, garland, palette
 from draksharama_tree_court import build_sankaranarayana
+from draksharama_gallery import gallery_image
+from south_resident_images import draksharama_residents
 from present_day_sites import anchor, box, cylinder, finish, linga, material, sphere
 
 
@@ -194,6 +196,15 @@ def shrine_bay(name, xyz, yaw, stone, wide=2.65):
     box(name + "_Pedestal", (0, .4, .24), (wide * .72, .83, .48), stone, .05)
     anchor(name + "_Anchor", (0, .18, .42))
     transform = Matrix.Translation(xyz) @ Matrix.Rotation(yaw, 4, 'Z')
+    if name in ('Nataraja','Lakshmi_Narayana','Brahma','Vatuka_Bhairava','Mahishasuramardini'):
+        gallery_image(name,(0,.35,.48),0)
+        bpy.data.objects[name + "_Anchor"].location.z = 1.24
+    if name in ('Virabhadra','Dikpalakas','Saptamatrikas','Kumara_Group','Dakshinamurti','Kala_Bhairava'):
+        bpy.data.objects[name + "_Anchor"].location.z = .81 if name in ('Dikpalakas','Saptamatrikas') else 1.20
+    if name in ('Nataraja','Lakshmi_Narayana','Brahma','Vatuka_Bhairava','Mahishasuramardini',
+                'Virabhadra','Dikpalakas','Saptamatrikas','Kumara_Group','Dakshinamurti'):
+        # Look straight into the open side of this bay, not across its jamb.
+        anchor(name + "_Gallery_Landing", (0, -2.36, .08))
     rotate_new_objects(previous, transform)
 
 
@@ -408,6 +419,7 @@ def build_draksharama():
         shrine_bay(name,pos,yaw,stone,2.2)
     linga("Vijayeswara_Linga", (13.5,-25.8,.48), .72, stone)
     build_kala_bhairava(stone, white)
+    draksharama_residents()
     create_mandapa("East_Nandi_Mandapa", (41,0,0), width=8.7, depth=8,
                    height=3.8, pillar_count_x=3, pillar_count_y=2, mat_stone=stone, mat_floor=paving)
     nandi = create_nandi("Bhimeswara_Nandi", (0,0,0), scale=1.9, mat=stone)
@@ -423,7 +435,8 @@ def build_draksharama():
 
     # The satellite view places the east axis about 21 degrees north of east.
     rotate_new_objects(set(), Matrix.Rotation(math.radians(21),4,'Z'))
-    finish("draksharama_manikyamba")
+    if not globals().get('DEFER_GLB_EXPORT',False):
+        finish("draksharama_manikyamba")
 
 
 build_draksharama()

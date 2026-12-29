@@ -182,6 +182,52 @@ def build_attendant_study(name, position, hanuman=False):
     return study.finish(name, position)
 
 
+def district_presentation(mask):
+    """Motifs visible in Nanded district's frontal photograph of Renuka."""
+    from west_sanctum_relief import Relief
+
+    # The crescent and point form the upper part of a red Om in the photo.
+    # Move just those two red paint components of the existing face mesh.
+    ruby = next(i for i,m in enumerate(mask.data.materials) if m.name.startswith("Detail_RubySilk"))
+    painted = {v for p in mask.data.polygons if p.material_index == ruby for v in p.vertices}
+    for i in painted:
+        v=mask.data.vertices[i].co
+        if abs(v.x)<.056 and v.y<-.28 and 1.0<v.z<1.07:
+            v.x=.018+v.x*.47
+            v.z=1.047+(v.z-1.01)*.51
+            v.y=-.235+(.92*(v.z-1.047))
+    s=Relief()
+    def trace(points):
+        # Quadratic strokes projected onto the turmeric-painted forehead.
+        path=[]
+        for a in range(0,len(points)-2,2):
+            for j in range(9):
+                t=j/9
+                x,z=[sum(w*points[a+k][axis] for k,w in
+                         enumerate(((1-t)**2,2*t*(1-t),t*t))) for axis in (0,1)]
+                path.append((x,-.27*math.sqrt(1-(x/.53)**2-((z-.67)/.59)**2)-.023,z))
+        s.tube(path,.005,s.p["red"])
+    trace([(-.033,1.029),(-.001,1.042),(-.004,1.019),(-.006,1.010),(-.024,1.009),
+           (.006,1.012),(-.002,.993),(-.012,.975),(-.059,1.006)])
+    trace([(-.006,1.011),(.007,1.022),(.012,1.002),(.021,.966),(.037,.989),
+           (.042,.996),(.029,1.017),(.025,1.033),(.046,1.026),
+           (.059,1.018),(.047,1.008),(.037,1.001),(.033,1.009)])
+    s.finish("RenderOnly_Renuka_Forehead_Om",mask.location).scale.z=mask.scale.z
+
+    # Fluted silver lamp at the viewer's left with shallow lobed pan.
+    s=Relief()
+    for i in range(32):
+        r=.044+.012*math.cos(i*.54)
+        s.ellipsoid((-.794,4.14,.77+i*.029),(r,r,.023),s.p["silver"],20,8)
+    for z,r,h in ((.787,.137,.043),(.842,.087,.039),(1.693,.088,.066),(1.75,.157,.034)):
+        s.ellipsoid((-.794,4.14,z),(r,r,h),s.p["silver"],28,10)
+    for i in range(8):
+        a=math.tau*i/8
+        s.ellipsoid((-.794+.133*math.cos(a),4.14+.133*math.sin(a),1.775),
+                    (.047,.047,.026),s.p["silver"],14,8)
+    s.finish("RenderOnly_Renuka_Ribbed_Lamp")
+
+
 def build_mahur_renuka():
     clear_scene()
 
@@ -248,7 +294,7 @@ def build_mahur_renuka():
                     size=(1.82,.94,.25), mat=mat_hill_rock)
     from west_sanctum_relief import renuka_relief
     renuka_relief((0,4.28,.68))
-    renuka_face("Deity_Renuka", (0,4.28,.68))
+    district_presentation(renuka_face("Deity_Renuka", (0,4.28,.68)))
     marker("Renuka_Darshan_Landing", (0,.34,.55))
 
     # 5. Mandapa: Hilltop stone pillared hall

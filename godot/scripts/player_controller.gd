@@ -24,6 +24,7 @@ signal shrine_view_ended
 
 var is_first_person: bool = false
 var viewing_shrine := false
+var shrine_fill := SpotLight3D.new()
 var walking_pitch := 0.0
 @onready var walking_fov: float = camera.fov
 var default_arm_length: float = 3.8
@@ -63,6 +64,16 @@ func _ready() -> void:
 		aarti_particles.emitting = false
 	
 	_setup_devotee_model()
+	# A single warm, off-axis fill for the deep recesses in close-up views.
+	# Keep it independent of both the walking camera and the ritual flame.
+	shrine_fill.name = "DarshanFill"
+	shrine_fill.visible = false
+	shrine_fill.light_color = Color(1.0, .88, .72)
+	shrine_fill.light_specular = .28
+	shrine_fill.spot_angle = 51.0
+	shrine_fill.spot_angle_attenuation = 1.35
+	shrine_fill.spot_attenuation = .72
+	add_child(shrine_fill)
 	# SpringArm must test the environment, never the player's own capsule.
 	camera_arm.add_excluded_object(get_rid())
 	camera_arm.spring_length = default_arm_length
@@ -380,11 +391,19 @@ func view_shrine(target: Vector3, view_height: float) -> void:
 	# through a doorway or moving the camera inside a sculpture.
 	var distance := camera_arm.global_position.distance_to(target)
 	camera.fov = clampf(rad_to_deg(2.0 * atan2(view_height * .5, distance)), 39.0, walking_fov)
+	shrine_fill.visible = distance > .65 and distance < 4.6
+	if shrine_fill.visible:
+		var offset := -global_basis.x * .24 + Vector3.UP * .18
+		shrine_fill.global_position = camera_arm.global_position + offset * minf(distance, 2.0)
+		shrine_fill.spot_range = distance * 1.65
+		shrine_fill.light_energy = .54 * pow(distance, .72)
+		shrine_fill.look_at(target)
 
 func leave_shrine_view() -> void:
 	if not viewing_shrine:
 		return
 	viewing_shrine = false
+	shrine_fill.visible = false
 	camera.fov = walking_fov
 	_set_view_pitch(walking_pitch)
 	_apply_camera_mode()

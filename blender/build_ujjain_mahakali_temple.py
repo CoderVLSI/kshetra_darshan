@@ -312,6 +312,36 @@ def frame_window(name,x,y,z,side,m):
         box(name+"_Iron_Bar",(x-.43+i*.14,y+side*.12,z),(.030,.035,1.34),m["metal"])
 
 
+def porch_detail(m):
+    """Harsiddhi gallery, east and southeast photographs. Leave signage untranscribed."""
+    # The red frieze has an upper row of blind scallops over smaller open trefoils.
+    for i in range(13):
+        y=(i-6)*.626
+        bulb("OrnamentDetail_East_Crenel",(15.606,y,5.015),(.057,.303,.193),m["vermilion"])
+    for i in range(9):
+        y=(i-4)*.914
+        for dy,dz in ((-.062,0),(.062,0),(0,.084)):
+            bulb("OrnamentDetail_East_Trefoil_Recess",(15.61,y+dy,4.727+dz),
+                 (.016,.056,.055),m["ink"])
+    for h,w in ((4.487,.10),(4.909,.065)):
+        box("OrnamentDetail_East_Stringcourse",(15.631,0,h),(.14,8.49,w),m["vermilion"],.016)
+    # Three bronze bells hang from the beam between the central pillars.
+    box("OrnamentDetail_Porch_Bell_Beam",(15.03,0,4.146),(.42,3.65,.23),m["stone"],.02)
+    for i,y in enumerate((-.47,0,.47)):
+        h=3.34 if i==1 else 3.41
+        beam("OrnamentDetail_East_Hanger",(15.03,y,4.05),(15.03,y,h+.21),.019,m["metal"])
+        bulb("OrnamentDetail_East_Bell",(15.03,y,h+.14),(.114,.114,.157),m["brass"])
+        bulb("OrnamentDetail_East_Bell_Lip",(15.03,y,h+.027),(.157,.157,.05),m["brass"])
+        bulb("OrnamentDetail_East_Clapper",(15.03,y,h-.025),(.045,.045,.081),m["brass"])
+    for side in (-1,1):
+        y=2.53*side
+        for x,z in ((15.24,.72),(16.93,.142)):
+            beam("OrnamentDetail_East_Newel",(x,y,z),(x,y,z+.96),.054,m["silver"])
+            bulb("OrnamentDetail_East_Newel_Knob",(x,y,z+.98),(.09,.09,.086),m["silver"])
+        for h in (.32,.55,.84):
+            beam("OrnamentDetail_East_Handrail",(15.24,y,.72+h),(16.93,y,.142+h),.031,m["silver"])
+
+
 def main_temple(m):
     z=.72
     floor("Mandir_Continuous_Raised_Platform",-4.65,15.40,-4.53,4.53,z,m["plinth"],z)
@@ -334,10 +364,28 @@ def main_temple(m):
         for xx in (5.74,8.28,10.81):
             frame_window("Sabha_Barred_Bay",xx,sign+side*.19,2.58,side,m)
     flat_parapet("Sabha",3.75,11.78,-3.77,3.77,4.80,m)
+    # The aerial shows a round cap over the square hall. Its low red profile,
+    # finial and short flag are visible above the parapet in the east view.
+    dome_x=7.76
+    profile=((2.99,4.78),(2.99,4.96),(3.04,5.00),(3.04,5.08),
+             (2.88,5.12),(2.81,5.29),(2.52,5.54),(2.15,5.76),
+             (1.67,5.93),(1.14,6.05),(.64,6.13),(.42,6.14),(.42,6.24))
+    n=64
+    verts=[(dome_x+radius*math.cos(i*math.tau/n),radius*math.sin(i*math.tau/n),z)
+           for radius,z in profile for i in range(n)]
+    faces=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i)
+           for j in range(len(profile)-1) for i in range(n)]
+    faces.append(tuple(range(len(verts)-n,len(verts))))
+    add_mesh("RenderOnly_Sabha_Shallow_Dome",verts,faces,m["red_stone"],True)
+    bulb("RenderOnly_Sabha_Dome_Kalasha",(dome_x,0,6.36),(.21,.21,.25),m["brass"])
+    beam("RenderOnly_Sabha_Dome_Mast",(dome_x,0,6.44),(dome_x,0,7.32),.026,m["metal"])
+    add_mesh("RenderOnly_Sabha_Pennant",[(dome_x,0,7.31),(7.31,.04,7.48),
+             (7.09,.12,7.71),(dome_x,0,6.93)],[(0,1,2,3),(3,2,1,0)],m["vermilion"])
     for xx in (12.11,15.03):
         for yy in (-3.67,-1.80,1.80,3.67):
             pillar("Harsiddhi_East_Porch_Column",xx,yy,z,3.62,.44,m["stone"],m["trim"])
     flat_parapet("East_Porch",11.64,15.19,-3.92,3.92,4.46,m)
+    porch_detail(m)
     # Silver perimeter rails around the raised platform, with central stairs.
     for yy in (-4.33,4.33):
         for zz in (1.01,1.27,1.53):

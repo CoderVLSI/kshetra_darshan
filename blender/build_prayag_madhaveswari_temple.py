@@ -112,6 +112,12 @@ def shikhara(pink, trim, plaster, brass):
         box('Tower_Cornice',(0,.35,z),(sx,sy,sz),mat,.023)
     taper('Alopi_Smooth_Spire',0,.35,[(8.8,9,7.65),(13.75,4.55,3.86),
                                       (17.5,1.16,1.03),(18.27,.47,.43)],plaster)
+    for side in (-1,1):
+        for x in (-4.47,4.47):
+            beam('Alopi_Rose_Arris',(x,.35+side*3.8,8.78),(x*.052,.35+side*.215,18.27),.064,trim)
+        for z in (5.21,7.86):
+            box('Tower_Front_Rail',(0,.35+side*3.92,z),(8.61,.135,.117),trim,.014)
+            box('Tower_Side_Rail',(side*4.65,.35,z),(.121,7.48,.117),trim,.014)
     for px in [-4.44,4.44]:
         for py in [-3.34,4.03]:
             cylinder('Spire_Corner_Kiosk_Base',(px,py,8.92),.34,.13,trim)
@@ -165,6 +171,23 @@ def cradle(z, silver, steel, stone, plum, cloth, dark, rng):
                 s.rosette((x,y+sy*.028,detail_z),.045,p['silver'],p['silver'],7)
     for sx in [-1,1]:
         box('Cradle_Short_Embossed_End',(sx*w/2,.24,z+1.02),(.045,d,.34),silver,.018)
+        # Two flower-filled metal offering dishes on the broad silver plate.
+        x,y=.91*sx,-.52
+        cylinder('Alopi_Offering_Tray-renderonly',(x,y,z+.62),.265,.051,silver)
+        s.tube([(x+.25*math.cos(i*math.pi/16),y+.25*math.sin(i*math.pi/16),.663)
+                for i in range(33)],.017,p['silver'])
+        for i in range(45):
+            a=i*2.4
+            r=.032*math.sqrt(i)
+            s.ellipsoid((x+r*math.cos(a),y+r*math.sin(a),.74-.36*r),(.041,.042,.045),
+                        (p['red'],p['yellow'],p['orange'])[i%3],8,6)
+    for radius in (.514,.561,1.52,1.61,1.715):
+        s.tube([(radius*math.cos(i*math.pi/48),.24+radius*math.sin(i*math.pi/48),.592)
+                for i in range(97)],.009,p['silver'])
+    for i in range(48):
+        a=i*math.pi/24
+        s.ellipsoid((1.43*math.cos(a),.24+1.43*math.sin(a),.591),
+                    (.067,.069,.024),p['silver'],12,7)
     box('Cradle_Inner_Fold',(0,.24,z+.86),(.63,.48,.15),cloth,.053)
     for i in range(9):
         x = (i-4)*.055
@@ -230,6 +253,9 @@ def shiva_study(position):
     s.ellipsoid((0,.005,.949),(.079,.073,.09),stone)
     for side in [-1,1]:
         s.ellipsoid((side*.104,-.032,.796),(.025,.034,.047),stone)
+        s.ellipsoid((side*.046,-.119,.811),(.026,.009,.009),p['white'])
+        s.ellipsoid((side*.046,-.128,.811),(.008,.005,.007),stone)
+        s.ellipsoid((side*.113,-.063,.755),(.019,.009,.026),p['gold'])
         s.tube([(side*.022,-.123,.827),(side*.051,-.12,.834),(side*.081,-.103,.827)],
                .01,stone,12)
         s.tube([(side*.16,.008,.58),(side*.23,-.026,.42),(side*.16,-.12,.31)],.052,stone,10)
@@ -326,32 +352,56 @@ def build():
 
     for y in [-5.17,7.45]:
         if y < 0:
-            for x,w in [(-8.42,8.6),(5.16,6.05)]:
+            for x,w in [(-8.105,11.59),(4.225,3.83)]:
                 box('Sanctuary_Front_Wall',(x,y,2.34),(w,.50,3.82),orange,.022)
             box('Sanctuary_Entrance_Lintel',(0,y,3.98),(5.22,.51,.65),orange,.029)
         else:
             box('Sanctuary_Rear_Wall',(-3.84,y,2.37),(20.1,.48,3.84),pink,.028)
     for x in [-13.85,6.12]:
         box('Sanctuary_Long_Wall',(x,1.13,2.35),(.44,12.55,3.83),pink,.022)
-    box('Sanctuary_Side_Bay_Front',(6.7,-5.17,2.35),(1.39,.49,3.82),orange,.018)
     for z,w,d,h,mat in [(4.31,20.8,13.21,.20,rose),(4.53,21.04,13.42,.26,pink),
                          (4.76,21.16,13.6,.18,plaster)]:
         box('Sanctuary_Continuous_Flat_Roof',(-3.72,1.17,z),(w,d,h),mat,.025)
-    for x in [-2.54,2.33]:
+    for x in [-2.54,2.54]:
         box('Inner_Entry_Pilaster',(x,-5.44,1.9),(.53,.24,2.93),orange,.037)
         box('Inner_Entry_Geometric_Border',(x,-5.573,2.10),(.074,.02,2.53),roof,.01)
-    arch_band('Inner_Scalloped_Entry_Surround-ornamentdetail',-5.48,2.45,4.25,.90,.155,plaster)
-    for i in range(9):
-        a = math.pi*i/8
-        x,z = 2.10*math.cos(a),2.46+.92*math.sin(a)
-        sphere('Inner_Entry_Trim_Medallion',(x,-5.529,z),(.092,.032,.092),roof,12)
+    # Broad central opening with cusped shoulders and narrower screened
+    # arches either side. The centre grille remains folded clear of the steps.
+    grille=Sculpture()
+    grille.materials.extend([steel,iron,roof,pale,rose,brass])
+    for cx,width in [(0,2.23),(-4.37,1.31),(4.37,1.31)]:
+        path=[]
+        for i in range(89):
+            a=i*math.pi/88
+            r=1+.049*abs(math.sin(11*a))
+            path.append((cx+width*r*math.cos(a),-5.573,2.47+.962*r*math.sin(a)))
+        for dz,idx,thick in [(0,3,.052),(.085,2,.042),(.152,3,.028)]:
+            grille.tube([(x,y,z+dz) for x,y,z in path],thick,idx)
+        for side in (-1,1):
+            for i in range(4 if cx==0 else 7):
+                step=.085 if cx==0 else width/7
+                x=cx+side*(width-i*step)
+                for j in range(5):
+                    for d in (0,1):
+                        grille.tube([(x-side*step*d,-5.53,.43+j*.414),
+                                     (x-side*step*(1-d),-5.53,.844+j*.414)],.014,1)
+                grille.tube([(x,-5.515,.43),(x,-5.515,2.50)],.018,4)
+            for j in range(8):
+                grille.rosette((cx+side*width*.91*j/8,-5.55,2.633),.045,5,4,6)
+        for level in (2.51,2.72):
+            grille.tube([(cx-width,-5.526,level),(cx+width,-5.526,level)],.021,0)
+        for i in range(11):
+            x,_,z=path[i*8+4]
+            grille.rosette((x,-5.615,z+.19),.083,2,4,7)
+    grille.finish('Alopi_Cusped_Screen_And_Folded_Grille-renderonly')
     for x in [-2.81,2.68]:
         box('Inner_Lion_Stone_Base',(x,-5.73,.19),(.56,.77,.25),pink,.023)
         lion('Alopi_Sanctuary_Lion',x,-5.76,.32,pale,brass)
-    for x in [-7.5,3.65]:
-        box('Entry_Grille_Frame',(x,-5.48,2.05),(1.36,.09,2.74),rose,.018)
-        for i in range(13):
-            box('Entry_Grille_Bar',(x-.61+i*.103,-5.54,2.05),(.017,.054,2.68),iron)
+    for x in [-4.37,4.37]:
+        box('Entry_Grille_Frame',(x,-5.455,1.465),(2.62,.04,2.07),dark,.018)
+        cap=[(x+1.31*math.cos(i*math.pi/40),-5.474,2.485+.984*math.sin(i*math.pi/40))
+             for i in range(41)]
+        mesh('Entry_Side_Arch_Recess-renderonly',cap,[tuple(range(41))],dark)
     shikhara(pink,rose,plaster,brass)
 
     # A light stone-lined inner hall, with room to approach and circulate.
@@ -361,6 +411,11 @@ def build():
     for x in [-4.54,4.54]:
         for y in [-2.1,.71,3.52,5.86]:
             box('Darshan_Interior_Pilaster',(x,y,2.08),(.25,.32,3.30),plaster,.025)
+            for h,w in ((.55,.46),(.76,.37),(3.66,.38),(3.82,.52),(4.03,.68)):
+                box('Darshan_Capital_Band',(x,y,h),(w,w,.19),pale if w<.5 else plaster,.02)
+            box('Darshan_Ceiling_Rib',(0,y,4.11),(9.12,.37,.22),pale,.013)
+        for h in (.73,1.12,3.39):
+            box('Darshan_Marble_Course',(x,1.41,h),(.091,9.37,.051),plaster,.009)
     cradle(floor,silver,steel,stone,purple,cloth,dark,rng)
     for sx,name in [(-3.38,'Alopi_Shiva_Image'),(3.38,'Alopi_Shiva_Lingam')]:
         py = 2.94

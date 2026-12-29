@@ -971,6 +971,28 @@ def paired_reliefs(x,y,m):
         smooth=backing.modifiers.new("Weathered relief transitions","SMOOTH")
         smooth.factor=.65
         smooth.iterations=9
+    # IndiTales photograph of the paired stones. Both have short yellow flower
+    # offerings above the red faces. The right image has one red raised hand.
+    from west_sanctum_relief import Relief
+    offerings=Relief()
+    for yy,head in ((left,1.54),(right,1.33)):
+        for j in range(3):
+            offerings.flower(yy+.037*(j-1),-.211,head+.151+.021*(j%2),
+                             .044,"orange" if j==0 else "yellow","yellow",7)
+        for side in (-1,1):
+            offerings.arc(lambda t:(yy+side*(.018+.074*t),-.224+.018*t,
+                                    head-.271+.067*t*t),.012,"red",12)
+        for j in range(9):
+            offerings.bead(yy+.109*math.cos(math.pi*j/8),-.214,
+                           head-.19-.054*math.sin(math.pi*j/8),.018,"black")
+    offerings.ellipsoid((right-.254,-.219,1.19),(.039,.021,.102),offerings.p["red"])
+    for j in range(5):
+        offerings.arc(lambda t:(right-.254+(j-2)*(.013+.007*t),-.22,
+                                1.25+.072*t-.008*abs(j-2)),.009,"red",9)
+    # The shared plinth carries one white flower and a long green stem.
+    offerings.flower(-.031,-.314,.476,.082,"white","yellow",6)
+    offerings.arc(lambda t:(-.031+.316*t,-.314-.054*t,.47-.064*t),.009,"green")
+    offerings.install("RenderOnly_Paired_Stele_Offerings",(x,y,0))
     landmark("ekapada_bhairavi",(x+.24,left,1.28),(x+2.4,y-.54,0))
     landmark("dvipad_kali",(x+.24,right,1.10),(x+2.4,y+.59,0))
 

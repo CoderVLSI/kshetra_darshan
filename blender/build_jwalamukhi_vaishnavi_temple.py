@@ -78,6 +78,24 @@ def cupola(name, x, y, z, r, h, m, gold=True, square=False):
     mat = m['gold' if gold else 'white']
     rings(name+'_Ribbed_Dome', (x,y,z), [(a*h,b*r) for a,b in profile],
           mat, 24 if r>2 else 12, 1.4 if square else 0)
+    # Raised seams and leaf edging follow the gilded sheets on both
+    # photographed sanctuary roofs. Trace the actual section of each cap.
+    if gold and r>1.5:
+        panels=Sculpture()
+        panels.materials.extend([m['brass'],mat])
+        count=24 if r>2 else 12
+        def project(a,b,k):
+            t=math.tau*k/count
+            c,s=math.cos(t),math.sin(t)
+            p=3.4 if square else 2
+            radius=r*b*(1+.032*math.cos(count*t))*(abs(c)**p+abs(s)**p)**(-1/p)
+            return (x+radius*c,y+radius*s,z+h*a)
+        for k in range(count):
+            panels.tube([project(a,b,k) for a,b in profile],r*.007,0,8)
+            for sign in (-1,1):
+                panels.tube([project(.07,1,k+.5),project(.14,1.036,k+.5+sign*.22),
+                             project(.28,1.009,k+.5+sign*.18),project(.44,.947,k+.5)],.018,0)
+        panels.finish(name+'_Raised_Gilt_Leaves-renderonly')
     r = max(.19,r*.22)
     neck = [(0,.77),(.19,1),(.32,.62),(.41,.38),(.54,.66),(.67,.72),
             (.75,.44),(.84,.69),(.94,.55),(1,.052)]
@@ -204,6 +222,24 @@ def main_shrine(m):
     for x in (-1.90,1.90):
         cupola('Entry_Companion_Pinnacle',x,4.02,3.60,.31,.31,m)
     awning('Main_Entry_Striped_Awning',0,3.41,4.24,2.70,m)
+    for side in (-1,1):
+        awning('Main_Side_Striped_Awning',side*3.94,7.02,3.33,2.82,m)
+    festival=Sculpture()
+    festival.materials.extend([m['marigold'],m['vermilion'],m['brass']])
+    for side in (-1,1):
+        for x,y,base,rise in ((side*5.33,7.72,4.3,2.57),(side*1.64,3.89,3.28,1.86)):
+            festival.tube([(x,y,base),(x,y,base+rise)],.027,2)
+            tip=base+rise
+            pts=[(x,y,tip),(x,y,tip-.86),(x+side*.42,y-.19,tip-.64),
+                 (x+side*.42,y-.19,tip-.12),(x+side*1.12,y+.09,tip-.38)]
+            mesh('Jawala_Cloth_Pennant-renderonly',pts,
+                 [(0,1,2,3),(3,2,1,0),(3,2,4),(4,2,3)],m['deep_red'])
+        for j in range(16):
+            x=side*(2.39+j*.196)
+            festival.tube([(x,7.016,4.23),(x+.035*side,6.90,3.39),(x,6.92,2.81)],.018,0)
+            for k in range(10):
+                festival.ellipsoid((x,6.932,2.87+.132*k),(.039,.038,.056),int(k%4==0),8,5)
+    festival.finish('Jawala_Garland_Frieze_And_Poles-renderonly')
     box('Main_Entry_Floor',(0,5.40,.116),(4.36,4.18,.232),s)
     box('Main_Entry_Threshold',(0,3.06,.061),(2.48,.48,.122),s,.018)
     strip = 1.18
@@ -403,6 +439,15 @@ def paduka(m, x, y):
         rad = .70+.066*math.sin(i*.8)
         feet.ellipsoid((x+rad*math.cos(ang),y+rad*math.sin(ang),.55),
                        (.067,.069,.034),1+(i%2),10,6)
+        for petal in range(7):
+            a=math.tau*petal/7
+            feet.ellipsoid((x+rad*math.cos(ang)+.044*math.cos(a),
+                            y+rad*math.sin(ang)+.044*math.sin(a),.578),
+                           (.032,.032,.031),1+(i%2),8,5)
+    for j in range(32):
+        a=j*math.pi/16
+        feet.tube([(x+rad*math.cos(a+t),y+rad*math.sin(a+t),h)
+                   for t,rad,h in [(-.079,.78,.52),(0,.867,.502),(.079,.78,.52)]],.019,0)
     feet.finish('Charan_Paduka_Pair_And_Flower_Offerings-renderonly')
     anchor('Charan_Paduka_Reference',(x,y,.55))
     anchor('Landing_Charan_Paduka',(x+1.86,y-.03,.04))
@@ -529,10 +574,25 @@ def radha_krishna_study(m,x,y,base):
         sculpture.ellipsoid((dx,y,base+.72),(.16,.105,.25),body)
         sculpture.ellipsoid((dx,y,base+.98),(.100,.083,.123),body)
         sculpture.ellipsoid((dx,y,base+1.105),(.118,.089,.089),gold)
+        sculpture.ellipsoid((dx,y-.078,base+.966),(.015,.019,.035),body)
+        sculpture.ellipsoid((dx,y-.078,base+.933),(.026,.008,.008),pink)
+        sculpture.ellipsoid((dx,y-.079,base+1.032),(.008,.009,.019),pink)
+        for j in range(-6,7):
+            sculpture.tube([(dx+j*.021,y-.082,base+.53),(dx+j*.03,y-.12,base+.34),
+                            (dx+j*.038,y-.092,base+.091)],.021,cloth if j%4 else gold)
+            sculpture.ellipsoid((dx+j*.022,y-.128,base+.554+.006*j*j),(.022,.017,.026),
+                                light if j%3 else pink,10,7)
+            sculpture.ellipsoid((dx+j*.015,y-.072,base+1.107-.001*j*j),
+                                (.014,.028,.083-.009*abs(j)),gold,9,6)
         for sign in (-1,1):
-            sculpture.tube([(dx+sign*.061,y,base+.18),(dx+sign*.070,y,base+.36),
+            sculpture.ellipsoid((dx+sign*.062,y-.088,base+.049),(.059,.112,.052),body)
+            sculpture.ellipsoid((dx+sign*.039,y-.078,base+.993),(.024,.009,.012),light)
+            sculpture.ellipsoid((dx+sign*.039,y-.086,base+.993),(.009,.005,.009),dark)
+            sculpture.ellipsoid((dx+sign*.099,y-.02,base+.944),(.017,.016,.038),gold)
+            sculpture.tube([(dx+sign*.061,y,base+.061),(dx+sign*.070,y,base+.36),
                             (dx+sign*.078,y,base+.57)],.046,cloth,9)
             end = (dx+sign*(.125 if index==0 else .16),y-.097,base+(.88 if index==0 else .62))
+            sculpture.ellipsoid(end,(.041,.036,.052),body)
             sculpture.tube([(dx+sign*.12,y,base+.81),(dx+sign*.184,y-.03,base+.69),end],
                            .043,body,8)
         if index == 0:

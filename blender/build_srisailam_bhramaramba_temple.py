@@ -421,17 +421,35 @@ def study_figure(name,position,form,m,angle=math.pi/2):
     seated=form in ['ganesha','uma','ardha','kumara','rajarajeshwari','akkamahadevi','mallamma']
     dress=p['red'] if form in ['rajarajeshwari','annapurna','bhadrakali','mallamma'] else dark
     s.ellipsoid((0,.025,.63),(.245,.115,.29),dress,28,17)
-    s.ellipsoid((0,-.017,1.00),(.133,.103,.159),dark,28,18)
-    s.ellipsoid((0,.01,1.161),(.107,.075,.129),p['gold'],24,14)
+    if form!='kumara':
+        s.ellipsoid((0,-.017,1.00),(.133,.103,.159),dark,28,18)
+        s.ellipsoid((0,.01,1.161),(.107,.075,.129),p['gold'],24,14)
     for side in [-1,1]:
-        s.ellipsoid((side*.046,-.111,1.029),(.024,.016,.014),p['eye'],14,9)
+        if form!='kumara':
+            s.ellipsoid((side*.046,-.111,1.029),(.024,.016,.014),p['eye'],14,9)
+            s.ellipsoid((side*.046,-.126,1.029),(.008,.004,.011),dark,12,8)
         if seated:
             s.tube([(side*.09,.009,.439),(side*.251,-.019,.245),(side*.099,-.202,.176)],.101,dress,12)
         else:
             s.tube([(side*.099,.01,.461),(side*.084,.005,.174),(side*.101,-.036,.068)],.071,dress,12)
         s.tube([(side*.185,.01,.794),(side*.275,-.007,.661),(side*.200,-.145,.575)],
                .058,dark,12)
-    fans={'veera':4,'sudarshana':7,'bhadrakali':1,'kumara':5,'ardha':1,'ganesha':1,'rajarajeshwari':1}
+        s.ellipsoid((side*.200,-.145,.575),(.052,.041,.070),dark,16,10)
+    # The standing image in the Mukhamandapa has forty hands. Keep the
+    # frontal pair above, then fan nineteen others around each shoulder.
+    # Their spacing and weapon sequence have not been measured.
+    if form=='sudarshana':
+        for side in (-1,1):
+            for i in range(19):
+                a=-1.02+i*.124
+                x=side*(.085+.612*math.cos(a))
+                z=.781+.701*math.sin(a)
+                depth=.050+.024*(i%2)
+                s.tube([(side*.12,.052,.75),(x*.655,depth,.76+(z-.78)*.56),
+                        (x,-.032,z)],.021,dark,9)
+                s.ellipsoid((x,-.033,z),(.032,.025,.037),dark,14,10)
+                s.ellipsoid((x*.951,-.013,z-.04*math.sin(a)),(.026,.026,.027),p['gold'],12,7)
+    fans={'veera':4,'bhadrakali':1,'kumara':5,'ardha':1,'ganesha':1,'rajarajeshwari':1}
     for arm in range(fans.get(form,0)):
         for side in [-1,1]:
             px=side*(.35+arm*.032)
@@ -449,9 +467,30 @@ def study_figure(name,position,form,m,angle=math.pi/2):
             s.tube([(stick,-.143,1.15),(stick+side*.078,-.143,1.213),
                     (stick+side*.08,-.143,1.284)],.012,p['silver'],8)
     if form=='kumara':
-        for a in range(5):
-            f=(a-2)*.092
-            s.ellipsoid((f,.058,1.012-.52*abs(f)),(.071,.058,.10),dark,14,9)
+        # Stagger the six faces above a joined neck so none is buried
+        # inside the central head. The twelve hands include the front pair.
+        s.ellipsoid((0,.017,.88),(.282,.095,.091),dark,22,12)
+        for i in range(6):
+            f=(i-2.5)*.117
+            z=1.033-.27*abs(f)
+            s.ellipsoid((f,-.048,z),(.063,.067,.098),dark,22,14)
+            s.ellipsoid((f,-.113,z-.005),(.012,.016,.019),dark,14,9)
+            for side in (-1,1):
+                s.ellipsoid((f+side*.026,-.11,z+.014),(.011,.005,.005),p['gold'],12,7)
+            for k in range(4):
+                r=.068-.013*k
+                s.ellipsoid((f,-.043,z+.083+.032*k),(r,r,.030),p['gold'],14,8)
+        # Peacock grasping a snake on the front of the pedestal.
+        s.ellipsoid((.021,-.229,.086),(.134,.056,.07),dark,18,10)
+        s.tube([(-.049,-.24,.072),(-.147,-.244,.101),(-.16,-.244,.19)],.028,dark)
+        s.ellipsoid((-.175,-.246,.20),(.043,.035,.033),dark)
+        s.tube([(-.20,-.25,.2),(-.241,-.25,.187)],.012,dark)
+        s.ellipsoid((-.18,-.28,.21),(.006,.005,.006),p['gold'],12,7)
+        for k in range(4):
+            s.tube([(.08,-.229,.107),(.217,-.235,.034+k*.024),
+                    (.345,-.231,.054+k*.033)],.016,dark)
+        s.tube([(-.315+.18*i/24,-.26,.145+.043*math.sin(i*.31-1.6))
+                for i in range(25)],.009,p['gold'])
     if form=='uma':
         s.ellipsoid((.24,-.073,.54),(.120,.088,.237),p['red'],24,16)
         s.ellipsoid((.246,-.091,.80),(.076,.061,.094),dark,22,14)
